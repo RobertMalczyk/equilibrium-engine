@@ -24,3 +24,7 @@ eval/plots/
 
 # Claude Code local settings (machine-specific)
 .claude/
+
+# local secrets / experiment cache
+.env
+experiment/.cache/

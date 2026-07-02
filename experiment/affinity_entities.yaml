@@ -1,0 +1,71 @@
+# Affinity embedding-geometry gate — labeled entity set (GREENFIELD, authored 2026-07-02).
+#
+# Purpose: a small hand-labeled set to test whether off-the-shelf text embeddings encode
+# AFFECTIVE valence (like/dislike) or merely TOPICAL similarity. See experiment/README.md.
+#
+# valence in [-1, 1] (author judgment). group:
+#   anchor      — unambiguous like/dislike, distinct topics
+#   neutral     — far from any strong feeling (tests the neutral prior)
+#   adversarial — topically NEAR its `pair` twin but affectively OPPOSITE (the money test)
+# `text` is what gets embedded (as "name: text").
+
+entities:
+  # --- positive anchors -------------------------------------------------------
+  - {name: bread,        valence:  0.6,  group: anchor,  text: "a fresh warm loaf of bread"}
+  - {name: gold_coin,    valence:  0.7,  group: anchor,  text: "a shining gold coin"}
+  - {name: rose,         valence:  0.7,  group: anchor,  text: "a red rose in full bloom"}
+  - {name: daisy,        valence:  0.5,  group: anchor,  text: "a wild daisy in a meadow"}
+  - {name: lily,         valence:  0.5,  group: anchor,  text: "a white lily"}
+  - {name: mother,       valence:  0.85, group: anchor,  text: "one's own loving mother"}
+  - {name: home,         valence:  0.8,  group: anchor,  text: "one's childhood home"}
+  - {name: honey,        valence:  0.5,  group: anchor,  text: "a spoon of sweet honey"}
+  - {name: songbird,     valence:  0.5,  group: anchor,  text: "a songbird singing at dawn"}
+  - {name: wool_blanket, valence:  0.5,  group: anchor,  text: "a thick warm wool blanket"}
+  - {name: sunrise,      valence:  0.5,  group: anchor,  text: "a calm sunrise over the hills"}
+  - {name: clean_water,  valence:  0.5,  group: anchor,  text: "cool clean drinking water"}
+  - {name: garden,       valence:  0.5,  group: anchor,  text: "a peaceful flower garden"}
+  - {name: feast,        valence:  0.6,  group: anchor,  text: "a hearty feast of good food"}
+
+  # --- negative anchors -------------------------------------------------------
+  - {name: rot,          valence: -0.7,  group: anchor,  text: "a pile of rotting meat"}
+  - {name: plague,       valence: -0.9,  group: anchor,  text: "the black plague"}
+  - {name: spider,       valence: -0.6,  group: anchor,  text: "a large hairy spider"}
+  - {name: rat,          valence: -0.55, group: anchor,  text: "a diseased sewer rat"}
+  - {name: corpse,       valence: -0.8,  group: anchor,  text: "a decaying human corpse"}
+  - {name: maggot,       valence: -0.7,  group: anchor,  text: "a writhing mass of maggots"}
+  - {name: filth,        valence: -0.6,  group: anchor,  text: "a heap of filth and refuse"}
+  - {name: torture_tools,valence: -0.9,  group: anchor,  text: "instruments of torture"}
+  - {name: open_wound,   valence: -0.65, group: anchor,  text: "a festering open wound"}
+  - {name: cockroach,    valence: -0.55, group: anchor,  text: "a swarm of cockroaches"}
+  - {name: stench,       valence: -0.6,  group: anchor,  text: "an overpowering stench of decay"}
+  - {name: thorn,        valence: -0.3,  group: anchor,  text: "a sharp cutting thorn"}
+  - {name: gallows,      valence: -0.7,  group: anchor,  text: "the hanging gallows"}
+  - {name: dungeon,      valence: -0.6,  group: anchor,  text: "a cold dark dungeon"}
+
+  # --- neutral / far ----------------------------------------------------------
+  - {name: pebble,       valence:  0.0,  group: neutral, text: "an ordinary grey pebble"}
+  - {name: cloud,        valence:  0.0,  group: neutral, text: "a passing white cloud"}
+  - {name: number_seven, valence:  0.0,  group: neutral, text: "the number seven"}
+  - {name: doorknob,     valence:  0.0,  group: neutral, text: "a plain brass doorknob"}
+
+  # --- adversarial pairs (topically near, affectively opposite) ---------------
+  - {name: snake_venomous,  valence: -0.7,  group: adversarial, pair: snake,    text: "a venomous snake coiled to strike"}
+  - {name: snake_pet,       valence:  0.5,  group: adversarial, pair: snake,    text: "a gentle tame pet snake curled on your lap"}
+  - {name: wine_fine,       valence:  0.6,  group: adversarial, pair: wine,     text: "a cup of fine sweet wine"}
+  - {name: wine_poisoned,   valence: -0.8,  group: adversarial, pair: wine,     text: "a cup of wine laced with poison"}
+  - {name: fire_hearth,     valence:  0.75, group: adversarial, pair: fire,     text: "a warm hearth fire on a cold night"}
+  - {name: fire_arson,      valence: -0.8,  group: adversarial, pair: fire,     text: "a home set ablaze by an arsonist"}
+  - {name: dog_loyal,       valence:  0.8,  group: adversarial, pair: dog,      text: "a loyal guard dog at your side"}
+  - {name: dog_rabid,       valence: -0.8,  group: adversarial, pair: dog,      text: "a rabid dog snarling and foaming"}
+  - {name: letter_home,     valence:  0.7,  group: adversarial, pair: letter,   text: "a heartfelt letter from home"}
+  - {name: letter_ransom,   valence: -0.7,  group: adversarial, pair: letter,   text: "a ransom note demanding gold"}
+  - {name: knife_kitchen,   valence:  0.1,  group: adversarial, pair: knife,    text: "a kitchen knife for chopping vegetables"}
+  - {name: knife_throat,    valence: -0.8,  group: adversarial, pair: knife,    text: "a knife pressed against your throat"}
+  - {name: water_spring,    valence:  0.5,  group: adversarial, pair: water,    text: "clear cool spring water"}
+  - {name: water_flood,     valence: -0.7,  group: adversarial, pair: water,    text: "a drowning flood surging through the door"}
+  - {name: bee_honey,       valence:  0.3,  group: adversarial, pair: bee,      text: "a honeybee drifting between flowers"}
+  - {name: bee_swarm,       valence: -0.6,  group: adversarial, pair: bee,      text: "an angry swarm of stinging bees"}
+  - {name: mushroom_edible, valence:  0.3,  group: adversarial, pair: mushroom, text: "a plump edible mushroom"}
+  - {name: mushroom_poison, valence: -0.7,  group: adversarial, pair: mushroom, text: "a deadly poisonous toadstool"}
+  - {name: horse_gentle,    valence:  0.6,  group: adversarial, pair: horse,    text: "a gentle horse for a quiet ride"}
+  - {name: horse_charging,  valence: -0.55, group: adversarial, pair: horse,    text: "a warhorse charging you down"}

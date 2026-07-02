@@ -137,6 +137,6 @@ not, nothing downstream rescues it.
 - **Pre-registered GO (fix before looking):** sign-accuracy ≥ 70%, RMSE beats shuffled by ≥ 25%
   relative, ≤ 30% of adversarial pairs mis-captured. Else NO-GO → sentiment-tuned embeddings, or an LLM
   placing coordinates directly, or keep hand-authoring.
-- **Open decision that blocks the run — embedding backend.** Owner chose a **hosted API**; provider not
-  yet pinned. Anthropic has **no** embeddings API — candidates: Voyage AI, OpenAI `text-embedding-3-*`,
-  Cohere `embed v3`.
+- **Embedding backend: OpenAI** (decided 2026-07-02). `text-embedding-3-large` primary,
+  `text-embedding-3-small` as the weak-model control. Harness lives in `experiment/`
+  (`affinity_entities.yaml` + `embed_geometry.py`); key via a gitignored `./.env`.
