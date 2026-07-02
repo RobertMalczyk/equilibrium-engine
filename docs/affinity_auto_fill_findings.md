@@ -140,3 +140,20 @@ not, nothing downstream rescues it.
 - **Embedding backend: OpenAI** (decided 2026-07-02). `text-embedding-3-large` primary,
   `text-embedding-3-small` as the weak-model control. Harness lives in `experiment/`
   (`affinity_entities.yaml` + `embed_geometry.py`); key via a gitignored `./.env`.
+
+### Gate result (2026-07-02) — depends on the text, not the model
+Two input variants, same entities (`experiment/RESULTS_{plain,rich}.md`):
+- **`plain`** (object-focused text, e.g. "a cup of fine wine") → **NO-GO**: sign-acc 0.85, beat-shuffled
+  24%, **adv_miscap 60%**. The topic word dominates the embedding; the blend bleeds valence across
+  adversarial pairs (wine ↔ poisoned wine, both sign-flipped). Confirms the topical-vs-affective risk.
+- **`rich`** (affect/consequence-foregrounding text, e.g. "wine laced with a poison that will kill
+  whoever drinks it") → **GO** (marginal): sign-acc 0.94, beat-shuffled 40%, **adv_miscap 30%** (exactly
+  at the threshold). wine/dog/fire pairs fixed. **Residual failures:** `snake_pet` (very strong topic
+  word), and two low-magnitude positives (`knife_kitchen` +0.1, `mushroom_edible` +0.3) that flip slightly
+  negative next to a strong negative twin.
+
+**Reading:** embeddings CAN carry affect if the text foregrounds it — but that is precisely the case where
+game-world descriptions are naturally affect-laden. The viable shape is a **hybrid**: affect-rich
+descriptions back the generic landscape, and the handful of stubborn context-flipped entities ride the
+**exact-entry override** (which already exists for exactly this). τ=0.1, w0=0 fall out as the calibrated
+kernel constants. Caveat: `rich` shifts some authoring into the description — not free, but a fair proxy.

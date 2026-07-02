@@ -1,15 +1,15 @@
-# Affinity embedding-geometry gate — RESULTS
+# Affinity embedding-geometry gate — RESULTS (variant: plain)
 
 **Verdict (primary = `text-embedding-3-large`): NO-GO**
 
 Pre-registered checks:
 - PASS  sign_acc 0.85 >= 0.7
-- FAIL  beat_shuffled 24.3% >= 25%
+- FAIL  beat_shuffled 24.4% >= 25%
 - FAIL  adv_miscap 60.0% <= 30%
 
 | model | tau | w0 | RMSE | const | shuffled | beat | sign_acc | kNN | adv_miscap | spearman |
 |---|---|---|---|---|---|---|---|---|---|---|
-| text-embedding-3-large | 0.1 | 0.0 | 0.463 | 0.614 | 0.612 | 24.3% | 0.85 | 0.83 | 60.0% | 0.44 |
+| text-embedding-3-large | 0.1 | 0.0 | 0.463 | 0.614 | 0.612 | 24.4% | 0.85 | 0.83 | 60.0% | 0.44 |
 | text-embedding-3-small | 0.1 | 0.0 | 0.464 | 0.614 | 0.613 | 24.3% | 0.81 | 0.83 | 60.0% | 0.46 |
 
 ## Adversarial pairs (text-embedding-3-large)

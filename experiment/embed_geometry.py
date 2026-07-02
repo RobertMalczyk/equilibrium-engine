@@ -38,6 +38,11 @@ CACHE_DIR = HERE / ".cache"
 MODELS = ["text-embedding-3-large", "text-embedding-3-small"]  # primary first
 PRIMARY = MODELS[0]
 
+# Which text to embed: "plain" (object-focused `text`) or "rich" (affect/consequence-foregrounding
+# `text_rich`). Set from argv in main(). Cache is keyed by the text STRING, so the two variants never
+# collide and each is embedded once.
+VARIANT = "plain"
+
 TAU_GRID = [0.05, 0.1, 0.15, 0.2, 0.3, 0.5, 0.75, 1.0]
 W0_GRID = [0.0, 0.1, 0.5, 1.0]
 KNN_K = 5
@@ -75,7 +80,8 @@ def embed(entities: list[dict], model: str) -> np.ndarray:
     cache_path = CACHE_DIR / f"{model}.json"
     cache = json.loads(cache_path.read_text()) if cache_path.is_file() else {}
 
-    texts = [f"{e['name'].replace('_', ' ')}: {e['text']}" for e in entities]
+    field = "text_rich" if VARIANT == "rich" else "text"
+    texts = [f"{e['name'].replace('_', ' ')}: {e.get(field) or e['text']}" for e in entities]
     missing = [t for t in texts if t not in cache]
     if missing:
         from openai import OpenAI
@@ -214,7 +220,7 @@ def go_nogo(r: dict) -> tuple[bool, list[str]]:
 
 
 def render(results: list[dict]) -> str:
-    L = ["# Affinity embedding-geometry gate — RESULTS", ""]
+    L = [f"# Affinity embedding-geometry gate — RESULTS (variant: {VARIANT})", ""]
     prim = next(r for r in results if r["model"] == PRIMARY)
     ok, checks = go_nogo(prim)
     L += [f"**Verdict (primary = `{PRIMARY}`): {'GO' if ok else 'NO-GO'}**", ""]
@@ -241,18 +247,24 @@ def render(results: list[dict]) -> str:
 
 
 def main() -> None:
+    global VARIANT
     try:
         sys.stdout.reconfigure(encoding="utf-8")  # Windows consoles default to cp1250
     except Exception:
         pass
+    if "--variant" in sys.argv:
+        VARIANT = sys.argv[sys.argv.index("--variant") + 1]
+    if VARIANT not in ("plain", "rich"):
+        sys.exit(f"unknown --variant {VARIANT!r} (use plain|rich)")
     load_dotenv()
     entities = load_entities()
     results = [analyze(m, entities) for m in MODELS]
     out = render(results)
-    (HERE / "RESULTS.md").write_text(out, encoding="utf-8")
+    outfile = HERE / f"RESULTS_{VARIANT}.md"
+    outfile.write_text(out, encoding="utf-8")
     print(out)
     ok, _ = go_nogo(next(r for r in results if r["model"] == PRIMARY))
-    print(f"\n==> {'GO' if ok else 'NO-GO'} (written to experiment/RESULTS.md)")
+    print(f"\n==> {'GO' if ok else 'NO-GO'} (variant={VARIANT}, written to experiment/{outfile.name})")
 
 
 if __name__ == "__main__":

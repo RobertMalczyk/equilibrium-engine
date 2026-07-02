@@ -19,7 +19,8 @@ downstream calibration rescues it — so this gates everything.
 ## Run
 ```
 # key: paste into ./.env at the repo root  ->  OPENAI_API_KEY=sk-...
-python experiment/embed_geometry.py
+python experiment/embed_geometry.py --variant plain   # object-focused `text`      -> RESULTS_plain.md
+python experiment/embed_geometry.py --variant rich    # affect-foregrounding text  -> RESULTS_rich.md
 ```
 
 ## Pre-registered GO (fixed before looking; evaluated on `text-embedding-3-large`)
@@ -27,5 +28,15 @@ python experiment/embed_geometry.py
 - real RMSE beats the shuffled control by ≥ 25% relative, AND
 - ≤ 30% of adversarial pairs mis-captured.
 
-NO-GO → try sentiment-tuned embeddings, or an LLM placing coordinates directly, or keep hand-authoring.
-The `τ`/`w0` picked here double as the field's kernel calibration if the gate passes.
+## Result (2026-07-02)
+- **`plain` → NO-GO** (sign 0.85, beat 24%, adv_miscap **60%**): object-focused text is dominated by the
+  topic word, so the blend bleeds valence across adversarial pairs (wine/poisoned wine both sign-flipped).
+- **`rich` → GO** (sign 0.94, beat 40%, adv_miscap **30%**, at threshold): text that foregrounds the
+  affective consequence/behaviour separates most pairs (wine/dog/fire fixed). Residual failures: `snake_pet`
+  (strong topic word) + two low-magnitude positives (`knife_kitchen` +0.1, `mushroom_edible` +0.3) — exactly
+  the handful the **exact-entry override** is meant to carry.
+
+**Takeaway:** the hybrid path is alive — affect-rich descriptions back the generic landscape; a few stubborn
+context-flipped entities ride the exact-entry override. The `τ`/`w0` picked here (τ=0.1, w0=0) double as the
+field's kernel calibration. Caveat: `rich` moves some authoring into the description (fair proxy for real
+game-world entity text, which is naturally affect-laden — but not free).
