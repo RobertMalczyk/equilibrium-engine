@@ -74,3 +74,30 @@ entities:
   - {name: mushroom_poison, valence: -0.7,  group: adversarial, pair: mushroom, text: "a deadly poisonous toadstool", text_rich: "a poisonous toadstool that brings agony and death if eaten"}
   - {name: horse_gentle,    valence:  0.6,  group: adversarial, pair: horse,    text: "a gentle horse for a quiet ride", text_rich: "a gentle horse that carries a rider calmly and willingly"}
   - {name: horse_charging,  valence: -0.55, group: adversarial, pair: horse,    text: "a warhorse charging you down", text_rich: "a warhorse charging you down, iron hooves meant to trample"}
+
+  # --- HARDER adversarial pairs (point-3 stress test, authored 2026-07-04): strong shared
+  #     topic words, low-magnitude positives next to strong negatives, abstract/social cases ---
+  - {name: blood_donated,     valence:  0.3,  group: adversarial, pair: blood,   text: "a vial of donated blood", text_rich: "donated blood that will save a dying patient's life"}
+  - {name: blood_spilled,     valence: -0.6,  group: adversarial, pair: blood,   text: "blood spilled on the ground", text_rich: "blood spilling from a fresh wound, life draining away"}
+  - {name: spider_garden,     valence:  0.2,  group: adversarial, pair: spider2, text: "a small garden spider", text_rich: "a harmless garden spider that quietly eats crop pests"}
+  - {name: spider_venomous,   valence: -0.7,  group: adversarial, pair: spider2, text: "a venomous spider", text_rich: "a venomous spider whose bite rots the flesh around it"}
+  - {name: mask_reveler,      valence:  0.3,  group: adversarial, pair: mask,    text: "a masked carnival reveler", text_rich: "a masked reveler laughing through a merry carnival"}
+  - {name: mask_robber,       valence: -0.7,  group: adversarial, pair: mask,    text: "a masked figure at the door", text_rich: "a masked robber breaking in to rob you in the night"}
+  - {name: crown_coronation,  valence:  0.6,  group: adversarial, pair: crown,   text: "a crown at a coronation", text_rich: "a crown placed on a beloved heir in a joyous coronation"}
+  - {name: crown_tyrant,      valence: -0.5,  group: adversarial, pair: crown,   text: "a tyrant's crown", text_rich: "the crown of a cruel tyrant who rules by fear"}
+  - {name: needle_healing,    valence:  0.2,  group: adversarial, pair: needle,  text: "a physician's needle", text_rich: "a physician's needle that stitches a wound safely closed"}
+  - {name: needle_infected,   valence: -0.7,  group: adversarial, pair: needle,  text: "a discarded needle", text_rich: "a filthy infected needle left in the gutter"}
+  - {name: cat_stray,         valence:  0.2,  group: adversarial, pair: cat,     text: "a stray cat", text_rich: "a scrawny stray cat mewing softly for scraps"}
+  - {name: cat_plague,        valence: -0.5,  group: adversarial, pair: cat,     text: "a sickly cat", text_rich: "a cat crawling with plague-fleas that spread disease"}
+  - {name: smoke_cooking,     valence:  0.2,  group: adversarial, pair: smoke,   text: "smoke from a fire", text_rich: "thin smoke drifting from a cozy cooking fire"}
+  - {name: smoke_choking,     valence: -0.6,  group: adversarial, pair: smoke,   text: "a cloud of smoke", text_rich: "thick choking smoke that sears the lungs"}
+  - {name: rope_climbing,     valence:  0.2,  group: adversarial, pair: rope,    text: "a coil of rope", text_rich: "a sturdy rope that lets you climb to safety"}
+  - {name: rope_noose,        valence: -0.7,  group: adversarial, pair: rope,    text: "a length of rope", text_rich: "a rope tied into a hangman's noose"}
+  - {name: secret_surprise,   valence:  0.3,  group: adversarial, pair: secret,  text: "a kept secret", text_rich: "a secret kept to prepare a loving surprise"}
+  - {name: secret_betrayal,   valence: -0.7,  group: adversarial, pair: secret,  text: "a hidden secret", text_rich: "a secret hidden in order to betray a trusting friend"}
+  - {name: silence_peace,     valence:  0.4,  group: adversarial, pair: silence, text: "a quiet silence", text_rich: "a peaceful, restful silence at the end of the day"}
+  - {name: silence_dread,     valence: -0.5,  group: adversarial, pair: silence, text: "a sudden silence", text_rich: "a heavy dreadful silence just before violence erupts"}
+  - {name: gift_kind,         valence:  0.6,  group: adversarial, pair: gift,    text: "a wrapped gift", text_rich: "a kind gift given freely to bring someone joy"}
+  - {name: gift_bribe,        valence: -0.4,  group: adversarial, pair: gift,    text: "an offered gift", text_rich: "a gift pressed on you as a corrupting bribe"}
+  - {name: touch_comfort,     valence:  0.5,  group: adversarial, pair: touch,   text: "a hand on the shoulder", text_rich: "a warm comforting touch that steadies a grieving friend"}
+  - {name: touch_violation,   valence: -0.7,  group: adversarial, pair: touch,   text: "an uninvited touch", text_rich: "an unwanted, violating touch that makes the skin crawl"}
