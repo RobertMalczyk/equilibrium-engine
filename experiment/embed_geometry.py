@@ -16,9 +16,16 @@ the real null: if real embeddings don't beat shuffled, the geometry carries no a
 Pre-registered GO (evaluated on the PRIMARY model): sign-accuracy >= 0.70 AND real RMSE beats
 the shuffled control by >= 25% relative AND <= 30% of adversarial pairs mis-captured.
 
-Run:  python experiment/embed_geometry.py         (reads OPENAI_API_KEY from env or ./.env)
-Deterministic given the embedding cache; embeddings are cached to experiment/.cache/ so reruns
-and the offline analysis never re-hit the API.
+Two coordinate SOURCES (‑‑source):
+  embed  -> OpenAI text embeddings of the entity text (topical geometry; the original gate).
+  affect -> an LLM places each entity on interpretable appraisal axes (threat/disgust/care/delight)
+            from its description ONLY; those axes are the coordinates. Tests whether an affect-
+            structured geometry interpolates valence where topical embeddings bled.
+
+Run:  python experiment/embed_geometry.py --source embed  --variant rich   -> RESULTS_rich.md
+      python experiment/embed_geometry.py --source affect                  -> RESULTS_affect.md
+Reads OPENAI_API_KEY from env or ./.env. Coordinates are cached to experiment/.cache/ so reruns and
+the offline analysis never re-hit the API (temperature=0 for the affect call).
 """
 
 from __future__ import annotations
@@ -38,9 +45,26 @@ CACHE_DIR = HERE / ".cache"
 MODELS = ["text-embedding-3-large", "text-embedding-3-small"]  # primary first
 PRIMARY = MODELS[0]
 
-# Which text to embed: "plain" (object-focused `text`) or "rich" (affect/consequence-foregrounding
-# `text_rich`). Set from argv in main(). Cache is keyed by the text STRING, so the two variants never
-# collide and each is embedded once.
+# Coordinate SOURCE (set from argv in main()):
+#   "embed"  -> OpenAI text embeddings of the entity text (the original gate; topical geometry).
+#   "affect" -> an LLM places each entity on a few interpretable APPRAISAL axes (below), from its
+#               name+text ONLY, never seeing the authored valence. Those axes ARE the coordinates,
+#               fed through the identical LOO blend. Tests whether an affect-structured geometry
+#               interpolates valence where topical embeddings bled. Offline + cached => L-safe.
+SOURCE = "embed"
+AFFECT_MODEL = "gpt-4o-mini"  # LLM used for --source affect (swap for gpt-4o / a Claude model)
+
+# Appraisal axes for --source affect. Deliberately NOT a single "valence/good-bad" axis (that would
+# make the blend trivial): valence must EMERGE from the geometry. Two negative-loading, two positive.
+AXES = [
+    ("threat", "how physically dangerous or harmful this is to a person (0 harmless, 1 lethal)"),
+    ("disgust", "how revolting or contaminating it is (0 not at all, 1 utterly revolting)"),
+    ("care", "how much it nurtures, protects, or loves (0 none, 1 deeply nurturing)"),
+    ("delight", "how much sensory, aesthetic, or spiritual pleasure it brings (0 none, 1 sublime)"),
+]
+
+# Which text to embed (only for --source embed): "plain" (object-focused `text`) or "rich"
+# (affect/consequence-foregrounding `text_rich`). Cache is keyed by the text STRING.
 VARIANT = "plain"
 
 TAU_GRID = [0.05, 0.1, 0.15, 0.2, 0.3, 0.5, 0.75, 1.0]
@@ -74,6 +98,13 @@ def load_entities() -> list[dict]:
     return data["entities"]
 
 
+def _unit_rows(vecs: np.ndarray) -> np.ndarray:
+    """Row-wise unit-normalize; a zero row stays zero (cosine 0 -> neutral prior handles it)."""
+    norm = np.linalg.norm(vecs, axis=1, keepdims=True)
+    norm[norm == 0.0] = 1.0
+    return vecs / norm
+
+
 def embed(entities: list[dict], model: str) -> np.ndarray:
     """Embed each entity as 'name: text', unit-normalized. Cached per (model, text)."""
     CACHE_DIR.mkdir(exist_ok=True)
@@ -97,9 +128,62 @@ def embed(entities: list[dict], model: str) -> np.ndarray:
             cache[t] = d.embedding
         cache_path.write_text(json.dumps(cache))
 
-    vecs = np.array([cache[t] for t in texts], dtype=float)
-    vecs /= np.linalg.norm(vecs, axis=1, keepdims=True)
-    return vecs
+    return _unit_rows(np.array([cache[t] for t in texts], dtype=float))
+
+
+def affect_coords(entities: list[dict], model: str) -> np.ndarray:
+    """LLM places each entity on the AXES (from name+text only, NOT the valence), unit-normalized.
+
+    One structured JSON call for all entities; cached to .cache/affect_<model>.json keyed by the
+    entity text so reruns never re-hit the API. temperature=0 for reproducibility. The authored
+    valence is deliberately withheld from the prompt -- the LLM must judge affect from meaning, and
+    the LOO blend then reconstructs valence from anchor valences via this geometry.
+    """
+    CACHE_DIR.mkdir(exist_ok=True)
+    cache_path = CACHE_DIR / f"affect_{model}.json"
+    cache = json.loads(cache_path.read_text()) if cache_path.is_file() else {}
+
+    descs = {e["name"]: f"{e['name'].replace('_', ' ')}: {e['text']}" for e in entities}
+    missing = {n: d for n, d in descs.items() if d not in cache}
+    if missing:
+        from openai import OpenAI
+
+        if not os.environ.get("OPENAI_API_KEY"):
+            sys.exit("OPENAI_API_KEY not set. Put it in ./.env (OPENAI_API_KEY=sk-...) and rerun.")
+        axis_lines = "\n".join(f"  - {name}: {desc}" for name, desc in AXES)
+        axis_keys = [name for name, _ in AXES]
+        sys_prompt = (
+            "You rate entities on affective appraisal axes. For each entity, judge ONLY from its "
+            "description, on these axes, each a float in [0,1]:\n" + axis_lines + "\n"
+            "Do NOT output an overall good/bad or like/dislike score -- only these axes. "
+            'Return a JSON object mapping each entity name to an object with exactly the keys '
+            f"{axis_keys}. No commentary."
+        )
+        listing = "\n".join(f"- {d}" for d in missing.values())
+        client = OpenAI()
+        resp = client.chat.completions.create(
+            model=model,
+            temperature=0,
+            response_format={"type": "json_object"},
+            messages=[
+                {"role": "system", "content": sys_prompt},
+                {"role": "user", "content": "Rate these entities:\n" + listing},
+            ],
+        )
+        rated = json.loads(resp.choices[0].message.content)
+        # the model keys by the bare entity name; map back to the cache key (the full description).
+        name_to_desc = {n: d for n, d in descs.items()}
+        for name, obj in rated.items():
+            if name in name_to_desc:
+                cache[name_to_desc[name]] = [float(obj[k]) for k in axis_keys]
+        cache_path.write_text(json.dumps(cache))
+
+    vecs = np.array([cache[descs[e["name"]]] for e in entities], dtype=float)
+    return _unit_rows(vecs)
+
+
+def coordinates(entities: list[dict], model: str, source: str) -> np.ndarray:
+    return affect_coords(entities, model) if source == "affect" else embed(entities, model)
 
 
 # --- the field's blend, vectorized -------------------------------------------
@@ -140,7 +224,7 @@ def sign_accuracy(pred: np.ndarray, val: np.ndarray) -> float:
 def analyze(model: str, entities: list[dict]) -> dict:
     val = np.array([e["valence"] for e in entities], dtype=float)
     names = [e["name"] for e in entities]
-    vecs = embed(entities, model)
+    vecs = coordinates(entities, model, SOURCE)
     cos = np.clip(vecs @ vecs.T, -1.0, 1.0)
 
     tau, w0, pred = best_fit(cos, val)
@@ -220,7 +304,8 @@ def go_nogo(r: dict) -> tuple[bool, list[str]]:
 
 
 def render(results: list[dict]) -> str:
-    L = [f"# Affinity embedding-geometry gate — RESULTS (variant: {VARIANT})", ""]
+    tag = "affect-coords" if SOURCE == "affect" else f"embed/{VARIANT}"
+    L = [f"# Affinity geometry gate — RESULTS (source: {tag})", ""]
     prim = next(r for r in results if r["model"] == PRIMARY)
     ok, checks = go_nogo(prim)
     L += [f"**Verdict (primary = `{PRIMARY}`): {'GO' if ok else 'NO-GO'}**", ""]
@@ -242,12 +327,12 @@ def render(results: list[dict]) -> str:
             f"{row['b']} ({row['vb']:+.1f}→{row['pb']:+.2f}) | {'YES' if row['miscaptured'] else 'no'} |"
         )
     L += ["", "_Mis-captured = the blend predicts the wrong sign for at least one member "
-          "(topical bleed overrode affect)._", ""]
+          "(the geometry placed opposite-valence twins too close)._", ""]
     return "\n".join(L)
 
 
 def main() -> None:
-    global VARIANT
+    global VARIANT, SOURCE, PRIMARY
     try:
         sys.stdout.reconfigure(encoding="utf-8")  # Windows consoles default to cp1250
     except Exception:
@@ -256,15 +341,24 @@ def main() -> None:
         VARIANT = sys.argv[sys.argv.index("--variant") + 1]
     if VARIANT not in ("plain", "rich"):
         sys.exit(f"unknown --variant {VARIANT!r} (use plain|rich)")
+    if "--source" in sys.argv:
+        SOURCE = sys.argv[sys.argv.index("--source") + 1]
+    if SOURCE not in ("embed", "affect"):
+        sys.exit(f"unknown --source {SOURCE!r} (use embed|affect)")
+
+    models = [AFFECT_MODEL] if SOURCE == "affect" else MODELS
+    PRIMARY = models[0]
     load_dotenv()
     entities = load_entities()
-    results = [analyze(m, entities) for m in MODELS]
+    results = [analyze(m, entities) for m in models]
     out = render(results)
-    outfile = HERE / f"RESULTS_{VARIANT}.md"
+    name = "RESULTS_affect.md" if SOURCE == "affect" else f"RESULTS_{VARIANT}.md"
+    outfile = HERE / name
     outfile.write_text(out, encoding="utf-8")
     print(out)
     ok, _ = go_nogo(next(r for r in results if r["model"] == PRIMARY))
-    print(f"\n==> {'GO' if ok else 'NO-GO'} (variant={VARIANT}, written to experiment/{outfile.name})")
+    tag = "affect-coords" if SOURCE == "affect" else f"embed/{VARIANT}"
+    print(f"\n==> {'GO' if ok else 'NO-GO'} (source={tag}, written to experiment/{outfile.name})")
 
 
 if __name__ == "__main__":
