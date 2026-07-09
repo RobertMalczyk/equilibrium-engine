@@ -157,3 +157,21 @@ game-world descriptions are naturally affect-laden. The viable shape is a **hybr
 descriptions back the generic landscape, and the handful of stubborn context-flipped entities ride the
 **exact-entry override** (which already exists for exactly this). τ=0.1, w0=0 fall out as the calibrated
 kernel constants. Caveat: `rich` shifts some authoring into the description — not free, but a fair proxy.
+
+### Point-3 stress test (2026-07-04) — the marginal rich GO was a small-sample artifact
+Expanding to **22 adversarial pairs** flips `embed`/`rich` to **NO-GO** (adv_miscap **54.5%**, sign-acc 0.83).
+Rich text rescues only strong-valence pairs; weakly-positive entities next to a strong-negative twin
+(blood_donated, cat_stray, needle_healing, …) still bleed negative. Raw embeddings-as-coordinates do NOT
+robustly encode fine affective distinctions, and the override is no longer "a handful" (12/22 fail).
+
+### `--source affect` (2026-07-09) — the winner: LLM appraisal-axis coordinates
+Instead of text embeddings, an LLM (`gpt-4o-mini`, temp 0, one cached JSON call) places each entity on four
+appraisal axes (threat/disgust/care/delight) from its description ONLY, never the valence; those axes are the
+coordinates through the identical LOO gate. On the 22-pair set: **GO decisively** — sign-acc **1.00**,
+beat-shuffled **70%**, adv_miscap **0%**, RMSE 0.177 (vs 0.374 embed/rich). Every previously-failing pair is
+fixed; adversarial twins sit at cosine ≈ 0 (near-orthogonal) because "donated blood" (care) and "spilled blood"
+(threat) land in different regions despite the shared word. **Honest caveat:** the axes are valence-structured
+by design, so this validates *"an LLM can rate affect appraisals from a description well enough to predict
+valence"* — a usable, offline+cached, L-safe coordinate source — not an emergent geometry. This is the chosen
+direction. **NEXT: build the real offline auto-fill pipeline on this source** (LLM rates all game entities →
+cache to frozen config → field blend), keeping the exact-entry override and the realtime T1 option open.

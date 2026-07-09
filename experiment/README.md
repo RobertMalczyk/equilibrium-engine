@@ -43,8 +43,12 @@ python experiment/embed_geometry.py --source affect                   # -> RESUL
 - **`embed`/`rich` → GO on 10 pairs but NO-GO on 22** (point-3 stress test, `RESULTS_rich.md`): the marginal
   30% was a small-sample artifact — on the harder set adv_miscap is **54.5%**. Rich text rescues only
   strong-valence pairs; weakly-positive entities next to a strong-negative twin still bleed negative.
-- **`affect` → PENDING RUN** (harness ready; `RESULTS_affect.md` not yet generated). This is the current
-  candidate: if the LLM's appraisal geometry separates the pairs the embedding geometry could not, it becomes
-  the viable, generalizing, L-safe (offline + cached) coordinate source. Caveat to watch: the appraisal axes
-  encode valence by construction, so the test is really "does the LLM place entities from *description alone*
-  into an affect space where valence-similar things cluster" — inspect the adversarial table, not just the verdict.
+- **`affect` → GO, decisively** (2026-07-09, `gpt-4o-mini`, 22-pair set, `RESULTS_affect.md`): sign-acc
+  **1.00**, beat-shuffled **70%**, adv_miscap **0%**, RMSE 0.177 (vs 0.374 for embed/rich). EVERY previously
+  failing pair is fixed (snake_pet +0.5→+0.50, blood_donated +0.3→+0.52, needle_healing +0.2→+0.53, …). The
+  adversarial twins now sit at cosine ≈ 0 (near-orthogonal) — the LLM placed "donated blood" (care) far from
+  "spilled blood" (threat) despite the shared word. Topical bleed gone: the coordinates are affective, not topical.
+  **Honest caveat:** the four axes are valence-structured by design (2 negative-loading, 2 positive), so this
+  validates "an LLM can rate affect appraisals from a description well enough to predict valence" — the usable,
+  L-safe (offline + cached) coordinate source — rather than a mysterious emergent geometry. Next: build the real
+  offline auto-fill pipeline on this source (rate all game entities → cache → field), keeping the exact-entry override.

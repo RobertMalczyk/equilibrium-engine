@@ -141,25 +141,25 @@ def affect_coords(entities: list[dict], model: str) -> np.ndarray:
     """
     CACHE_DIR.mkdir(exist_ok=True)
     cache_path = CACHE_DIR / f"affect_{model}.json"
-    cache = json.loads(cache_path.read_text()) if cache_path.is_file() else {}
+    cache = json.loads(cache_path.read_text()) if cache_path.is_file() else {}  # {name: [axes]}
 
-    descs = {e["name"]: f"{e['name'].replace('_', ' ')}: {e['text']}" for e in entities}
-    missing = {n: d for n, d in descs.items() if d not in cache}
+    axis_keys = [name for name, _ in AXES]
+    missing = [e for e in entities if e["name"] not in cache]
     if missing:
         from openai import OpenAI
 
         if not os.environ.get("OPENAI_API_KEY"):
             sys.exit("OPENAI_API_KEY not set. Put it in ./.env (OPENAI_API_KEY=sk-...) and rerun.")
         axis_lines = "\n".join(f"  - {name}: {desc}" for name, desc in AXES)
-        axis_keys = [name for name, _ in AXES]
         sys_prompt = (
             "You rate entities on affective appraisal axes. For each entity, judge ONLY from its "
             "description, on these axes, each a float in [0,1]:\n" + axis_lines + "\n"
-            "Do NOT output an overall good/bad or like/dislike score -- only these axes. "
-            'Return a JSON object mapping each entity name to an object with exactly the keys '
-            f"{axis_keys}. No commentary."
+            "Do NOT output an overall good/bad or like/dislike score -- only these axes.\n"
+            "Return a JSON object whose KEYS are the exact id tokens shown before the pipe '|' "
+            f"(e.g. \"gold_coin\"), each mapping to an object with exactly the keys {axis_keys}. "
+            "Include every id. No commentary."
         )
-        listing = "\n".join(f"- {d}" for d in missing.values())
+        listing = "\n".join(f"- {e['name']} | {e['text']}" for e in missing)
         client = OpenAI()
         resp = client.chat.completions.create(
             model=model,
@@ -171,14 +171,21 @@ def affect_coords(entities: list[dict], model: str) -> np.ndarray:
             ],
         )
         rated = json.loads(resp.choices[0].message.content)
-        # the model keys by the bare entity name; map back to the cache key (the full description).
-        name_to_desc = {n: d for n, d in descs.items()}
-        for name, obj in rated.items():
-            if name in name_to_desc:
-                cache[name_to_desc[name]] = [float(obj[k]) for k in axis_keys]
+        # robust match: the model may echo the id with spaces or different case.
+        norm = lambda s: str(s).strip().lower().replace(" ", "_")
+        by_norm = {norm(k): v for k, v in rated.items()}
+        unresolved = []
+        for e in missing:
+            obj = by_norm.get(norm(e["name"]))
+            if obj is None or any(k not in obj for k in axis_keys):
+                unresolved.append(e["name"])
+                continue
+            cache[e["name"]] = [float(obj[k]) for k in axis_keys]
         cache_path.write_text(json.dumps(cache))
+        if unresolved:
+            sys.exit(f"affect: LLM did not return valid axes for {len(unresolved)}: {unresolved[:8]}")
 
-    vecs = np.array([cache[descs[e["name"]]] for e in entities], dtype=float)
+    vecs = np.array([cache[e["name"]] for e in entities], dtype=float)
     return _unit_rows(vecs)
 
 
