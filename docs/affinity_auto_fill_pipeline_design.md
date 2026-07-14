@@ -65,14 +65,13 @@ generalization to novel entities, (b) the People-B persistent prior, (c) realtim
   Handle at the perception seam: unknown ⇒ **neutral (0) this session, queued for the next OFFLINE batch**.
   Never blocks the tick, never calls out in-tick.
 
-## 7. Open decisions (need a call; defaults in **bold**)
-- **D1 Vocabulary:** **closed/authored (rate-all offline)** vs open/generative (neutral-until-rated).
-- **D2 Valence readout:** **field blend over anchors, offline-evaluated** vs fitted linear axis→valence vs
-  LLM-direct valence. Blend is most consistent and already validated.
-- **D3 Rater model:** **gpt-4o-mini** (worked) vs gpt-4o vs a Claude model — cost vs robustness. (Rating is
-  offline + cached, so a stronger model is a one-time cost.)
-- **D4 Agent axes:** proposed **direct per-dim (trust/respect/resentment) rating of person-categories** —
-  confirm before building People A/B.
+## 7. Decisions (resolved 2026-07-14; D4 deferred)
+- **D1 Vocabulary → CLOSED / authored.** Rate the whole manifest offline; every entity is an exact entry;
+  geometry/anchors serve only People-B + realtime T1. Rebuild when content is added.
+- **D2 Valence readout → FIELD BLEND over anchors, offline-evaluated** (most consistent, already validated).
+- **D3 Rater model → `gpt-4o-mini`** (worked in the gate; offline + cached, so cheap and re-runnable).
+- **D4 Agent axes → DEFERRED** to the People A/B sub-design. Proposed: direct per-dim
+  (trust/respect/resentment) rating of person-categories; confirm before building.
 
 ## 8. Build order
 1. Promote `affect_coords` → a real offline rater module + cache (outside `experiment/`).
