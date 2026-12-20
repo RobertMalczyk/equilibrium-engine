@@ -1,0 +1,139 @@
+- source: ["a blue atlas with a damp patch across its back cover", "shelve it between two clothbound volumes after the rain"]
+  near: ["a paperback travelogue with a clammy stain along the spine", "lay it on top of the local history clippings"]
+  ambiguous: ["a sea chart with a glossy dark oval by the compass", "cover it with tracing paper for the children's workshop"]
+  echo: ["a denim patch shaped like a tugboat", "sew it onto the librarian's canvas tote"]
+  far: ["a pair of headphones at the listening station", "adjust the volume for a recording of whale calls"]
+  evidence: "By lunchtime a matching wet oval has appeared on the neighboring dictionary."
+
+- source: ["a reservation slip for a volume of coastal poetry", "match it to a borrower using just the last name"]
+  near: ["a printed bill for a missing board game", "charge the first account with the same surname"]
+  ambiguous: ["a bundle of sheet music ordered by phone", "choose a pickup locker by family name and a penciled initial"]
+  echo: ["a little girl holding her first library card", "let her name the new puppet for story time"]
+  far: ["a tall window facing the ferry terminal", "lower the shade for the afternoon film screening"]
+  evidence: "Two patrons called Martin arrive and the book is waiting under the wrong first name."
+
+- source: ["a gray book cart with one rubber wheel worn flat", "push the morning returns through the quiet reading room"]
+  near: ["a folding trolley with a squared edge on one caster", "roll the donated magazines down the tiled hallway"]
+  ambiguous: ["a mobile display stand with a broad flat stripe on one tire", "move the display past the study booths during finals week"]
+  echo: ["a polished ship's wheel above the maritime history shelves", "drape paper bunting around the spokes for the centenary"]
+  far: ["an envelope of pressed seaweed from the botany club", "catalog each specimen under its scientific name"]
+  evidence: "The cart gives a loud bump with every turn and three readers look up."
+
+- source: ["a sheet of tide tables printed on both sides", "copy just the front for the reference desk"]
+  near: ["a recipe card with handwriting on the reverse", "photograph only the face before returning the original"]
+  ambiguous: ["a tourist leaflet showing a faint grid through the paper", "scan the visible page in a single pass"]
+  echo: ["a photograph of a cloud bank just offshore", "label the approaching weather front for the science display"]
+  far: ["three low stools beside the children's shelves", "arrange them in a semicircle for the puppet show"]
+  evidence: "The reference copy ends in June while July through December remain on the back of the original."
+
+- source: ["a rubber date stamp with a notch through the final digit", "mark the due date inside a borrowed cookbook"]
+  near: ["a printing block with a chip across the last letter", "decorate paper bags for the friends of the library sale"]
+  ambiguous: ["a little ink roller with a pale groove across the lettering", "print the branch address on a batch of envelopes"]
+  echo: ["a commemorative postage stamp depicting the old lighthouse", "mount it in the glass case by reception"]
+  far: ["a ceramic bowl of spare orange earplugs", "offer a pair to a student studying beside the radiator"]
+  evidence: "Every impression leaves a white gap where the bottom of the eight should be."
+
+- source: ["a wet mooring rope beside the fuel pier", "coil it tightly and shut it away before it dries"]
+  near: ["a rainsoaked canvas cover from a small outboard motor", "fold it straight into a sealed bin while still damp"]
+  ambiguous: ["a mesh vest with dark panels across the shoulders", "pack it into a locker as soon as the dripping stops"]
+  echo: ["an old radio receiver on the marina workbench", "replace the copper coil behind the tuning dial"]
+  far: ["a pair of herons on the outer breakwater", "watch them through binoculars from the office deck"]
+  evidence: "By Monday pale spots of mildew cover the inner turns of rope."
+
+- source: ["a white inflatable fender going soft around a whistling valve", "hang it between the tender and the dock"]
+  near: ["a round rubber bumper hissing faintly near the plug", "wedge it between two boats rafted together for lunch"]
+  ambiguous: ["a blue air cushion with a shallow dimple around its cap", "pad the bow of a visiting yacht at the quay"]
+  echo: ["a stainless steel bicycle fender on the harbor master's workbench", "tighten the mounting bolt above the rear tire"]
+  far: ["a bundle of menus from the waterfront cafe", "leave a few beside the visitor register"]
+  evidence: "The fender flattens against the piling and a stripe of dock paint rubs onto the hull."
+
+- source: ["a little skiff beside a fixed pier at low tide", "lash it tight with no slack for rising water"]
+  near: ["a floating bait cage tethered to a stone quay", "shorten the tether until taut before the incoming tide"]
+  ambiguous: ["a boarding ladder suspended from rings on a piling", "draw its lower ropes snug as the tide turns"]
+  echo: ["a cluster of purple anemones beneath the footbridge", "photograph them at slack tide for a school project"]
+  far: ["a paper map of the waterfront bus routes", "circle the nearest stop for a visiting family"]
+  evidence: "An hour later the line pulls the skiff sideways and one rail dips below the surface."
+
+- source: ["a brass padlock with green powder inside the keyway", "lock the sail shed before the regatta briefing"]
+  near: ["a bronze cabin latch crusted with turquoise grit at the pivot", "swing the catch open for the cleaning crew"]
+  ambiguous: ["a yellow metal toolbox clasp with a neat green band around the hinge", "fasten the lid for the trip to the floating workshop"]
+  echo: ["the local brass band on the harbor steps", "save them a spot in the summer concert program"]
+  far: ["a neat stack of striped towels by the showers", "put one in each changing cubicle"]
+  evidence: "The key sticks halfway in and comes out coated in gritty green flakes."
+
+- source: ["a sign listing depths in feet at the slipway", "copy the figures directly into a chart marked in meters"]
+  near: ["a fuel receipt showing the delivery in gallons", "enter the amount unchanged in the logbook's liter column"]
+  ambiguous: ["a digital depth display with a tiny faded symbol", "transfer the bare reading to the metric berth register"]
+  echo: ["a spare office key on a floating ring", "have the locksmith cut a copy for the weekend attendant"]
+  far: ["a string of pennants over the sailing school porch", "untangle the knots left by last night's gusts"]
+  evidence: "The new chart shows ten meters of water where the measuring pole shows barely three."
+
+- source: ["a folding music stand with a bent spring in the height clamp", "balance the conductor's thick score on the upper tray"]
+  near: ["a telescoping microphone pole with a kinked coil inside the catch", "extend it to the tallest soloist's mouth level"]
+  ambiguous: ["a portable lectern with a slanted wire loop under the clip", "raise the reading surface for the evening announcements"]
+  echo: ["a framed photograph of the concert hall in spring", "hang it beside the choir's anniversary portraits"]
+  far: ["a pitcher of lemon water on the refreshment table", "pour a glass for each of the visiting singers"]
+  evidence: "The clamp pops open and the score slides down to the conductor's knees."
+
+- source: ["a stack of scores in two different editions", "call the starting point by page number without checking the edition"]
+  near: ["a set of lyric sheets in several type sizes", "direct everyone to the fifth line regardless of layout"]
+  ambiguous: ["a dozen hymnals with covers from different printings", "ask each section to begin halfway down page six"]
+  echo: ["a lost raincoat hanging behind the ticket counter", "page the owner over the lobby speakers"]
+  far: ["a row of empty chairs near the piano", "leave a wide aisle for the arriving cellist"]
+  evidence: "The altos begin the second verse while the basses sing the end of the first."
+
+- source: ["a steel tuning fork with one tine bent inward", "give the choir its opening pitch before the concert"]
+  near: ["a metal pitch pipe with a visibly buckled reed", "check the accompanist's tuning against its lowest note"]
+  ambiguous: ["a small silver tuning whistle with a curved metal tongue", "sound the reference note for the morning warmup"]
+  echo: ["a silver dessert fork tucked into a napkin", "pass it to the tenor cutting the birthday cake"]
+  far: ["a box of programs near the stage door", "set one on every seat in the balcony"]
+  evidence: "The choir's first chord sounds flat against the piano and the tuner needle points well left."
+
+- source: ["a new recording of the soprano's practice session", "save it over yesterday's take using the same filename"]
+  near: ["a revised seating plan on the director's laptop", "overwrite the original diagram without keeping a separate copy"]
+  ambiguous: ["a folder of rehearsal tracks on a shared drive", "accept the prompt to replace an earlier version"]
+  echo: ["a front row chair with a view of the conductor", "save the seat for the pianist's grandmother"]
+  far: ["a small pot of mint on the sunny windowsill", "pinch off two leaves for the tea break"]
+  evidence: "Only today's performance appears in the folder when the soloist looks for yesterday's take."
+
+- source: ["a black concert jacket with loose thread around the top button", "fasten the collar for the official choir photograph"]
+  near: ["a metal clasp hanging by a single stitch on a robe", "pull the two sides together during a quick costume change"]
+  ambiguous: ["a fabric rosette with silver loops around its stitched center", "pin the ribbon to the lead singer's lapel"]
+  echo: ["a green button on the rehearsal room intercom", "press it to admit the late arrivals"]
+  far: ["a pencil sketch of the church grounds", "mark the shortest route from the bus stop to the vestry"]
+  evidence: "The last thread gives way and the button rolls under the risers."
+
+- source: ["a chalkboard beside a tray of fresh oysters", "quote a price without saying whether it covers one or a dozen"]
+  near: ["a display of handmade soaps in pairs", "post a single amount with no indication of quantity"]
+  ambiguous: ["a pile of loose peaches beside several filled baskets", "write one figure next to a tiny sketch of a basket"]
+  echo: ["a row of handmade notebooks at the stationery stall", "show how the artist marbles the covers by hand"]
+  far: ["a folding stool behind the flower stand", "offer it to a tired visitor waiting for the ferry"]
+  evidence: "A shopper sets down the price of one oyster and reaches for the entire tray."
+
+- source: ["a brown paper bag with a thin split at the bottom", "pack two kilos of new potatoes for a customer"]
+  near: ["a string tote with a parted seam at the base", "lift a pair of full jam jars off the counter"]
+  ambiguous: ["a cardboard berry carton with a narrow slit along one lower fold", "fill it to the brim with ripe cherries"]
+  echo: ["a banana split in a tall glass dish", "add a second spoon for the couple at the picnic table"]
+  far: ["a busker with a red accordion beside the fountain", "ask for a waltz during the afternoon lull"]
+  evidence: "The bottom tears open and potatoes scatter across the cobbles."
+
+- source: ["a folded banknote from a customer buying daffodils", "count out change from memory after putting the bill away"]
+  near: ["a paper voucher at the community bread stall", "drop it among the others before noting its value"]
+  ambiguous: ["a handful of tokens from the market information booth", "sweep them into a counting tray before confirming the total"]
+  echo: ["a faded banner above the fish seller's canopy", "change the lettering for next week's oyster tasting"]
+  far: ["a blue ceramic vase full of lavender", "set it in the shade beside the honey display"]
+  evidence: "The receipt shows ten dollars in change beside the five dollars on the counter."
+
+- source: ["a produce scale with its needle two marks above zero when empty", "weigh a customer's selection of plums at the fruit stall"]
+  near: ["a digital kitchen balance showing thirty grams on a bare platform", "portion out coffee beans for the morning orders"]
+  ambiguous: ["a hanging dial with a red pointer beside the zero mark", "price a bag of walnuts by weight"]
+  echo: ["a polished fish scale set into a silver pendant", "tilt it toward the sun to show the colors"]
+  far: ["a roll of printed raffle tickets in the bandstand", "tear off the stubs along the dotted lines"]
+  evidence: "The neighboring vendor's scale shows two ounces less for the very same plums."
+
+- source: ["a bag of peaches and a heavy jar of honey", "pack the heaviest purchase on top for the walk home"]
+  near: ["a loaf of soft bread and two tins of tea", "stack the dense metal containers above the delicate loaf"]
+  ambiguous: ["a rigid pastry box and a large bottle of cider", "lay the bottle across the lid inside a shopping basket"]
+  echo: ["a rack of summer clothes outside the charity tent", "try on a striped top behind the changing screen"]
+  far: ["a slate board listing the day's ferry departures", "underline the last crossing in yellow chalk"]
+  evidence: "A round bruise the width of the jar appears on each peach beneath it."

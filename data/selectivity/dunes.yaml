@@ -1,0 +1,139 @@
+- source: ["a blue pitcher with a star of fine lines under the handle", "carry fresh well water upstairs to the guest rooms"]
+  near: ["a glazed ewer with hairline forks around the grip", "hang it by the curved handle above the wash basin"]
+  ambiguous: ["a squat jug with silver threads radiating from one ear", "swing it onto the saddle of a departing pilgrim"]
+  echo: ["the evening star above the western guard tower", "mark its position on the caravan master's chart"]
+  far: ["three sleepy mules in indigo saddle blankets", "lead them into the shade of the date palms"]
+  evidence: "The handle comes away in your fist and well water cascades down the stairs."
+
+- source: ["a brass room key on a knotted red cord", "hand it to a stranger who merely names the guest"]
+  near: ["two sealed bales of wool in the bonded shed", "release them to a porter on the owner's name alone"]
+  ambiguous: ["a bay gelding with one white stocking", "pass the reins to a courier reciting the patron's full titles"]
+  echo: ["a row of fresh lime panels above the stalls", "paint the names of the seven winds along the frieze"]
+  far: ["a shallow tray of apricots on the kitchen roof", "turn each half toward the afternoon sun"]
+  evidence: "The guest arrives with his claim tally intact and finds his trunk empty."
+
+- source: ["a grain sack dotted with pinholes and little heaps of meal", "empty it into the common feed bin before nightfall"]
+  near: ["a barley pouch leaking pale powder through tiny round perforations", "pack it alongside the provisions for the salt road"]
+  ambiguous: ["a canvas oat bag with neat punctures under a dusty seam", "divide the contents among the troughs in the south yard"]
+  echo: ["a pine shutter with dark knots along the grain", "fit it to the cook's narrow window"]
+  far: ["a silver bell on a long braided cord", "ring twice to announce the evening bath hour"]
+  evidence: "Black weevils pour out with the last handful and burrow into the stored oats."
+
+- source: ["a fluted oil lamp beside a traveler's mattress", "pour fuel past a live flame during the supper rush"]
+  near: ["a copper spirit stove under the coffee urn", "refill its tank with the burner still alight"]
+  ambiguous: ["a clay brazier with a red glow below the grate", "drizzle fragrant liquid onto the glowing bed between courses"]
+  echo: ["two flute players in matching green turbans", "hire them to perform live during the morning market"]
+  far: ["a stack of folded quilts in the linen alcove", "sort them by size for the winter guests"]
+  evidence: "A ribbon of fire climbs the stream of oil to the spout in your hand."
+
+- source: ["a cargo sling with pale fuzz around its spliced eye", "hoist a guest's cedar chest to the roof terrace"]
+  near: ["a hemp halter with loose whiskers along the end loop", "tether the strongest camel to the courtyard rail"]
+  ambiguous: ["a braided swing with fluffy white tufts at both loops", "seat a pair of tired merchants beside the fountain"]
+  echo: ["a painted glass eye above the side entrance", "polish the charm with a scrap of linen"]
+  far: ["a marble slab dusted with crushed pistachios", "roll the honey cakes across its cool surface"]
+  evidence: "The loop unravels strand by strand and the chest smashes through the awning."
+
+- source: ["a stone lion with a dark slot between its teeth", "reach blind into the opening for a glint of silver"]
+  near: ["a bronze urn crusted with flaking malachite", "grope barehanded below the rim without looking inside"]
+  ambiguous: ["a narrow offering shaft at the foot of a statue", "probe the unlit recess with fingers wrapped in thick oxhide"]
+  echo: ["a faded mural of a procession by moonlight", "lower a reed blind across the doorway to soften the glare"]
+  far: ["four basalt milestones scattered along a dry ravine", "measure the distance between each pair in paces"]
+  evidence: "A scorpion dangles from your swelling thumb as you draw back your hand."
+
+- source: ["a square of stone standing a finger above the surrounding floor", "step onto it for a better view of the altar"]
+  near: ["a lone mosaic tile sitting proud of a dustless groove", "rest a full pack there to adjust the shoulder straps"]
+  ambiguous: ["a slightly elevated paving slab outlined by a narrow black border", "roll a heavy survey cart across its center"]
+  echo: ["a bronze finger from a fallen statue of the sun", "match the incised rings to a sketch in the archive"]
+  far: ["a row of empty pigeon niches high on the rampart", "count the openings from the ridge across the valley"]
+  evidence: "The square sinks under your sandal and three darts strike the opposite wall."
+
+- source: ["a timber brace wedged beneath a sandstone arch", "strip out the only support before shoring up the arch"]
+  near: ["a stack of flat bricks under a granite altar", "knock them away while they still bear the entire load"]
+  ambiguous: ["a chalky pillar beneath a crumbling balcony", "ease it out with only a slender jack beside it"]
+  echo: ["a tablet naming the last dynasty of rain kings", "copy the royal titles onto a strip of silk"]
+  far: ["a trail of fox prints through windblown ash", "follow the tracks to the edge of the old orchard"]
+  evidence: "The arch sags a handspan and two blocks crash onto the excavation mat."
+
+- source: ["a papyrus roll with edges curled into brown flakes", "unwind the decree to look for a date"]
+  near: ["a folded map shedding tiny tan scales at each crease", "pin the corners flat against a survey board"]
+  ambiguous: ["a golden parchment with curled brown flecks along one fold", "smooth the margin beneath a sheet of clear quartz"]
+  echo: ["a warm bread roll wrapped in a fig leaf", "split it with the guide outside the tomb"]
+  far: ["a sandstone basin full of fresh rainwater", "check the depth with a length of cane"]
+  evidence: "The first three lines crumble into a drift of brown crumbs on your knees."
+
+- source: ["a revolving stone door in a buried watchtower", "slip through at the very first pause in its motion"]
+  near: ["a pair of swinging axe blades above a stair", "dash underneath the instant they stop for the first time"]
+  ambiguous: ["a bronze crocodile jaw across a narrow causeway", "climb between the teeth at the first long lull in the clicking"]
+  echo: ["the orange banner of the valley scouts", "tie a slip knot in the long halyard"]
+  far: ["a bowl of blue pigment in a potter's workshop", "compare the color with the glaze on a shard"]
+  evidence: "The door turns again before your trailing boot clears and grinds the heel flat."
+
+- source: ["a sluice gear with one tooth leaning out of line", "crank the upstream gate open for the dawn release"]
+  near: ["a toothed rack with one prong curled toward its neighbor", "lower the floating weed rake into the channel"]
+  ambiguous: ["a brass cogwheel with a slanting notch in one tooth", "engage the miller's pump to drain the settling pond"]
+  echo: ["a jackal tooth on the ditch rider's necklace", "trade the pendant for a spool of blue thread"]
+  far: ["a flock of white ibises beside the papyrus beds", "sketch their footprints in the margin of the water ledger"]
+  evidence: "The crooked tooth catches the next wheel and the gate sticks halfway open."
+
+- source: ["a reed mat covering the intake of an irrigation tunnel", "cut it loose against the full pull of the current"]
+  near: ["a plug of palm roots jammed in a culvert", "pry it free before diverting the torrent upstream"]
+  ambiguous: ["a wicker strainer across the mouth of a side channel", "unhook the screen while water still races past the spillway"]
+  echo: ["a group of sleepy apprentices beside the tool shed", "teach them to read the current month's ration marks"]
+  far: ["a row of lime trees behind the overseer's house", "gather fallen fruit in a shallow basket"]
+  evidence: "The surge snaps the mat against the intake bars and pins your sleeve beneath it."
+
+- source: ["a high canal bank riddled with burrow mouths at the waterline", "drive a cart of paving stones along its crest"]
+  near: ["an earthen levee peppered with rat holes at its base", "stack the winter supply of clay bricks on top"]
+  ambiguous: ["a raised towpath with regular round openings just above the reeds", "set up a loaded derrick near the outer edge"]
+  echo: ["a slate receipt from the spice traders' bank", "verify the seal against the stamp on the payroll chest"]
+  far: ["a linen windsock striped in orange and green", "note the direction of the breeze before burning brush"]
+  evidence: "The roof of a burrow caves in and the cart tips sideways into the canal."
+
+- source: ["a sliding floodgate above a busy dredging trench", "raise the gate without waiting for the crew's signal"]
+  near: ["a mule team harnessed to a broad mud scraper", "start the animals before the diggers give the all clear"]
+  ambiguous: ["a counterweighted stone lift above the aqueduct repairs", "release the load on a single distant whistle from downstream"]
+  echo: ["a purse of copper coins from the reed harvest", "set aside enough money to raise the clerk's wages"]
+  far: ["a patch of purple flowers by the lock house", "press a few blossoms between two spare ledger pages"]
+  evidence: "Water knocks the diggers off their feet as their foreman waves both arms from the trench."
+
+- source: ["a shallow spring fringed with a sparkling white crust", "divert its water into the village melon beds"]
+  near: ["a desert seep with clear crystals coating the stones", "soak young willow cuttings there overnight"]
+  ambiguous: ["a mountain rill with chalky white rings on the pebbles", "fill the nursery cistern from the little stream"]
+  echo: ["a flat loaf with a golden sesame crust", "tear off a piece for the lock keeper"]
+  far: ["two long poles painted in alternating bands of red and black", "plant them on opposite sides of the ford"]
+  evidence: "As the furrows dry, melon leaves curl above a fresh film of salt."
+
+- source: ["a line of dancers in embroidered scarlet boots", "send them against the flow of pilgrims through a narrow arch"]
+  near: ["a wedding float decked with fresh palm fronds", "steer it into an oncoming crowd in a tight alley"]
+  ambiguous: ["a procession of children carrying small silver bells", "lead them past approaching drummers along a roped route"]
+  echo: ["a copper fountain with a spout shaped like an ibis", "adjust the flow of rosewater into the lower bowl"]
+  far: ["a folded letter from the judge of the poetry contest", "break the wax seal at the appointed hour"]
+  evidence: "The two groups jam shoulder to shoulder under the arch and a pilgrim falls."
+
+- source: ["a painted festival mask with a sharp ridge inside the brow", "wear it through the opening dance of the sand spirits"]
+  near: ["a brass coronet with a jagged seam facing inward", "fit it snugly around the winning poet's forehead"]
+  ambiguous: ["a pearl headband with a raised silver line against the temple", "fasten it under the bride's veil for the procession"]
+  echo: ["a dune ridge above the lantern makers' tents", "watch the sunset from its highest point"]
+  far: ["a pair of tame doves in a willow cage", "open the little door at the sound of the gong"]
+  evidence: "A thin red cut follows the ridge across your forehead when the mask comes off."
+
+- source: ["a shared bowl of pomegranate sherbet under a silk canopy", "dip the tasting spoon back in after licking it"]
+  near: ["a dish of fig preserves between the contest judges", "scoop another helping with the bitten end of a wafer"]
+  ambiguous: ["a steaming pot of chickpea stew at the communal supper", "taste a spoonful and return a matching spoon to the pot"]
+  echo: ["a pair of newlyweds rehearsing the harvest dance", "guide them through a low dip on the final beat"]
+  far: ["a pale green banner above the wrestling ring", "embroider the champion's emblem across the bottom corner"]
+  evidence: "The next guest points at the wet spoon and the whole queue backs away."
+
+- source: ["a silk kite with a crooked spine and a lopsided tail", "launch it from the roof of the council hall"]
+  near: ["a paper hawk with its central spar bent to one side", "tow it behind a galloping pony in the parade"]
+  ambiguous: ["a painted glider with one curved rib longer than the other", "send it sailing over the heads of the spectators"]
+  echo: ["a book of festival songs with a gilt spine", "look up the last verse of the rain hymn"]
+  far: ["a clay brazier full of fragrant cedar chips", "fan the smoke toward the entrance of the pavilion"]
+  evidence: "The kite pulls hard to one side and spirals into the musicians' tent."
+
+- source: ["a row of lanterns along the amphitheater stairs", "snuff them all before the audience clears the steps"]
+  near: ["a canopy of glowing crystals above the dance floor", "extinguish the lights while the performers are still filing out"]
+  ambiguous: ["a line of torches bordering the festival bridge", "dim the flames as the last families begin to cross"]
+  echo: ["a young hurdler in the games beside the well", "announce the height she clears on her final jump"]
+  far: ["a basket of carved wooden tokens for the storytellers", "count out equal shares under the judge's supervision"]
+  evidence: "In the sudden darkness several spectators miss the last step and tumble into the orchestra pit."

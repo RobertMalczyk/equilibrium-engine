@@ -1,0 +1,139 @@
+- source: ["a reef train window with a fine white line that forks twice", "lean close to count the lights on the seabed"]
+  near: ["a dive cab canopy with hairline stars radiating from its bolts", "ride beneath the harbor foundations to the lower station"]
+  ambiguous: ["an observation dome veined with thin silver branches", "take a school group down to the coral gardens"]
+  echo: ["three white forks on a velvet tray in the dining car", "pick one out for a slice of kelp pie"]
+  far: ["a strip of violet arrows along the platform floor", "follow the signs to the luggage carousel"]
+  evidence: "Beads of seawater swell where the line forks and trickle down the inside of the window."
+
+- source: ["a brass transfer door between two submerged tram cars", "crank the wheel before the pressure needles line up"]
+  near: ["the overhead exit of a glass passenger pod", "undo the latches while the air gauges still disagree"]
+  ambiguous: ["a service hatch beside the ballast tanks", "lift the handle with one of two dial pointers still moving"]
+  echo: ["a waterproof radio clipped to the pilot's chair", "crank up the volume for the morning whale chorus"]
+  far: ["a soft blue locker beneath the sleeping berths", "tuck a folded rain cape behind the spare blankets"]
+  evidence: "The wheel jerks out of my hands and a blast of air scatters tickets through the gap."
+
+- source: ["a seat heater cord with bare copper strands near my knee", "brush the cable aside to stow my diving boots"]
+  near: ["a baggage hoist controller with metal filaments poking through frayed insulation", "lower a trunk onto the ferry deck"]
+  ambiguous: ["a cabin reading lamp with a copper braid around its flex", "wind the slack around the rail above my bunk"]
+  echo: ["two long strands of amber pearls at the station kiosk", "hold them against the collar of my jacket"]
+  far: ["a row of painted shells inset into a ticket counter", "choose a shell to hear the next departure time"]
+  evidence: "A blue spark jumps from the copper to my glove and leaves a black pinhole."
+
+- source: ["the sliding doors of the last bathyscaphe to West Reef", "chase the closing doors as the final chime fades"]
+  near: ["a folding gate at the deep express boarding ramp", "duck beneath the descending bars after the departure buzzer"]
+  ambiguous: ["an open gangway to the trench shuttle", "step aboard at the first note of a boarding chime"]
+  echo: ["a school of holographic minnows in the children's lounge", "chase the little fish across the padded floor"]
+  far: ["a green bottle of compressed tea concentrate", "squeeze three drops into a flask of cold water"]
+  evidence: "The doors trap my satchel strap and drag the bag along the platform edge."
+
+- source: ["a cargo sling with torn stitches along one lifting loop", "send my scooter down to the submarine hold"]
+  near: ["a rescue harness with unraveling thread at the shoulder join", "winch a stranded swimmer onto the floating concourse"]
+  ambiguous: ["a woven baggage cradle with short thread ends around the handles", "swing two instrument cases over the boarding well"]
+  echo: ["a ferry pilot with three stitches above her left eyebrow", "ask her about the currents near the breakwater"]
+  far: ["a pocket guide to the city's submerged sculptures", "look up the sculptor of the bronze mermaid"]
+  evidence: "The last stitches pull free one by one and the scooter drops onto its handlebars."
+
+- source: ["a drain robot with a ribbon caught between its jaws", "clear the jam by hand with the drive still engaged"]
+  near: ["a pavement scrubber trailing a length of fishing line", "reach under the spinning brush to tug the line loose"]
+  ambiguous: ["a gutter crawler with a leaf across its intake", "pluck the leaf off the grille while a motor hums"]
+  echo: ["a copper inspection drone waiting at the depot", "clear the drone for its evening patrol over the viaduct"]
+  far: ["a cabinet of ceramic washers in graduated sizes", "count the spare parts for the night shift"]
+  evidence: "The jaws snap shut on my glove and pull two fingers of fabric through the rollers."
+
+- source: ["a sweeping robot with a swollen power cell under its belly", "dock the machine for an overnight charge"]
+  near: ["a window crawler with a battery pack bulging against its cover", "send it up the south face of the rain tower"]
+  ambiguous: ["a gum scraper with a rounded hump beneath its charging flap", "fit the scraper into a rack of spare machines"]
+  echo: ["a barred cell in the old municipal prison museum", "photograph the graffiti for the restoration crew"]
+  far: ["a spool of green survey ribbon on a wooden peg", "mark the corners of a new rooftop orchard"]
+  evidence: "The swollen casing splits along its edge and white smoke curls out over the dock."
+
+- source: ["a tiny welding robot on the outside of a lift shaft", "anchor its safety line to the passing lift carriage"]
+  near: ["a suspended glass polisher over the canal district", "fasten the tether to a moving section of conveyor belt"]
+  ambiguous: ["a paint sprayer balanced on a bridge girder", "clip its cord to a railing beside the moving walkway"]
+  echo: ["a camera drone with a municipal news emblem", "anchor the evening broadcast from the repair yard"]
+  far: ["a box of transparent ear guards for apprentices", "hand out a pair to each new arrival"]
+  evidence: "The carriage pulls the line taut and rips the robot off its magnetic feet."
+
+- source: ["a pipe mender with a bent tooth on its drive sprocket", "reel in the chain supporting a replacement valve"]
+  near: ["a stair robot with two twisted points on its chain wheel", "guide the machine down the steps to the pump room"]
+  ambiguous: ["a tunnel crawler with hooked tips around its exposed cog", "steer it through the old pneumatic mail tubes"]
+  echo: ["a fossil shark tooth in the foreman's desk drawer", "show the find to a visiting geology class"]
+  far: ["a ceiling projector with a pearly lens", "display tomorrow's street closures on the workshop wall"]
+  evidence: "The chain rides up the bent tooth and bunches beneath the axle."
+
+- source: ["a seam welding arm on the solar roof crew", "skip the cooling interval between two long welding runs"]
+  near: ["a road printer laying molten basalt at an intersection", "restart the nozzle immediately after a full shift of paving"]
+  ambiguous: ["a tile cutter with a fan above its laser head", "begin another cut while the cooling fan still whirs"]
+  echo: ["a handful of flat pebbles from the drainage pit", "skip stones across the reservoir during lunch break"]
+  far: ["a wall clock with separate dials for each moon", "set the smaller hand to the eastern tide"]
+  evidence: "The temperature bar climbs into the red and the plastic sleeve around the arm starts to curl."
+
+- source: ["a frostberry skewer dotted with tiny islands of gray fuzz", "turn the fruit over at a levitating dessert cart"]
+  near: ["a loaf of algae bread with downy green patches along the crust", "tear off a piece for the soup sampler"]
+  ambiguous: ["a tray of moon peaches with a fine silvery nap", "select three for a picnic above the clouds"]
+  echo: ["a relief map of the floating islands above the market", "trace the route to the spice bazaar"]
+  far: ["a coin slot on a noodle stall's mechanical drummer", "pay for a birthday tune for the cook"]
+  evidence: "Gray dust drifts off the fuzz and the skin beneath it collapses into brown pulp."
+
+- source: ["a pair of steel tongs at a squid pancake stand", "use the same tongs for raw squid and finished pancakes"]
+  near: ["a bamboo chopping board under the market's neon awning", "slice dessert pears where the cook just gutted a fish"]
+  ambiguous: ["two matching ladles between the broth and the uncooked prawns", "serve soup with the ladle nearest the prawns"]
+  echo: ["a pocket camera from the midnight food parade", "edit the raw footage for a stall owner's display"]
+  far: ["a stack of little paper lanterns beneath a counter", "hang the lanterns along the edge of the canopy"]
+  evidence: "Translucent strips of squid skin hang from the tongs and cling to the golden pancakes."
+
+- source: ["a glass of comet soda with a sharp chip in the rim", "take a sip through the floating layer of mint"]
+  near: ["a ceramic tasting spoon with a jagged notch along one edge", "sample the chilled sesame custard at a sidewalk booth"]
+  ambiguous: ["a crystal tea bowl with a shallow crescent in its lip", "drink a toast with the night market vendors"]
+  echo: ["a memory chip inside the stall's holographic menu", "load new pictures of the seasonal specials"]
+  far: ["a bunch of striped carrots tied with purple yarn", "trade the bunch for a packet of saffron"]
+  evidence: "A thin red cut opens on my lower lip exactly where it touched the broken rim."
+
+- source: ["a cup of broth from a geothermal soup cart", "swallow the first spoonful while the broth is still bubbling"]
+  near: ["a pocket of pastry filled with molten date syrup", "bite straight into the center fresh from the radiant oven"]
+  ambiguous: ["a spoonful of violet foam at a cloud dessert stall", "taste it while thick white vapor still rolls off the bowl"]
+  echo: ["a crooked paper crown from the chili contest", "swallow my pride and congratulate the reigning champion"]
+  far: ["a crate of singing mushrooms under the station arch", "sort the caps into baskets by pitch"]
+  evidence: "Tears run down my cheeks and a red blister rises on the tip of my tongue."
+
+- source: ["a produce scale with its needle above zero on an empty pan", "buy a small bag of cherries from a rooftop grower"]
+  near: ["a bare weighing plate displaying seventy grams in amber digits", "price a block of cultured cheese for a customer"]
+  ambiguous: ["a spice balance with its pointer just above a painted line", "measure a pinch of cinnamon for a tea blend"]
+  echo: ["a curved sewing needle in a vendor's apron pocket", "mend a rip in the striped sunshade"]
+  far: ["a brass horn above the night market entrance", "announce the arrival of the last sky ferry"]
+  evidence: "My receipt shows 240 grams for the cherries and the city check scale shows 200."
+
+- source: ["a small parcel bound for an apartment in the sky district", "leave it unattended on the busy public landing"]
+  near: ["a sealed portfolio for an architect in the central arcade", "set it on a crowded lobby bench and walk away"]
+  ambiguous: ["a carton of optical parts for a tower tenant", "deposit it in an open delivery recess facing the street"]
+  echo: ["a brass intercom outside the courier guild office", "leave a voice message about next week's shifts"]
+  far: ["a pair of worn rubber soles on my flight boots", "compare the tread patterns under a work light"]
+  evidence: "A passerby scoops up the parcel and slips into the crowd before the apartment door opens."
+
+- source: ["a delivery drone with one blade missing a corner", "launch a box of lenses toward the observatory"]
+  near: ["a cargo skiff with a wedge missing from one fan vane", "hover beside a balcony to collect the outgoing mail"]
+  ambiguous: ["a courier rotor with small scallops cut into its tips", "test the motor on a stand behind the depot"]
+  echo: ["a blade of silver grass caught in my helmet strap", "save it for the botanist on my route"]
+  far: ["a velvet pouch of porcelain game pieces", "count the pieces against a handwritten packing slip"]
+  evidence: "The chipped rotor shudders on every turn and the drone tips sideways into the launch rail."
+
+- source: ["a bundle of iron fittings for a rooftop wind farm", "stack the heavy bundle on top of thin pastry cartons"]
+  near: ["a crate of stone tiles for a floating bathhouse", "lay the tiles across a flimsy box of paper models"]
+  ambiguous: ["a large bronze figure wrapped in clear film", "place the statue above two cardboard hatboxes in the van"]
+  echo: ["a new scorecard for the interdistrict courier race", "see how my lap times stack up against the leader's"]
+  far: ["a bicycle bell shaped like a yellow beetle", "ring twice at the entrance to the garden tunnel"]
+  evidence: "The cartons buckle under the fittings and streaks of cream squeeze through the folds."
+
+- source: ["a white sample case bearing two different address labels", "feed the case into the depot's automatic sorter"]
+  near: ["a mail tube stamped with conflicting destination codes", "book a pneumatic dispatch to the north clinic"]
+  ambiguous: ["a silver envelope with two nearly identical routing stickers", "scan the shipment at the express counter"]
+  echo: ["a recording of the mayor's address to the transport guild", "play a few minutes during my lunch break"]
+  far: ["a flask of blue coolant beneath my scooter seat", "top up the radiator before the hill climb"]
+  evidence: "The scanner flashes both addresses in turn and the case rolls onto the belt for the older one."
+
+- source: ["a marked drone lane above the glass roofs of the city", "cut across the flight path without looking overhead"]
+  near: ["a freight tram crossing outside the parcel exchange", "ride over the tracks without checking for approaching cars"]
+  ambiguous: ["a narrow air corridor beside the dispatch tower", "dash through the gap after a quick glance at the traffic mirror"]
+  echo: ["a roll of silver ribbon at the gift delivery desk", "cut a short length for a wedding bouquet"]
+  far: ["a pocket dictionary of dockside hand signals", "practice the greeting used by the harbor pilots"]
+  evidence: "A descending drone clips my helmet and knocks the parcel out of my hands."
