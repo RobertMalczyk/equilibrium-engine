@@ -49,3 +49,19 @@ The tasks are scored separately. A person can dislike something they did.
 The embedding index is prefilled from all cues because the frozen encoder
 operates on one text at a time. Only training anchors and the individual prefix
 can contribute to a forecast. Changing the texts requires an offline rebuild.
+
+## Reproduction and follow-up
+
+Run `python -m experiment.diary_data` to validate the source rows and index.
+Run `python -m eval.diary_pilot` from the checkout to regenerate
+[`diary_results.json`](../../eval/diary_results.json) without downloading any
+models. The optional `python -m experiment.diary_data --embed` requires the
+pinned model in the local cache.
+
+After inspecting the main results we added three exploratory diagnostics.
+None changes the original fit. We compare positive-negative pairs within each
+writer (ties count half), show the three fixed temperatures on appraisals,
+and replay the engine's live learning on an independent copy of the shared
+field. Only that last copy sees new appraisals, always *after* forecasting.
+One update per appraisal, half-life 30 updates and rate 0.5. Choices have no
+effect. See the [Polish report](../../docs/dzienniki_pl.md) for limitations.

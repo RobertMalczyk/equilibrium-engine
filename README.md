@@ -64,6 +64,12 @@ Grimm tale with two descriptions of each scene. Run `python -m eval.snow_white`
 to check when the field changes its mind and compare the effects of tasting
 an apple, past warnings and earlier harmful experiences.
 
+The [historical diary pilot](docs/dzienniki_pl.md) tests whether the field
+learns transferable preferences across six writers. Run `python -m eval.diary_pilot`
+offline to replay the [fixed protocol](data/diaries/README.md), compare five early
+appraisals against simple controls, and inspect the separate live update test.
+Personalization worsened mean error and missed every refusal in this sample.
+
 ## What this engine is (and is not)
 
 - **Behaviour from dynamics, not scripts.** No event-to-action table anywhere in the tick path.
