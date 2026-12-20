@@ -170,7 +170,7 @@
 <div class="wrap">
   <div class="intro row">
     <div>
-      <div class="tag">Affinity Field &nbsp; / &nbsp; Karczma</div>
+      <div class="tag">Affinity Field &nbsp; / &nbsp; Karczma <span id="variant"></span></div>
       <h1>Przy stole z Lutkiem</h1>
       <p>Podaj Lutkowi kiepski gulasz i sprawdź, jak oceni zupę grzybową, której jeszcze nie próbował. Potem spróbuj odzyskać jego sympatię do grzybów.</p>
     </div>
@@ -258,7 +258,7 @@
         <button data-quality="0">Przeciętną</button>
         <button class="bad" data-quality="-1">Kiepską</button>
       </div>
-      <button class="wait" id="idle">Poczekaj <span>Ślad doświadczeń osłabnie o połowę</span></button>
+      <button class="wait" id="idle">Poczekaj <span id="duration"></span></button>
       <div class="reaction" role="status">
         <div class="tag" id="event">Pierwszy posiłek</div>
         <h3 id="action">Łączenie z silnikiem…</h3>
@@ -468,7 +468,10 @@
         method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({steps:next})
       });
       if (!response.ok) throw new Error('HTTP '+response.status);
-      ({frames,field} = await response.json());
+      const replay = await response.json();
+      ({frames,field} = replay);
+      el('variant').textContent = replay.variant === 'calibrated' ? '· Wariant skalibrowany' : '· Wariant domyślny';
+      el('duration').textContent = replay.wait_seconds.toLocaleString('pl-PL')+' s · Wpływ doświadczeń osłabnie o połowę';
       steps = next;
       render();
       if (steps.length === 100) message.textContent = 'Osiągnięto 100 kroków. Cofnij ostatni krok lub zacznij od nowa.';

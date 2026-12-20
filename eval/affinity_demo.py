@@ -27,11 +27,17 @@ def world():
     return load_index(ROOT / "data/affinity/world.minilm.json")
 
 
-@lru_cache(maxsize=1)
-def configs():
+@lru_cache(maxsize=2)
+def configs(calibrated=False):
     params = yaml.safe_load(
         (ROOT / "data/affinity/inn.yaml").read_text(encoding="utf-8")
     )
+    if calibrated:
+        fit = ROOT / "experiment/trajectory_fit.json"
+        model = json.loads(fit.read_text(encoding="utf-8"))["model"]
+        field = params["affinity_field"]
+        field.update(model["kernel"])
+        field["learning"].update(model["learning"]["field"])
     cfg = load_persona(
         ROOT / "data/personas/lutek.yaml",
         ROOT / "calibration/defaults.yaml",
@@ -58,14 +64,14 @@ def probe(runtime):
     return tick(test, 0, meal(0, "soup")).selection.action
 
 
-@lru_cache(maxsize=1)
-def catalog_rows():
+@lru_cache(maxsize=2)
+def catalog_rows(calibrated=False):
     """Retrieve neighbors in the full embedding space. The labels are UI copy only."""
     index = world()
     labels = yaml.safe_load(
         (ROOT / "data/affinity/labels_pl.yaml").read_text(encoding="utf-8")
     )
-    static = init_runtime(configs()[1])
+    static = init_runtime(configs(calibrated)[1])
     return [
         {
             "id": key,
@@ -77,12 +83,13 @@ def catalog_rows():
     ]
 
 
-def field_map(runtime):
+def field_map(runtime, calibrated=False):
     return {
         "model": world().model.split("/")[-1],
         "dimensions": world().dimensions,
         "points": [
-            {**row, "current": runtime.affinity(row["id"])} for row in catalog_rows()
+            {**row, "current": runtime.affinity(row["id"])}
+            for row in catalog_rows(calibrated)
         ],
     }
 
@@ -117,11 +124,11 @@ def social_report():
     return report
 
 
-def play(steps):
+def play(steps, *, calibrated=False):
     """Replay from fresh NPCs for undo, deterministic sharing and independent browser tabs."""
     if not isinstance(steps, list) or len(steps) > 100:
         raise ValueError("expected at most 100 steps")
-    cfg, static, wait_ticks = configs()
+    cfg, static, wait_ticks = configs(calibrated)
     live, control = init_runtime(cfg), init_runtime(static)
     baseline = probe(control)
 
@@ -163,7 +170,12 @@ def play(steps):
             )
         else:
             raise ValueError("invalid dish")
-    return {"frames": frames, "field": field_map(live)}
+    return {
+        "variant": "calibrated" if calibrated else "default",
+        "wait_seconds": wait_ticks * cfg.dt,
+        "frames": frames,
+        "field": field_map(live, calibrated),
+    }
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -195,7 +207,10 @@ class Handler(BaseHTTPRequestHandler):
             request = json.loads(self.rfile.read(size))
             if not isinstance(request, dict):
                 raise ValueError("expected steps")
-            result = play(request.get("steps"))
+            result = play(
+                request.get("steps"),
+                calibrated=getattr(self.server, "calibrated", False),
+            )
         except (ValueError, RecursionError):
             self.send_error(400)
             return
@@ -204,6 +219,11 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--calibrated",
+        action="store_true",
+        help="use fitted object-field parameters from experiment/trajectory_fit.json",
+    )
     parser.add_argument(
         "--people",
         action="store_true",
@@ -223,17 +243,20 @@ def main():
     )
     args = parser.parse_args()
     if args.people:
+        if args.calibrated:
+            parser.error("--calibrated applies only to the object field")
         print(json.dumps(social_report(), indent=2))
         return
     if args.report:
         steps = [("stew", -1), ("stew", -1), ("soup", 0), ("idle", 0), ("stew", 1)]
         actions = [{"item": i, "outcome": v} for i, v in steps]
-        print(
-            json.dumps({"steps": actions, "frames": play(actions)["frames"]}, indent=2)
-        )
+        replay = play(actions, calibrated=args.calibrated)
+        del replay["field"]
+        print(json.dumps({"steps": actions, **replay}, indent=2))
         return
-    configs()
+    configs(args.calibrated)
     with ThreadingHTTPServer(("127.0.0.1", args.port), Handler) as server:
+        server.calibrated = args.calibrated
         url = f"http://127.0.0.1:{server.server_port}/"
         print(f"Equilibrium Engine   {url}   (Ctrl+C to stop)", flush=True)
         if args.open:

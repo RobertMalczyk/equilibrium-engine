@@ -6,6 +6,10 @@ Otwórz [Affinity-Demo.cmd](../Affinity-Demo.cmd) albo uruchom w katalogu projek
 `python -m eval.affinity_demo --open`. Potrzebujesz Pythona 3.11 lub nowszego i pakietu PyYAML.
 Serwer działa lokalnie pod adresem wyświetlanym w konsoli. Ctrl+C kończy jego pracę.
 
+[Affinity-Calibrated.cmd](../Affinity-Calibrated.cmd) uruchamia osobny wariant
+skalibrowany na [historiach syntetycznych](trajectories_pl.md). Liczby i kroki poniżej
+dotyczą wariantu domyślnego.
+
 1. Zostaw zaznaczony gulasz grzybowy. Dwa razy wybierz **Kiepską**.
 2. W zakładce **Sąsiedzi** porównaj podobieństwo opisów i zmiany ocen. Wybierz
    **Pokaż wszystkie**, żeby przeszukać pozostałe 85 obiektów. Zmiana zaznaczonego

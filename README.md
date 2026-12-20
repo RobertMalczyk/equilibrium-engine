@@ -46,6 +46,13 @@ showing how an insult changes the first encounter with another person.
 See [the Polish walkthrough](docs/affinity_pl.md), [game integration and delayed outcomes](docs/live_affinity.md), the
 [offline embedding builder](docs/affinity_build.md) and the [demo configuration](data/affinity/inn.yaml).
 
+For the [longitudinal benchmark](docs/trajectories_pl.md), 480 synthetic histories
+are split by topic into training, validation and test partitions. Run
+`python -m eval.trajectory_benchmark` with NumPy and PyYAML to replay the frozen fit.
+Try the fitted object field via `python -m eval.affinity_demo --calibrated --open`
+or [Affinity-Calibrated.cmd](Affinity-Calibrated.cmd). The default demo is unchanged.
+These results measure agreement with synthetic judgments. Human validation remains open.
+
 ## What this engine is (and is not)
 
 - **Behaviour from dynamics, not scripts.** No event-to-action table anywhere in the tick path.
