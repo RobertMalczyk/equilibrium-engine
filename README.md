@@ -34,6 +34,12 @@ identical scenario yields a **byte-identical** result.
 
 ## Try the live affinity field
 
+Try an [ambiguous offer](docs/affinity_pl.md#podejrzany-kielich) with
+`python -m eval.affinity_demo --cup --open` or [Affinity-Kielich.cmd](Affinity-Kielich.cmd).
+Lutek must decide whether to drink before the game reveals the outcome. The same
+glass can evoke both a feast and an illness. Two bad experiences can change
+his mind about a different wine that he has never tried.
+
 From the checkout with Python 3.11+ and PyYAML, run `python -m eval.affinity_demo --open`
 or double-click [Affinity-Demo.cmd](Affinity-Demo.cmd) on Windows. The local demo is in Polish.
 Give Lutek two bad servings of mushroom stew (`Kiepską`). His assessment of an untried mushroom

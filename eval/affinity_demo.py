@@ -17,6 +17,7 @@ from engine.schema import RawEvent
 from engine.semantic import load_index
 from engine.simulation import tick
 from engine.yaml_io import load_persona
+from eval import cup_demo
 
 ROOT = Path(__file__).resolve().parents[1]
 ITEMS = ("stew", "soup", "bread")
@@ -188,13 +189,18 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
+        if self.path == "/cup":
+            self.respond(
+                Path(__file__).with_name("cup_demo.html").read_bytes(), "text/html"
+            )
+            return
         if self.path != "/":
             self.send_error(404)
             return
         self.respond(Path(__file__).with_suffix(".html").read_bytes(), "text/html")
 
     def do_POST(self):
-        if self.path != "/play":
+        if self.path not in ("/play", "/cup/play"):
             self.send_error(404)
             return
         try:
@@ -207,10 +213,13 @@ class Handler(BaseHTTPRequestHandler):
             request = json.loads(self.rfile.read(size))
             if not isinstance(request, dict):
                 raise ValueError("expected steps")
-            result = play(
-                request.get("steps"),
-                calibrated=getattr(self.server, "calibrated", False),
-            )
+            if self.path == "/cup/play":
+                result = cup_demo.play(request.get("steps"), request.get("item"))
+            else:
+                result = play(
+                    request.get("steps"),
+                    calibrated=getattr(self.server, "calibrated", False),
+                )
         except (ValueError, RecursionError):
             self.send_error(400)
             return
@@ -219,6 +228,11 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--cup",
+        action="store_true",
+        help="start with an ambiguous drink offer using the fitted object field",
+    )
     parser.add_argument(
         "--calibrated",
         action="store_true",
@@ -242,22 +256,30 @@ def main():
         help="local port (default: automatically selected)",
     )
     args = parser.parse_args()
+    if args.cup and args.people:
+        parser.error("--cup and --people are separate experiments")
     if args.people:
         if args.calibrated:
             parser.error("--calibrated applies only to the object field")
         print(json.dumps(social_report(), indent=2))
         return
     if args.report:
+        if args.cup:
+            print(json.dumps(cup_demo.report(), indent=2))
+            return
         steps = [("stew", -1), ("stew", -1), ("soup", 0), ("idle", 0), ("stew", 1)]
         actions = [{"item": i, "outcome": v} for i, v in steps]
         replay = play(actions, calibrated=args.calibrated)
         del replay["field"]
         print(json.dumps({"steps": actions, **replay}, indent=2))
         return
-    configs(args.calibrated)
+    if args.cup:
+        cup_demo.setup()
+    else:
+        configs(args.calibrated)
     with ThreadingHTTPServer(("127.0.0.1", args.port), Handler) as server:
         server.calibrated = args.calibrated
-        url = f"http://127.0.0.1:{server.server_port}/"
+        url = f"http://127.0.0.1:{server.server_port}/" + ("cup" if args.cup else "")
         print(f"Equilibrium Engine   {url}   (Ctrl+C to stop)", flush=True)
         if args.open:
             webbrowser.open(url)

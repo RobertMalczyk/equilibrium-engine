@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Podejrzany kielich · Equilibrium Engine</title>
+<style>
+  * { box-sizing:border-box }
+  [hidden] { display:none!important }
+  :root { --ink:#213e34; --paper:#fffcf4; --rule:#dbd3bc; --hint:#676353; --gold:#885719;
+          --green:#20674e; --wine:#90344a }
+  body { margin:0; color:var(--ink); background:#f6f0df;
+         font:16px/1.45 "Segoe UI",sans-serif; font-variant-numeric:tabular-nums }
+  h1,h2,h3,p,ul,ol { margin:0 }
+  h1,h2,h3 { font:normal 28px/1.16 Georgia,serif; letter-spacing:-.02em }
+  h1 { font-size:clamp(34px,4.4vw,54px); letter-spacing:-.03em; margin:4px 0 9px }
+  h3 { font-size:22px }
+  ul,ol { list-style:none; padding:0 }
+  .wrap { width:min(1100px,93%); margin:auto }
+  .row, nav, .brand, .controls, .back { display:flex; align-items:center; gap:12px }
+  nav,.row { justify-content:space-between; flex-wrap:wrap }
+  header { color:#fffae9; background:var(--ink); border-bottom:3px solid #c8974b }
+  nav { padding:12px 0 }
+  .brand { font:bold 22px Georgia,serif }
+  .brand svg { width:32px; color:#e7bc70 }
+  .back { color:inherit; font-weight:600; font-size:15px; text-decoration:none; gap:8px }
+  .back:hover { text-decoration:underline }
+  button,select { color:var(--ink); border-radius:9px; border:1px solid var(--rule);
+                  font:600 15px/1.3 "Segoe UI",sans-serif; padding:11px 14px; cursor:pointer; background:#f4eedf }
+  button:disabled,select:disabled { opacity:.53; cursor:default }
+  button:enabled:hover { filter:brightness(.93) }
+  button:enabled:active { transform:translateY(1px) }
+  :focus-visible { outline:3px solid #4279d2; outline-offset:3px }
+  .controls button { padding:8px 13px; font-size:14px; background:#fffcf4 }
+  #step { color:var(--hint); font-size:14px }
+  .intro { flex-wrap:nowrap; padding:14px 0; gap:18px }
+  .intro p { color:#58594b; font-size:17px; max-width:640px }
+  .art { width:34%; max-width:325px; flex-shrink:0 }
+  .tag { color:var(--gold); font-size:12px; letter-spacing:.12em; text-transform:uppercase; font-weight:700 }
+  .note { color:var(--hint); font-size:14px }
+  main { display:grid; grid-template-columns:45fr 55fr; gap:20px; padding-bottom:30px }
+  section { min-width:0; background:var(--paper); border:1px solid var(--rule); border-radius:17px;
+            padding:23px; box-shadow:0 4px 12px #63481608,0 1px 2px #63481610 }
+  #item { width:100%; min-width:0; margin:12px 0 8px; border-color:#c5b79b; background:#f9f4e7 }
+  #description { overflow-wrap:anywhere }
+  #perception { border-radius:12px; margin:17px 0 12px; padding:14px 18px; background:#e9efdf }
+  #perception.refused { background:#f6e5df }
+  #perception .tag { color:var(--ink); letter-spacing:.07em }
+  #perception .row { font:normal 35px/1.1 Georgia,serif; color:var(--green); margin:4px 0 }
+  #perception.refused .row { color:var(--wine) }
+  #perception .note { font:14px/1.45 "Segoe UI",sans-serif }
+  #score { font:600 23px/1.1 "Segoe UI",sans-serif; font-variant-numeric:tabular-nums }
+  #commit { margin:17px 0 0; border-top:1px solid var(--rule); padding-top:15px }
+  #commit p { margin:5px 0 12px }
+  .outcomes { display:flex; gap:10px }
+  .outcomes button { flex:1; color:white; background:var(--green); border-color:transparent }
+  #poison { background:var(--wine) }
+  #decline { width:100%; background:var(--ink) }
+  #last { margin-top:15px; border-left:3px solid #bd914d; padding-left:12px }
+  #last p { margin-top:3px; overflow-wrap:anywhere }
+  #tip { margin-top:14px }
+  #compare { color:var(--green); font-size:14px; padding:8px 0; border:0; background:none; text-decoration:underline }
+  #limit { margin-top:16px; font-weight:600 }
+  #evidence>p { margin:6px 0 14px }
+  .legend { margin-bottom:5px; font-size:13px; font-weight:600 }
+  .oppose { color:var(--wine) }
+  .support { color:var(--green) }
+  #memories { max-height:405px; overflow:auto; padding-inline:2px 6px; scrollbar-color:#c6ba9d transparent }
+  #memories li { padding:10px 0; border-top:1px solid #e8dfcb }
+  .memory { display:flex; align-items:baseline; gap:10px; justify-content:space-between }
+  .memory>span { font-weight:600; font-size:15px; overflow-wrap:anywhere }
+  .memory strong { font-size:16px }
+  .axis { height:9px; margin:7px 0 5px; background:#ede7d7; border-radius:6px; position:relative }
+  .axis::before { content:""; position:absolute; inset:-3px auto -3px 50%; width:1px; background:#807965 }
+  .axis i { display:block; height:100%; background:currentColor; position:absolute; left:50%; border-radius:0 6px 6px 0 }
+  .oppose .axis i { left:auto; right:50%; border-radius:6px 0 0 6px }
+  .axis+small { font-size:13px; color:var(--hint) }
+  #journal { grid-column:1/-1 }
+  #empty { margin-top:8px }
+  #history li { display:grid; grid-template-columns:34px minmax(0,1.3fr) minmax(0,1fr) auto;
+                align-items:center; gap:12px; border-top:1px solid var(--rule); margin-top:12px; padding-top:12px }
+  #history .number { display:grid; place-items:center; width:32px; height:32px; border-radius:50%;
+                     background:#f2ecda; font-size:14px }
+  #history strong { overflow-wrap:anywhere }
+  #history .note { display:block }
+  #history .shift { text-align:right }
+  #error { margin-bottom:13px; color:#752132; background:#fff1e5; border:1px solid #c6896f;
+           border-radius:10px; padding:12px }
+  #retry { font-size:14px; background:var(--paper); padding:7px 10px }
+  @media(max-width:940px) {
+    main { gap:14px }
+    section { padding:17px }
+    .intro p { font-size:16px }
+    .outcomes button { padding:11px 5px }
+  }
+  @media(max-width:760px) {
+    .wrap { width:min(94%,560px) }
+    main { grid-template-columns:1fr }
+    .brand { font-size:17px; gap:6px }
+    .brand svg { width:24px }
+    .back { font-size:14px; gap:5px }
+    .intro { display:block; padding:20px 4px; position:relative }
+    .intro .tag { font-size:11px; margin-right:100px }
+    .art { position:absolute; top:10px; right:0; width:105px }
+    h1 { font-size:clamp(28px,6.2vw,34px); margin-right:100px }
+    h2 { font-size:25px }
+    .intro p { font-size:15px }
+    #history li { grid-template-columns:34px minmax(0,1fr) auto; gap:3px 10px; font-size:14px }
+    #history .number { grid-row:1/3 }
+    #history .shift { grid-column:3; grid-row:1/3 }
+    #history .event { grid-column:2; font-size:13px }
+  }
+  @media(max-width:440px) {
+    .brand span { display:none }
+    section { padding:14px }
+    .art { top:14px; width:115px }
+    h1 { margin-right:115px }
+    .intro .tag { letter-spacing:.05em }
+    .intro p { clear:both }
+    #perception { padding:12px }
+    #perception .row { font-size:30px }
+    .controls { gap:8px }
+    #history li { grid-template-columns:30px minmax(0,1fr); gap:3px 9px }
+    #history .number { align-self:start; width:28px; height:28px }
+    #history .shift { grid-column:2; grid-row:3; text-align:left }
+    #history .shift .note { display:inline; margin-right:6px }
+  }
+</style>
+<header>
+  <nav class="wrap" aria-label="Karczma">
+    <div class="brand">
+      <svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M3 11h30M18 5v25m-8 0h16M8 11l-6 12h12zm20 0-6 12h12z"/>
+        <path d="M2 23q6 8 12 0m8 0q6 8 12 0M18 2l4 4-4 4-4-4z" fill="currentColor"/>
+      </svg>
+      <div>Equilibrium<span> Engine</span></div>
+    </div>
+    <a class="back" href="/"><span aria-hidden="true">←</span> Wróć do karczmy</a>
+  </nav>
+</header>
+<div class="wrap">
+  <div class="intro row">
+    <div>
+      <div class="tag">Affinity Field &nbsp; / &nbsp; Karczma</div>
+      <h1>Podejrzany kielich</h1>
+      <p>Lutek widzi napój i czuje jego zapach. Sam decyduje, czy się napić. Może się pomylić. Dopiero gdy wypije, wybierzesz, czy napój mu zaszkodził.</p>
+    </div>
+    <svg class="art" viewBox="0 0 330 176" aria-hidden="true">
+      <defs>
+        <linearGradient id="gold">
+          <stop stop-color="#a26427"/><stop offset=".23" stop-color="#f8ce79"/>
+          <stop offset=".58" stop-color="#e5a749"/><stop offset="1" stop-color="#a35b22"/>
+        </linearGradient>
+        <path id="spark" d="M0-12Q1-1 8 0Q1 1 0 12Q-1 1-8 0Q-1-1 0-12Z"/>
+      </defs>
+      <circle cx="176" cy="85" r="74" fill="#edce8b"/>
+      <circle cx="176" cy="85" r="67" fill="none" stroke="#fff4cf" stroke-dasharray="2 5"/>
+      <ellipse cx="176" cy="154" rx="143" ry="12" fill="#ddcfaa"/>
+      <g stroke="#4b4130" stroke-width="2.5" stroke-linejoin="round">
+        <path d="M55 150Q38 137 52 128L70 123V99L70 69Q53 51 71 42L88 43Q99 59 91 76L90 127L105 134Q114 150 87 154Z" fill="#bb873f"/>
+        <path d="M62 112V54H94V112Q86 122 62 112Z" fill="#fff2c6"/>
+        <path d="M62 55Q68 48 76 54T94 54V76Q89 84 85 76V64Q77 57 75 69T62 66Z" fill="#fffcf4"/>
+        <path d="M77 55L79 42" stroke-linecap="round"/>
+        <path d="M78 47Q54 41 80 10C76 24 98 37 78 47Z" fill="#d97831"/>
+        <path d="M78 45Q69 41 79 30Q87 42 78 45Z" fill="#fff4a8" stroke="none"/>
+        <path d="M62 118Q77 124 95 118L95 129Q77 137 62 129Z" fill="url(#gold)"/>
+        <path d="M39 138Q71 151 110 138Q91 162 47 151Z" fill="url(#gold)"/>
+        <path d="M170 89V133Q168 143 135 147L133 154Q180 164 221 154L218 147Q186 144 184 133V89Z" fill="url(#gold)"/>
+        <path d="M135 147Q175 155 218 147M170 131H184" fill="none"/>
+        <path d="M166 115L177 107L188 115L177 123Z" fill="#9d3853"/>
+        <path d="M125 32Q118 95 166 104Q177 112 188 104Q236 95 229 32Z" fill="url(#gold)"/>
+        <path d="M127 58Q177 78 227 58L223 72Q176 93 131 72Z" fill="#2f5549"/>
+        <path d="M166 74L177 61L188 74L177 87Z" fill="#ac4358" stroke="#f8ce79"/>
+        <path d="M135 70L148 69L141 76ZM219 70L206 69L213 76Z" fill="#f3cb73" stroke="none"/>
+        <ellipse cx="177" cy="32" rx="53" ry="15" fill="#efb34d"/>
+        <ellipse cx="177" cy="32" rx="46" ry="10" fill="#782039"/>
+        <path d="M135 35Q151 21 191 33T220 34Q182 46 135 35Z" fill="#b13d58" stroke="none"/>
+        <path d="M148 33Q154 29 164 29M135 45L137 53M145 83L155 91" fill="none" stroke="#ffdfa1" stroke-width="3" stroke-linecap="round"/>
+        <path d="M226 149Q249 130 271 136T305 151L277 156L260 150L247 157Z" fill="#476a4c"/>
+        <path d="M256 120Q268 95 302 100L295 112L309 114Q295 134 268 121Z" fill="#668452"/>
+        <path d="M257 124Q271 113 292 107M262 117Q247 99 255 93" fill="none" stroke-linecap="round"/>
+        <g fill="#80354c">
+          <circle cx="245" cy="122" r="12"/><circle cx="264" cy="122" r="12"/>
+          <circle cx="279" cy="137" r="12"/><circle cx="258" cy="139" r="12"/>
+          <circle cx="237" cy="143" r="12"/><circle cx="252" cy="151" r="12"/>
+        </g>
+      </g>
+      <g fill="#e2a4a4"><circle cx="241" cy="118" r="3"/><circle cx="260" cy="118" r="3"/>
+        <circle cx="275" cy="133" r="3"/><circle cx="248" cy="147" r="3"/><circle cx="233" cy="139" r="3"/></g>
+      <g fill="#ae792e"><use href="#spark" x="30" y="77"/><use href="#spark" x="107" y="22"/>
+        <use href="#spark" x="258" y="54"/><use href="#spark" x="291" y="78"/></g>
+    </svg>
+  </div>
+  <div id="error" class="row" role="alert" hidden>
+    <span>Nie udało się odczytać odpowiedzi silnika. Historia pozostała bez zmian.</span>
+    <button id="retry">Spróbuj ponownie</button>
+  </div>
+  <main id="scene">
+    <section aria-labelledby="setting">
+      <h2 id="setting"><label for="item">Co dostrzega Lutek?</label></h2>
+      <select id="item" aria-describedby="description" disabled><option>Łączenie z silnikiem…</option></select>
+      <p id="description"></p>
+      <div id="perception" aria-live="polite" aria-atomic="true">
+        <div class="tag">Decyzja Lutka</div>
+        <div class="row"><strong id="choice">…</strong><div class="note">Ocena <span id="score"></span></div></div>
+        <p class="note">Możesz zmienić opis bez zapisywania decyzji.</p>
+      </div>
+      <div id="commit" hidden>
+        <div id="drink">
+          <h3>Co się stało po wypiciu?</h3>
+          <p class="note">Lutek już wybrał. Teraz ustal skutek, którego nie mógł znać wcześniej.</p>
+          <div class="outcomes">
+            <button id="wine">Dobry napój</button>
+            <button id="poison">Trucizna</button>
+          </div>
+        </div>
+        <div id="refusal" hidden>
+          <p class="note">Lutek nie dowie się, czy napój by mu zaszkodził. Po odmowie upłynie tylko czas.</p>
+          <div class="outcomes"><button id="decline">Odstawia kielich</button></div>
+        </div>
+      </div>
+      <p id="limit" hidden>To koniec tej serii. Cofnij ostatni krok lub zacznij od nowa.</p>
+      <div id="last" role="status" hidden>
+        <div class="tag">Ostatni krok</div>
+        <p id="consequence"></p>
+        <p class="note" id="shift"></p>
+      </div>
+      <div id="tip" hidden>
+        <p class="note">Po dwóch zatruciach sprawdź, jak Lutek zareaguje na inne wino.</p>
+        <button id="compare">Pokaż srebrny puchar</button>
+      </div>
+    </section>
+    <section id="evidence" aria-labelledby="why">
+      <h2 id="why">Co wpłynęło na decyzję?</h2>
+      <p class="note">Lutek pije, gdy suma wpływów jest dodatnia. Podobieństwo opisu decyduje o wadze wspomnienia. Doświadczenia zmieniają jego wartość.</p>
+      <div class="row legend"><span class="oppose">← Zniechęca</span><span class="support">Zachęca →</span></div>
+      <ul id="memories" tabindex="0" aria-label="Wpływ wspomnień od najsilniejszego do najsłabszego"></ul>
+    </section>
+    <section id="journal" aria-labelledby="titleHistory">
+      <div class="row">
+        <h2 id="titleHistory">Historia spotkań</h2>
+        <div class="controls">
+          <span id="step">Krok 0</span>
+          <button id="undo" disabled>Cofnij</button>
+          <button id="reset" disabled>Od nowa</button>
+        </div>
+      </div>
+      <p id="empty" class="note">Wybierz skutek lub potwierdź odmowę, aby zapisać pierwszy krok.</p>
+      <ol id="history" aria-label="Od ostatniego kroku"></ol>
+    </section>
+  </main>
+</div>
+<script>
+  const el = id => document.getElementById(id);
+  const limit = 20;
+  let item = 'c2', steps = [], loading = false, preview;
+  function number(value, signed=true) {
+    return value.toLocaleString('pl-PL', {
+      minimumFractionDigits:3,
+      maximumFractionDigits:Math.abs(value)<.001 ? 6 : 3,
+      signDisplay:signed ? 'exceptZero' : 'auto'
+    });
+  }
+  function node(tag, text, cls) {
+    const element = document.createElement(tag);
+    if (text !== undefined) element.textContent = text;
+    if (cls) element.className = cls;
+    return element;
+  }
+  function memories(rows) {
+    const sorted = [...rows].sort((a,b) => Math.abs(b.contribution)-Math.abs(a.contribution));
+    el('memories').replaceChildren(...sorted.map(m => {
+      const row = node('li');
+      const heading = node('div', undefined, 'memory');
+      const side = m.contribution<0 ? 'oppose' : m.contribution>0 ? 'support' : '';
+      heading.append(node('span',m.label),node('strong',number(m.contribution),side));
+      const track = node('div',undefined,'axis');
+      track.setAttribute('aria-hidden','true');
+      const bar = node('i');
+      // Keep the same −1…+1 scale across steps so changes remain comparable.
+      bar.style.width = (50*Math.abs(m.contribution))+'%';
+      track.append(bar);
+      const detail = node('small','Waga '+number(m.weight,false)+' × wartość '+number(m.value));
+      row.className = side;
+      row.append(heading,track,detail);
+      return row;
+    }));
+    el('memories').scrollTop = 0;
+  }
+  function journal(history,labels) {
+    el('step').textContent = 'Krok '+history.length;
+    el('limit').hidden = history.length < limit;
+    el('last').hidden = !history.length;
+    el('empty').hidden = Boolean(history.length);
+    const outcome = row => !row.accept ? 'Odmowa' : row.outcome === 1 ? 'Dobry napój' : 'Trucizna';
+    const shift = row => number(row.score)+' → '+number(row.after);
+    const last = history.at(-1);
+    if (last) {
+      el('consequence').textContent = labels.get(last.item)+' · '+outcome(last);
+      el('shift').textContent = 'Ocena przed i po kroku · '+shift(last);
+    }
+    el('history').replaceChildren(...[...history].reverse().map((entry,i) => {
+      const line = node('li');
+      const change = node('div',undefined,'shift');
+      change.append(node('span','Ocena przed i po','note'),node('span',shift(entry)));
+      line.append(node('span',history.length-i,'number'),node('strong',labels.get(entry.item)),
+                  node('span',entry.accept ? 'Pije · '+outcome(entry) : 'Odmowa · bez degustacji','event'),change);
+      return line;
+    }));
+  }
+  function lock(value) {
+    loading = value;
+    el('scene').setAttribute('aria-busy',String(value));
+    el('item').disabled = el('compare').disabled = value || !preview;
+    el('undo').disabled = el('reset').disabled = value || !steps.length;
+    for (const id of ['wine','poison','decline']) el(id).disabled = value || steps.length >= limit;
+  }
+  async function play(next,selection) {
+    if (loading) return;
+    const focus = document.activeElement;
+    lock(true);
+    el('error').hidden = true;
+    try {
+      const response = await fetch('/cup/play',{
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({steps:next,item:selection})
+      });
+      if (!response.ok) throw new Error('HTTP '+response.status);
+      const data = await response.json();
+      const labels = new Map(data.options.map(o => [o.item,o.label]));
+      const current = data.options.find(o => o.item===selection);
+      if (!current || data.preview.item!==selection || data.history.length!==next.length) {
+        throw new Error('Invalid cup replay');
+      }
+      el('item').replaceChildren(...data.options.map(o => new Option(o.label,o.item)));
+      el('item').value = selection;
+      el('description').textContent = current.description;
+      el('choice').textContent = data.preview.accept ? 'Pije' : 'Odmawia';
+      el('score').textContent = number(data.preview.score);
+      el('perception').classList.toggle('refused',!data.preview.accept);
+      el('commit').hidden = next.length >= limit;
+      el('drink').hidden = !data.preview.accept;
+      el('refusal').hidden = data.preview.accept;
+      const twicePoisoned = next.length >= 2 && next.slice(-2).every(s => s.item==='c2' && s.outcome===-1);
+      el('tip').hidden = !twicePoisoned || selection==='c4' || !labels.has('c4');
+      memories(data.preview.memories);
+      journal(data.history,labels);
+      steps = next;
+      item = selection;
+      preview = data.preview;
+    } catch (error) {
+      console.error(error);
+      if (preview) el('item').value = item;
+      el('error').hidden = false;
+      el('retry').onclick = () => play(next,selection);
+    } finally {
+      lock(false);
+      if (document.activeElement===document.body && focus!==document.body) {
+        const target = focus.disabled || focus.closest('[hidden]') ? el('item') : focus;
+        target.focus({preventScroll:target===focus});
+      }
+    }
+  }
+  function commit(outcome) {
+    if (!preview || steps.length>=limit || preview.accept !== (outcome!==null)) return;
+    play([...steps,{item,outcome}],item);
+  }
+  el('wine').onclick = () => commit(1);
+  el('poison').onclick = () => commit(-1);
+  el('decline').onclick = () => commit(null);
+  el('compare').onclick = () => play(steps,'c4');
+  el('item').onchange = e => play(steps,e.target.value);
+  el('undo').onclick = () => play(steps.slice(0,-1),item);
+  el('reset').onclick = () => play([],'c2');
+  play([],item);
+</script>
+</html>

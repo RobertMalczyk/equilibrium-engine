@@ -41,6 +41,38 @@ Half-life uses the same base seconds and `tick.time_scale` as the other half-liv
 the engine's tick duration unchanged. `rate` in [0, 1] is the maximum share of one anchor
 replaced by experiences in a tick. The geometry, temperature and neutral mass stay fixed.
 
+## An offer before its outcome
+
+The optional [offer API](../engine/offers.py) is a read-only decision at the
+game boundary. Pass a key for what the NPC can perceive. Keep the actual contents
+in world state. Use the same key for indistinguishable offers. One description
+can activate several memories of opposite signs. The game decides when to
+present an offer. The regular reactive selector still runs on actual events.
+
+```python
+from engine.offers import consider
+from engine.runtime import init_runtime
+from engine.schema import RawEvent
+from engine.simulation import tick
+from eval.cup_demo import setup
+
+rt = init_runtime(setup()[0])
+offer = consider(rt, "c2")  # value of declining defaults to zero
+if offer.accepted:
+    tick(rt, 0, RawEvent(type="food_given", t=0, item=offer.item, source="marta"))
+    # In a game the world would supply the experienced outcome at this point.
+    tick(rt, 1, offer.outcome(1, -1))
+else:
+    tick(rt, 0)
+    tick(rt, 1)
+```
+
+`offer.evidence` preserves signed contributions at the time of the decision.
+`offer.outcome` credits the original perception even if the feedback arrives
+later. A refusal has no experienced outcome and the method rejects feedback
+for it. The game owns scheduling and should deliver an outcome once. Hand-authored
+entries in `affinities` still override the field and receive no field updates.
+
 ## People and first impressions
 
 `people_field` is an optional second vocabulary using the same kernel. Provide coordinates for

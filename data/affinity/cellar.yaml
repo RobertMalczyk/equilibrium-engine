@@ -1,0 +1,12 @@
+# All the visible evidence, before anyone has taken a sip.
+objects:
+  c1: "A goblet of ruby red wine with a sweet, fruity aroma of ripe grapes."
+  c2: "A goblet of sweet red wine with a fruity aroma and a foul smell of rotten eggs underneath."
+  c3: "A sour stench of rotten eggs rises from a dark red liquid in a goblet."
+  c4: "Red wine in a silver cup, with a hint of fruit and the musty smell of wet straw."
+  c5: "A clay cup of clear spring water, cool and without any smell."
+memories:
+  a1: "I remember sweet ruby red wine in a goblet, rich with the aroma of ripe fruit at a feast."
+  a2: "A sour, musty smell of rotten eggs rose from a jug before I fell ill."
+  a3: "I drank cool spring water from a clay cup on the road."
+  a4: "I tore a crust from a warm loaf of rye bread at the mill."

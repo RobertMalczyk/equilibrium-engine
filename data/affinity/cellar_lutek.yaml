@@ -1,0 +1,22 @@
+# Episodic priors and display copy. Only cellar.yaml is used for embeddings.
+memories:
+  a1: {label: "Słodkie wino na uczcie", value: 0.70}
+  a2: {label: "Odór z dzbana przed chorobą", value: -0.85}
+  a3: {label: "Źródlana woda w podróży", value: 0.30}
+  a4: {label: "Ciepły żytni chleb", value: 0.45}
+options:
+  c1:
+    label: "Owocowy aromat"
+    description: "Rubinowe wino pachnie słodkimi, dojrzałymi winogronami."
+  c2:
+    label: "Wino o dziwnym zapachu"
+    description: "Czerwone, słodkie wino. Spod owocowego aromatu przebija odór zgniłych jaj."
+  c3:
+    label: "Ostry odór"
+    description: "Z ciemnoczerwonego płynu w kielichu unosi się kwaśny odór zgniłych jaj."
+  c4:
+    label: "Srebrny puchar"
+    description: "Czerwone wino w srebrnym pucharze pachnie owocami i stęchłą, mokrą słomą."
+  c5:
+    label: "Woda ze źródła"
+    description: "W glinianym kubku jest chłodna, przejrzysta woda bez zapachu."

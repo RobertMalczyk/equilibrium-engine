@@ -1,5 +1,60 @@
 # Affinity field w trakcie gry
 
+## Podejrzany kielich
+
+Otwórz [Affinity-Kielich.cmd](../Affinity-Kielich.cmd) albo uruchom
+`python -m eval.affinity_demo --cup --open`. Wymagania są takie same jak dla
+karczmy. Scena używa parametrów z [kalibracji na historiach](trajectories_pl.md).
+
+Lutek widzi słodkie czerwone wino i czuje dziwny zapach. Ten **jeden opis**
+przywołuje jednocześnie wino z uczty i odór z dzbana przed chorobą.
+Pierwsze wspomnienie wnosi +0,560 do oceny, drugie −0,170. Pozostałe dwa
+mają znikomy wpływ. Suma +0,391 wystarcza, żeby Lutek się skusił.
+To ocena atrakcyjności propozycji w skali od −1 do +1. Wartość nie określa
+prawdopodobieństwa zatrucia.
+
+1. Zostaw **Wino o dziwnym zapachu**. Decyzja pojawia się przed wyborem skutku.
+2. Wybierz **Trucizna**. Przy kolejnej propozycji Lutek nadal pije (+0,062).
+3. Wybierz **Trucizna** ponownie. Lutek odmawia kolejnego kielicha (−0,148).
+4. Kliknij **Pokaż srebrny puchar**. Lutek odmawia także innego wina (−0,016).
+   Nigdy nie pił z tego pucharu. Gdyby napój był dobry, straciłby okazję.
+   Zmień wybór na **Owocowy aromat**. Tego wina nadal chce skosztować (+0,031).
+5. Zacznij **Od nowa** i dwa razy wybierz **Dobry napój**. Identyczny pierwszy
+   wybór prowadzi teraz do wyższej oceny. Porównaj tę samą ofertę i srebrny puchar.
+
+| Przed trzecią decyzją | Na początku | Po dwóch dobrych skutkach | Po dwóch zatruciach |
+|---|---:|---:|---:|
+| Wino o dziwnym zapachu | +0,391 | +0,525 | −0,148 |
+| Srebrny puchar | +0,619 | +0,741 | −0,016 |
+| Owocowy aromat | +0,700 | +0,818 | +0,031 |
+| Woda ze źródła | +0,231 | +0,243 | +0,230 |
+
+Zmiana wyboru z listy tylko odpytuje bieżący stan. **Odstawia kielich**
+przesuwa czas o dwa kroki symulacji. Postać nie dowiaduje się, co było
+w środku. W tym czasie ślad wcześniejszych doświadczeń słabnie. Przy wyniku
+bliskim zeru nawet krótka przerwa może zmienić decyzję.
+
+### Co wie silnik
+
+Osobny [katalog percepcji](../data/affinity/cellar.yaml) zawiera pięć opisów
+i cztery wspomnienia. Do MiniLM trafia pełny tekst każdej pozycji. W katalogu
+nie ma wyniku degustacji ani informacji o truciźnie. Stare wpisy
+`wine_fine` i `wine_poisoned` z innego eksperymentu nie uczestniczą w tej próbie.
+[Profil](../data/affinity/cellar_lutek.yaml) określa tylko oceny wspomnień i polskie
+teksty do wyświetlenia. Żaden kielich nie ma z góry przypisanej oceny.
+
+[Mechanizm propozycji](../engine/offers.py) porównuje wynik pola z wartością
+odmowy. Dla tej sceny przyjąłem zero. Identyczny stan i percepcja dają tę samą
+decyzję. Błąd wynika z niepełnej informacji i skojarzeń postaci.
+Wybór skutku przez gracza pozwala rozegrać obie wersje świata. W zwykłej grze
+zawartość kielicha może być ustalona wcześniej i pozostać ukryta przed NPC.
+Zatrucie jest tu ujemnym doświadczeniem bez symulacji obrażeń.
+
+Wyniki obu przebiegów można uzyskać przez `python -m eval.affinity_demo --cup --report`.
+To demonstracja zachowania na dobranych opisach i ręcznie ocenionych wspomnieniach.
+W szczególności decyzja o srebrnym pucharze jest blisko granicy. Inny profil
+lub sformułowanie opisu może ją odwrócić.
+
 ## Uruchomienie
 
 Otwórz [Affinity-Demo.cmd](../Affinity-Demo.cmd) albo uruchom w katalogu projektu
