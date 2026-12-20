@@ -1,0 +1,21 @@
+# A small authored taste space for the playable example. Axes are mushrooms,
+# broth and grain. The untried soup has a coordinate and no personal score.
+affinity_field:
+  tau: 0.10
+  w0: 0.05
+  coordinates:
+    stew:  [1.00, 0.10, 0.00]
+    soup:  [0.80, 0.58, 0.00]
+    bread: [0.00, 0.00, 1.00]
+  anchors:
+    - {name: mushrooms, coord: [1, 0, 0], value: 0.23}
+    - {name: broth,     coord: [0, 1, 0], value: 0.12}
+    - {name: grain,     coord: [0, 0, 1], value: 0.46}
+  # Accelerated for playtesting. One wait is ten 3-second ticks.
+  learning:
+    half_life: 30
+    rate: 0.50
+    # Optional delayed outcomes. "food_given" alone carries no evidence of quality.
+    outcomes:
+      food_poisoning: -1
+      meal_restored_health: 0.8

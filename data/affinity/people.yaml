@@ -1,0 +1,21 @@
+# A separate authored vocabulary for the social experiment.
+# The two dimensions encode similarity to the two groups in this story.
+people_field:
+  tau: 0.1
+  w0: 0.04
+  coordinates:
+    bruno: [1, 0]
+    aleks: [1, 0.08]
+    iga: [0, 1]
+  anchors:
+    - {name: court, coord: [1, 0], values: {trust: 0.60, respect: 0.80}}
+    - {name: guild, coord: [0, 1], values: {trust: 0.55, respect: 0.50}}
+  # Small ongoing pull on the long-term resting point of known relations.
+  prior_weight: 0.2
+  learning:
+    rate: 0.4
+    half_life: 86400
+    outcomes:
+      insult: {trust: -0.75, resentment: 1.0}
+      help: {trust: 0.8, resentment: -0.6}
+      lie_detected: {trust: -1.0, respect: -0.4, resentment: 0.8}

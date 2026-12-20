@@ -12,8 +12,8 @@ neutral prior::
 
 The EXACT-ENTRY OVERRIDE lives at the seam (``filters.lookup``): an explicitly-authored entity
 returns its table value outright and never reaches this blend — the field generalizes to entities
-nobody authored individually. Feed-forward only: no state, no loop. Pure arithmetic over frozen
-config -> bit-for-bit deterministic. Debuggability: ``explain`` returns the per-anchor
+nobody authored individually. Optional learning uses raw outcomes and separate per-NPC values
+(docs/live_affinity.md). Debuggability: ``explain`` returns the per-anchor
 contributions the blend is made of (the same math, exposed).
 
 Coordinate hygiene (validated at build): coordinates are unit-normalized here (config may be
@@ -25,9 +25,14 @@ beyond structural identity constants.
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from collections.abc import Mapping
+from dataclasses import dataclass, replace
+from typing import TYPE_CHECKING
 
-from engine.clamp import clamp_signed
+from engine.clamp import clamp01, clamp_signed
+
+if TYPE_CHECKING:
+    from engine.schema import RawEvent
 
 Vector = tuple[float, ...]
 
@@ -40,6 +45,13 @@ class Anchor:
 
 
 @dataclass(frozen=True)
+class Learning:
+    decay: float
+    rate: float
+    outcomes: dict[str, float]
+
+
+@dataclass(frozen=True)
 class AffinityField:
     """Frozen field config: entity coordinates + sparse anchors + kernel params."""
 
@@ -47,11 +59,28 @@ class AffinityField:
     anchors: tuple[Anchor, ...]
     tau: float  # kernel temperature (> 0)
     w0: float  # neutral-prior weight (>= 0)
+    learning: Learning | None = None
+    baseline: dict[str, float] | None = None
+
+
+def finite_number(value, ctx: str) -> float:
+    """Validate a field parameter, experience or saved value before any computation."""
+    if (
+        isinstance(value, bool)
+        or not isinstance(value, (int, float))
+        or not math.isfinite(value)
+    ):
+        raise ValueError(f"{ctx}: expected a finite number")
+    return float(value)
 
 
 def _normalize(name: str, raw, ctx: str) -> Vector:
-    vec = tuple(float(x) for x in raw)
-    norm = math.sqrt(sum(x * x for x in vec))
+    if not isinstance(raw, (tuple, list)):
+        raise ValueError(f"{ctx}: expected a coordinate vector for '{name}'")
+    vec = tuple(finite_number(x, f"{ctx}.{name}") for x in raw)
+    norm = math.hypot(*vec)
+    if not math.isfinite(norm):
+        raise ValueError(f"{ctx}: coordinate '{name}' too large")
     if norm == 0.0:
         raise ValueError(
             f"{ctx}: coordinate '{name}' is a zero vector (cosine undefined)"
@@ -59,21 +88,30 @@ def _normalize(name: str, raw, ctx: str) -> Vector:
     return tuple(x / norm for x in vec)
 
 
-def build(raw: dict | None, ctx: str = "affinity_field") -> AffinityField | None:
+def build(
+    raw: dict | None, ctx: str = "affinity_field", *, dt: float = 1.0
+) -> AffinityField | None:
     """Parse + validate the ``affinity_field:`` config block. ``None``/empty -> no field (identity)."""
     if not raw:
         return None
-    coords_raw = dict(raw.get("coordinates", {}))
-    anchors_raw = list(raw.get("anchors", []))
+    if not isinstance(raw, dict):
+        raise ValueError(f"{ctx}: expected a mapping")
+    coords_raw = raw.get("coordinates", {})
+    anchors_raw = raw.get("anchors", [])
+    if not isinstance(coords_raw, dict) or not isinstance(anchors_raw, (list, tuple)):
+        raise ValueError(f"{ctx}: expected a coordinates mapping and an anchors list")
+    learn = raw.get("learning")
+    if learn is not None and (not coords_raw or not anchors_raw):
+        raise ValueError(f"{ctx}: learning requires coordinates and anchors")
     if not coords_raw and not anchors_raw:
         return None
 
-    tau = float(raw.get("tau", 0.0))
+    tau = finite_number(raw.get("tau", 0.0), f"{ctx}.tau")
     if tau <= 0.0:
         raise ValueError(
             f"{ctx}: tau must be > 0 when the field is populated (got {tau})"
         )
-    w0 = float(raw.get("w0", 0.0))
+    w0 = finite_number(raw.get("w0", 0.0), f"{ctx}.w0")
     if w0 < 0.0:
         raise ValueError(f"{ctx}: w0 must be >= 0 (got {w0})")
 
@@ -81,9 +119,14 @@ def build(raw: dict | None, ctx: str = "affinity_field") -> AffinityField | None
 
     dims = {len(v) for v in coordinates.values()}
     anchors: list[Anchor] = []
+    names = set()
     for i, a in enumerate(anchors_raw):
-        a = dict(a)
+        if not isinstance(a, dict):
+            raise ValueError(f"{ctx}.anchors[{i}]: expected a mapping")
         name = str(a.get("name", f"anchor_{i}"))
+        if not name or name in names:
+            raise ValueError(f"{ctx}: empty or duplicate anchor '{name}'")
+        names.add(name)
         if "coord" in a:
             coord = _normalize(name, a["coord"], ctx)
         elif name in coordinates:
@@ -93,20 +136,68 @@ def build(raw: dict | None, ctx: str = "affinity_field") -> AffinityField | None
                 f"{ctx}: anchor '{name}' has no coord and no matching coordinates entry"
             )
         dims.add(len(coord))
-        anchors.append(
-            Anchor(name=name, coord=coord, value=clamp_signed(float(a["value"])))
-        )
+        value = finite_number(a.get("value"), f"{ctx}.{name}.value")
+        anchors.append(Anchor(name=name, coord=coord, value=clamp_signed(value)))
     if len(dims) > 1:
         raise ValueError(f"{ctx}: mixed coordinate dimensionalities {sorted(dims)}")
     if not anchors:
         return None  # coordinates without anchors = nothing to blend = identity
 
-    return AffinityField(
-        coordinates=coordinates, anchors=tuple(anchors), tau=tau, w0=w0
-    )
+    learning = None
+    if learn is not None:
+        if not isinstance(learn, dict):
+            raise ValueError(f"{ctx}.learning: expected half_life and rate")
+        half_life = finite_number(learn.get("half_life"), f"{ctx}.learning.half_life")
+        rate = finite_number(learn.get("rate"), f"{ctx}.learning.rate")
+        if not 0.0 <= rate <= 1.0:
+            raise ValueError(f"{ctx}.learning.rate must be in [0, 1]")
+        if half_life <= 0.0 or not math.isfinite(dt) or dt <= 0.0:
+            raise ValueError(f"{ctx}: half_life and dt must be positive")
+        decay = 2.0 ** (-dt / half_life)
+        if decay >= 1.0:
+            raise ValueError(f"{ctx}: half_life too long for this dt")
+        outcomes = learn.get("outcomes", {})
+        if not isinstance(outcomes, dict):
+            raise ValueError(
+                f"{ctx}.learning.outcomes: expected event type to valence mapping"
+            )
+        for key, value in outcomes.items():
+            if (
+                not isinstance(key, str)
+                or not key
+                or abs(finite_number(value, f"{ctx}.learning.outcomes.{key}")) > 1.0
+            ):
+                raise ValueError(
+                    f"{ctx}.learning.outcomes: expected event names and values in [-1, 1]"
+                )
+        learning = Learning(decay, rate, dict(outcomes))
+
+    field = AffinityField(coordinates, tuple(anchors), tau, w0, learning)
+    if "baseline" in raw:
+        # Reject stale generated values if someone edits the geometry or anchors.
+        if not isinstance(raw["baseline"], dict):
+            raise ValueError(f"{ctx}.baseline: expected a mapping")
+        baseline = {}
+        for key, value in raw["baseline"].items():
+            valence = finite_number(value, f"{ctx}.baseline.{key}")
+            if (
+                abs(valence) > 1.0
+                or key not in coordinates
+                or not math.isclose(
+                    valence, resolve(key, field), abs_tol=1e-12, rel_tol=0.0
+                )
+            ):
+                raise ValueError(
+                    f"{ctx}: stale baseline for '{key}', rebuild the field"
+                )
+            baseline[key] = valence
+        field = replace(field, baseline=baseline)
+    return field
 
 
-def explain(entity: str, field: AffinityField) -> list[tuple[str, float, float]]:
+def explain(
+    entity: str, field: AffinityField, values: Mapping[str, float] | None = None
+) -> list[tuple[str, float, float]]:
     """Per-anchor contributions for ``entity``: (anchor_name, kernel_weight, anchor_value).
 
     The blend in ``resolve`` is exactly ``sum(w*v) / (sum(w) + w0)`` over this list — the
@@ -118,18 +209,25 @@ def explain(entity: str, field: AffinityField) -> list[tuple[str, float, float]]
     out: list[tuple[str, float, float]] = []
     for a in field.anchors:
         cos = sum(p * q for p, q in zip(x, a.coord))
-        w = math.exp((cos - 1.0) / field.tau)
-        out.append((a.name, w, a.value))
+        w = math.exp((clamp_signed(cos) - 1.0) / field.tau)
+        out.append((a.name, w, a.value if values is None else values[a.name]))
     return out
 
 
-def resolve(entity: str, field: AffinityField, neutral: float = 0.0) -> float:
+def resolve(
+    entity: str,
+    field: AffinityField,
+    neutral: float = 0.0,
+    values: Mapping[str, float] | None = None,
+) -> float:
     """Blend an UNKNOWN entity's valence from the anchors; ``neutral`` when it has no coordinate.
 
     Callers apply the exact-entry override BEFORE this (``filters.lookup``): an explicitly-authored
     entity never reaches the blend.
     """
-    contributions = explain(entity, field)
+    if values is None and field.baseline is not None and entity in field.baseline:
+        return field.baseline[entity]
+    contributions = explain(entity, field, values)
     if not contributions:
         return neutral
     total_w = sum(w for _, w, _ in contributions)
@@ -137,3 +235,107 @@ def resolve(entity: str, field: AffinityField, neutral: float = 0.0) -> float:
         return neutral
     blended = sum(w * v for _, w, v in contributions) / (total_w + field.w0)
     return clamp_signed(blended)
+
+
+def shares(entity: str, field: AffinityField) -> dict[str, float]:
+    """Fractions of a query attributable to each anchor. The remainder is neutral."""
+    parts = explain(entity, field)
+    total = sum(w for _, w, _ in parts) + field.w0
+    return {name: w / total for name, w, _ in parts} if total else {}
+
+
+def initial_values(
+    field: AffinityField | None, saved: dict | None = None
+) -> dict[str, float] | None:
+    """Create independent anchor memory, optionally restoring an unrounded save."""
+    if field is None or field.learning is None:
+        if saved is not None:
+            raise ValueError("affinity_values require a learning field")
+        return None
+    values = {a.name: a.value for a in field.anchors}
+    if saved is None:
+        return values
+    if not isinstance(saved, dict) or saved.keys() != values.keys():
+        raise ValueError("affinity_values must match the configured anchors")
+    for name in values:
+        value = finite_number(saved[name], f"affinity_values.{name}")
+        if abs(value) > 1.0:
+            raise ValueError(f"affinity_values.{name} must be in [-1, 1]")
+        values[name] = value
+    return values
+
+
+@dataclass(frozen=True)
+class Experience:
+    entity: str
+    signal: float
+    weights: dict[str, float]  # shares after accounting for the neutral prior
+
+
+def experiences(
+    field: AffinityField, pins: dict[str, float], events: list[RawEvent]
+) -> list[Experience]:
+    """Assign credit using only geometry and explicit raw outcomes, before appraisal."""
+    if field.learning is None:
+        return []
+    result = []
+    for event in events:
+        if "affinity_experience" in event.context:
+            outcome = finite_number(
+                event.context["affinity_experience"], "affinity_experience"
+            )
+        elif event.type in field.learning.outcomes:
+            outcome = field.learning.outcomes[event.type]
+        else:
+            continue
+        entity = event.context.get("object_id", event.item)
+        intensity = finite_number(event.intensity, "intensity")
+        if abs(outcome) > 1.0 or not 0.0 <= intensity <= 1.0:
+            raise ValueError(
+                "expected affinity_experience in [-1, 1] and intensity in [0, 1]"
+            )
+        signal = outcome * intensity
+        if not signal or entity is None:
+            continue
+        if not isinstance(entity, str):
+            raise ValueError("affinity experience requires a string entity id")
+        if entity in pins or entity not in field.coordinates:
+            continue
+        weights = shares(entity, field)
+        if weights:
+            result.append(Experience(entity, signal, weights))
+    return result
+
+
+def advance(
+    field: AffinityField, values: dict[str, float], inputs: list[Experience]
+) -> dict[str, float]:
+    """One synchronous step. The total learned share per anchor cannot exceed rate."""
+    learning = field.learning
+    assert learning is not None
+    return advance_values(
+        learning, values, inputs, {a.name: a.value for a in field.anchors}, signed=True
+    )
+
+
+def advance_values(
+    learning: Learning,
+    values: dict[str, float],
+    inputs: list[Experience],
+    authored: dict[str, float],
+    *,
+    signed: bool,
+) -> dict[str, float]:
+    """Convex memory update. Negative evidence targets -1 for objects and 0 for relations."""
+    scale = learning.rate / max(1.0, math.fsum(abs(x.signal) for x in inputs))
+    updated = {}
+    for key, base in authored.items():
+        relaxed = base + learning.decay * (values[key] - base)
+        impulses = [x.weights[key] * x.signal for x in inputs]
+        share = scale * math.fsum(map(abs, impulses))
+        target = (
+            math.fsum(impulses) if signed else math.fsum(max(0.0, x) for x in impulses)
+        )
+        value = (1.0 - share) * relaxed + scale * target
+        updated[key] = clamp_signed(value) if signed else clamp01(value)
+    return updated

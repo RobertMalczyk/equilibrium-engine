@@ -331,8 +331,8 @@ else:
   **unit-normalized at load** (the config may be authored unnormalized; the loader normalizes — two
   entities on one ray ARE the same direction, by design). A zero vector is a **hard config error**
   (cosine undefined). Blend output is `clamp_signed` like every signed value.
-- **Scope of the seam (narrower than "all of `lookup`"):** the field backs the **static affinity
-  table** reads only (object valence; later the agent-anchor *priors* below). The relation stage's
+- **Scope of the seam** — the field backs object valence, including learned anchor values.
+  The relation stage's
   reads of the **dynamic** per-source relation dims (and the betrayal exception's nested `trust` fetch)
   are live state, not authored tables — they stay on the plain dict path, untouched.
 - **Grouping is EMERGENT from the full 3D layout** (decided): no dimension is reserved as a hand-set
@@ -343,13 +343,15 @@ else:
 - **Neutral default / bit-identical staging:** an **empty field (zero anchors) = identity** — the same
   neutral default as the dict lookup, so the swap ships inert and anchors are opt-in behaviour (the
   filter-unification migration discipline).
-- **Feed-forward ONLY:** the field scales inputs, seeds state, or adds a prior; it introduces **no
-  integrator and no loop** — the pole/Jury discipline is untouched (assert + test, including people
-  option B below).
+- **Optional learning during play** is specified in [Live affinity](live_affinity.md). A raw outcome
+  drives a bounded memory per anchor and persona. Perception reads the start-of-tick memory.
+  Emotions, reactions and relations never feed the learning signal.
 - **Debuggability is a requirement:** the resolver logs the contributing anchors + cosine weights
   ("−0.31: cos 0.8 from 'snakes'(−0.8), 0.3 from 'pets'(+0.5)") so the field stays as traceable as the
   table it replaces.
-- **PEOPLE (the hard part — objects are a pure feed-forward gain, people carry dynamic relations).**
+- **PEOPLE** — both stages are available through the optional `people_field` block.
+  The default is first impressions only. The persistent prior uses `prior_weight` to blend
+  the relation setpoint with the current impression. See [the implementation](live_affinity.md).
   Staged fork, decided: **(A) first — field as INITIAL CONDITION**: proximity to anchors *seeds* a
   stranger's trust/respect/resentment ("a new noble starts disliked"), then the normal dynamics take
   over; existing seeded personas unaffected → goldens hold. **(B) is the stated TARGET — field as a
@@ -421,13 +423,15 @@ else:
 
 ```text
 TICK(t):
-  1. snapshot = freeze(global_state, relations)                 # values from the start of the tick (FROZEN)
+  1. snapshot = freeze(global_state, relations, affinity_values, people_values)
+     experiences = credit(raw_events, frozen_geometry)           # optional, from all raw events
+     seed unseen sources in snapshot from people_values          # opt-in, before perception
   2. derived_pre = derived(snapshot, traits)                    # bias, eff_self_control, urge_*, ...
   3. eff = ∅                                                    # M-MEM: a tick carries 0, 1, or MANY events
      for event in events at t:
         feats = history.analyze(log, event, t)
-        raw   = mapper.map(event, persona, feats)               # tagged channels (per event)
-        ev_eff = affinity_filter(relation_filter(raw, snapshot.relations, derived_pre, ctx), affinities, ctx)
+        raw   = mapper.map(event, persona, feats, snapshot.affinity_values)
+        ev_eff = affinity_filter(relation_filter(raw, snapshot.relations, derived_pre, ctx), affinities, ctx, snapshot.affinity_values)
         for ch, si in ev_eff: eff[ch].append(si)                # MERGE -> channel : list of inputs
      primary = strongest provoker among events (ties: scenario order; else the first event)  # drives §3b signals
   4. delta = update.compute(snapshot, eff, derived_pre, traits, mode, recovering)   # SYNCHRONOUSLY
@@ -439,6 +443,8 @@ TICK(t):
         #   settles when nothing is happening. Non-seekers have no other intraday recovery path (they never
         #   engage a stress-relieving activity); not applied while active or provoked (burst litmus untouched).
   5. commit(delta); clamp → state', relations'
+     if learning: affinity_values' = advance(snapshot.affinity_values, experiences)
+     if people learning: people_values' = advance(snapshot.people_values, source_experiences)
   6. derived_post = derived(state', traits)
   7. potentials = potentials.compute(state', relations', traits, derived_post, command_pressure)   # reactive, clamp [0..1]
      #   command_pressure = this tick's command channel (transient; 0 if no order) -> obedience potentials
@@ -1033,7 +1039,7 @@ stability, feedback signs, where START and where END).
 States: `fear` (threat reactions + avoidance), `suppressed_anger` (suppression with a delayed burst),
 `attachment` + `fear_of` (relationship depth, the romance arc, intimidation by a person), `comfort` +
 `safety`. Channels/actions: `threat`, phobias (preference→fear), the `engage`/`avoid` actions.
-Mechanisms: online affinity learning, multi-character content in scenarios (the structure is ready —
+Mechanisms: learning from internal satisfaction, multi-character content in scenarios (the structure is ready —
 Relations per source — the MVP used only `player`; **M-MEM** now lets a tick carry SEVERAL events
 (per-source merge + strongest-provoker arbitration, see `m_mem_PLAN.md`) — the seam for simultaneous
 multi-agent fan-out; the **FIRST SLICE of live multi-agency is now implemented**

@@ -353,6 +353,10 @@ filter_weights:
 #       daisy: [0.9, 0.4, 0.1]
 #     anchors:            # sparse authored anchors: name + coord (or a coordinates ref) + valence
 #       - {name: flowers, coord: [1.0, 0.3, 0.0], value: 0.5}
+#     learning:          # optional. See docs/live_affinity.md and data/affinity/inn.yaml
+#       half_life: 86400 # base seconds, scaled by tick.time_scale
+#       rate: 0.1        # maximum share replaced per tick
+#       outcomes: {gift_saved_life: 1, caused_injury: -1}
 
 thresholds:
   react_default: 2.0            # absent threshold => unreachable

@@ -30,7 +30,10 @@ def _polarity(value: float) -> Polarity:
 
 
 def map_event(
-    event: RawEvent, config: PersonaConfig, feats: HistoryFeatures
+    event: RawEvent,
+    config: PersonaConfig,
+    feats: HistoryFeatures,
+    affinity_values: dict[str, float] | None = None,
 ) -> SemanticInputVector:
     out: SemanticInputVector = {}
 
@@ -44,7 +47,10 @@ def map_event(
         )
         # Affinity (target = the food item): object valence -> satisfaction/frustration.
         pref = filters.lookup(
-            event.item, config.affinities, field=config.affinity_field
+            event.item,
+            config.affinities,
+            field=config.affinity_field,
+            values=affinity_values,
         )
         out["preference_match"] = SemanticInput(
             name="preference_match",

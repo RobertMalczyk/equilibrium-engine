@@ -10,6 +10,8 @@ TRACE_VERSION = 1.
 Per-tick field roster (FROZEN order; exactly the intermediate results of spec section 7):
     t, event, snapshot, derived_pre, eff_inputs, delta, state_after_commit, derived_post,
     potentials, urges, selection, state_after_post.
+Optional sparse extensions after the base roster include burst_latched, moral_ledger,
+affinity and people_field. A legacy configuration emits none of the field extensions.
 Whole-scenario wrapper: trace_version, persona, scenario, dt, ticks[].
 
 Serialization rules (determinism, bit-for-bit):
@@ -28,6 +30,8 @@ import json
 from dataclasses import dataclass, field
 from typing import Optional
 
+from engine.affinity_field import Experience
+from engine.people_field import Step
 from engine.schema import (
     GLOBAL_STATES,
     POTENTIAL_NAMES,
@@ -187,6 +191,21 @@ def _ledger_dict(ledger) -> dict:
     }
 
 
+def _experiences(inputs: list[Experience]) -> list[dict]:
+    return [
+        {
+            "entity": x.entity,
+            "signal": _round(x.signal),
+            "weights": {k: _round(v) for k, v in x.weights.items()},
+        }
+        for x in inputs
+    ]
+
+
+def _people_values(values: dict) -> dict:
+    return {dim: {k: _round(v) for k, v in row.items()} for dim, row in values.items()}
+
+
 @dataclass
 class TickTrace:
     """All intermediate results of one tick (spec section 7). FROZEN field order."""
@@ -206,6 +225,8 @@ class TickTrace:
     # spec section 8 burst: the latch is part of the observable trace (like mode). Emitted SPARSELY --
     # only when SET -- so traces/goldens of non-bursting runs stay byte-identical.
     burst_latched: bool = False
+    affinity_experiences: list[Experience] = field(default_factory=list)
+    people_step: Step | None = None
 
     def to_dict(self) -> dict:
         d = self._to_dict_base()
@@ -215,6 +236,28 @@ class TickTrace:
         # byte-identical (the field roster gains a key only for runs that actually carry secrets/lies).
         if not self.state_after_post.moral_ledger.is_empty():
             d["moral_ledger"] = _ledger_dict(self.state_after_post.moral_ledger)
+        if self.snapshot.affinity_values is not None:
+            d["affinity"] = {
+                "before": {
+                    k: _round(v) for k, v in self.snapshot.affinity_values.items()
+                },
+                "experiences": _experiences(self.affinity_experiences),
+                "after": {
+                    k: _round(v)
+                    for k, v in self.state_after_commit.affinity_values.items()
+                },
+            }
+        if self.people_step is not None:
+            step = self.people_step
+            d["people_field"] = {"first_meetings": _relations_map(step.seeds)}
+            if self.snapshot.people_values is not None:
+                d["people_field"].update(
+                    before=_people_values(self.snapshot.people_values),
+                    after=_people_values(self.state_after_commit.people_values),
+                    experiences={
+                        dim: _experiences(xs) for dim, xs in step.inputs.items() if xs
+                    },
+                )
         return d
 
     def _to_dict_base(self) -> dict:

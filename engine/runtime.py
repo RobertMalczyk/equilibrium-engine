@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import dataclasses
 
+from engine import affinity_field, people_field
 from engine.clamp import clamp01
 from engine.schema import (
     MORAL_RELATION_DIMS,
@@ -74,4 +75,10 @@ def init_runtime(
         history_log=[],
         cooldowns={},
         moral_ledger=ledger,
+        affinity_values=affinity_field.initial_values(
+            config.affinity_field, overrides.get("affinity_values")
+        ),
+        people_values=people_field.initial_values(
+            config.people_field, overrides.get("people_values")
+        ),
     )

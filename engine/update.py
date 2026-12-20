@@ -19,6 +19,7 @@ a literal). Sums iterate sorted keys so equation order never changes the float r
 
 from __future__ import annotations
 
+from engine import people_field
 from engine.clamp import clamp01
 from engine.schema import (
     GLOBAL_STATES,
@@ -163,20 +164,30 @@ def compute(
     # Relational states: memory (slow decay toward setpoint) + relational channel deposits.
     # Booking CREATES the row for a previously-unknown source (spec section 5): a stranger's first
     # insult starts a real grudge -- iterate the union of seeded rows and this tick's relational
-    # sources (sorted: deterministic). A fresh source's row starts at the neutral 0-vector.
+    # sources (sorted: deterministic). A fresh source starts at zero unless seeded before perception.
     rel_gains = gains.get("relations", {})
     event_sources = {
         si.source for sis in eff.values() for si in sis if si.source is not None
     }
     delta_relations: dict[str, dict[str, float]] = {}
+    field = config.people_field
+    weight = field.prior_weight if field else 0.0
     for src in sorted(set(snapshot.relations) | event_sources):
         row = snapshot.relations.get(src, {})
+        prior = (
+            people_field.impression(field, snapshot.people_values, src)
+            if weight
+            else {}
+        )
         out_row: dict[str, float] = {}
         for dim in RELATION_DIMS:
             if dim not in decay:
                 continue  # OPT-IN moral dim (suspicion) absent for a legacy persona -> not decayed/traced
             old = row.get(dim, 0.0)
-            new = decay[dim] * old + (1.0 - decay[dim]) * config.setpoints.get(dim, 0.0)
+            rest = config.setpoints.get(dim, 0.0)
+            if dim in prior:
+                rest = (1.0 - weight) * rest + weight * prior[dim]
+            new = decay[dim] * old + (1.0 - decay[dim]) * rest
             dim_gains = rel_gains.get(dim, {})
             for ch in sorted(dim_gains):
                 # M-MEM: sum every input on this channel whose source is `src` (multi-source same tick).

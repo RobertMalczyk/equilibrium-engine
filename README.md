@@ -32,6 +32,19 @@ The litmus test: the **same** input event produces **different visible actions**
 using configuration alone — one bursts, another suppresses it, a third shrugs — and re-running an
 identical scenario yields a **byte-identical** result.
 
+## Try the live affinity field
+
+From the checkout with Python 3.11+ and PyYAML, run `python -m eval.affinity_demo --open`
+or double-click [Affinity-Demo.cmd](Affinity-Demo.cmd) on Windows. The local demo is in Polish.
+Give Lutek two bad servings of mushroom stew (`Kiepską`). His assessment of an untried mushroom
+soup changes. Compare the reaction with and without learning and inspect the taste map
+(`Mapa pola`). `Poczekaj` waits one memory half-life. Run `python -m eval.affinity_demo --report`
+for a headless replay. Run `python -m eval.affinity_demo --people` for a separate experiment
+showing how an insult changes the first encounter with another person.
+
+See [the Polish walkthrough](docs/affinity_pl.md), [game integration and delayed outcomes](docs/live_affinity.md), the
+[offline object builder](docs/affinity_build.md) and the [demo configuration](data/affinity/inn.yaml).
+
 ## What this engine is (and is not)
 
 - **Behaviour from dynamics, not scripts.** No event-to-action table anywhere in the tick path.
@@ -135,8 +148,8 @@ graded on a fuzzy 1–5 quality scale rather than PASS/FAIL, it has a dedicated
   boundedness gate is open work (`docs/burst_calibration_plan.md`).
 - **Blind-judge residuals.** A handful of corpus scenarios still read slightly off (e.g.
   fury-on-waking, dense-refusal cadence); the full-corpus pass rate is ~99% but not 100%.
-- **Affinity-field generalisation.** A generic cosine-blended valence field (places/objects, and
-  optionally people-seeding) is being developed behind the input-filter seam.
+- **Affinity field.** Object and social learning, first impressions and a persistent prior are opt-in.
+  The demo uses accelerated forgetting for food. Tuning for a full game remains open.
 - **Stage-2 social dynamics.** Authority↔resentment back-edges, chains of command, mood contagion,
   and leveled grievance are designed but not yet built.
 - **M-MEM (multi-event per tick) — merged.** A tick can carry several events: each is mapped+filtered and

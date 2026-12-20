@@ -5,9 +5,7 @@ shape: *scale a signal by a per-entity value, identity unless populated*. That s
 as two pure functions:
 
   * ``lookup(entity, table)`` — entity -> scalar, ``neutral`` (0.0) when the entity is ``None`` or absent.
-    This is the **seam**: today a flat-dict ``.get``; the deferred category->specific (IS-A) hierarchy or
-    the cosine affinity FIELD over an embedding space (spec section 13; ``Ideas/affinity_field_unification.md``)
-    replaces these internals WITHOUT moving a call site. An empty table -> neutral everywhere -> identity.
+    Explicit entries win. A configured object field can supply a static or learned value.
   * ``factor(value, gain, sign)`` — the modulation ``1 + gain*sign*value``. ``gain == 0`` (the neutral
     config default) or ``value == 0`` -> ``1.0`` (identity). ``sign`` is the CALLER's per-channel polarity
     (relational channels flip it by ``polarity_sign``); it is not a per-entity property.
@@ -33,6 +31,7 @@ def lookup(
     table: Mapping[str, float],
     neutral: float = 0.0,
     field: "AffinityField | None" = None,
+    values: Mapping[str, float] | None = None,
 ) -> float:
     """Resolve an entity to its per-entity scalar; ``neutral`` when unknown.
 
@@ -52,7 +51,7 @@ def lookup(
     if entity in table:
         return table[entity]
     if field is not None:
-        return _field.resolve(entity, field, neutral)
+        return _field.resolve(entity, field, neutral, values)
     return neutral
 
 

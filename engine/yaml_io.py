@@ -13,7 +13,7 @@ from pathlib import Path
 
 import yaml
 
-from engine import affinity_field
+from engine import affinity_field, people_field
 from engine.clamp import clamp01, clamp_signed
 from engine.schema import (
     GLOBAL_STATES,
@@ -247,7 +247,10 @@ def load_persona(
     # `affinities` entries always win outright (exact-entry override at filters.lookup).
     # Absent/empty block -> None -> the historical flat lookup, bit-identical.
     field_cfg = affinity_field.build(
-        merged.get("affinity_field"), f"{ctx}.affinity_field"
+        merged.get("affinity_field"), f"{ctx}.affinity_field", dt=dt / time_scale
+    )
+    people_cfg = people_field.build(
+        merged.get("people_field"), f"{ctx}.people_field", dt=dt / time_scale
     )
 
     # gains: {state: {channel: float}}, except the reserved 'relations' key which carries
@@ -358,6 +361,9 @@ def load_persona(
         k: {kk: float(vv) for kk, vv in dict(v).items()}
         for k, v in dict(merged.get("filter_weights", {})).items()
     }
+    valence_gain = filter_weights.get("affinity", {}).get("valence_gain", 0.0)
+    if field_cfg and field_cfg.learning and not 0.0 <= valence_gain <= 1.0:
+        raise ValueError(f"{ctx}: learning requires affinity.valence_gain in [0, 1]")
     thresholds = {
         k: float(v) for k, v in dict(_require(merged, "thresholds", ctx)).items()
     }
@@ -437,6 +443,7 @@ def load_persona(
         initial_relations=initial_relations,
         affinities=affinities,
         affinity_field=field_cfg,
+        people_field=people_cfg,
         half_lives=half_lives,
         setpoints=setpoints,
         drifts=drifts,

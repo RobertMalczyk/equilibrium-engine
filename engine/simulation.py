@@ -13,10 +13,12 @@ from dataclasses import replace
 
 from engine import (
     action_selector,
+    affinity_field,
     affinity_filter,
     derived,
     history,
     mapper,
+    people_field,
     potentials,
     relation_filter,
     update,
@@ -468,6 +470,19 @@ def tick(
     # 1. freeze
     snapshot = runtime.freeze()
     prev_mode = snapshot.mode
+    # Only the raw world outcomes earn credit. The primary provoker may depend on mood.
+    field = config.affinity_field
+    experiences = []
+    if snapshot.affinity_values is not None:
+        assert field is not None
+        experiences = affinity_field.experiences(field, config.affinities, events)
+    people = None
+    if config.people_field is not None:
+        people = people_field.prepare(
+            config.people_field, snapshot.people_values, snapshot.relations, events
+        )
+        if people.seeds:
+            snapshot = replace(snapshot, relations=snapshot.relations | people.seeds)
 
     # 2. derived_pre
     derived_pre = derived.compute(snapshot.global_state, snapshot.relations, config)
@@ -481,7 +496,7 @@ def tick(
     best_provoke = 0.0  # M-MEM.1: track the strongest provoker to elect as `primary`
     for ev in events:
         feats = history.analyze(runtime.history_log, ev, t, config)
-        raw = mapper.map_event(ev, config, feats)
+        raw = mapper.map_event(ev, config, feats, snapshot.affinity_values)
         if "command" in raw:
             command_pressure = max(command_pressure, raw["command"].value)
         ctx = ev.context
@@ -490,6 +505,7 @@ def tick(
             config.affinities,
             config,
             ctx,
+            snapshot.affinity_values,
         )
         for ch, si in ev_eff.items():
             eff.setdefault(ch, []).append(si)
@@ -575,7 +591,18 @@ def tick(
     )
 
     # 5. commit + clamp -> state'
+    if people is not None:
+        # _commit adds relation deltas relative to the seeded start-of-tick rows.
+        runtime.relations.update({src: row.copy() for src, row in people.seeds.items()})
+        if snapshot.people_values is not None:
+            runtime.people_values = people_field.advance(
+                config.people_field, snapshot.people_values, people
+            )
     _commit(runtime, delta)
+    if field is not None and snapshot.affinity_values is not None:
+        runtime.affinity_values = affinity_field.advance(
+            field, snapshot.affinity_values, experiences
+        )
     state_after_commit = runtime.freeze()
 
     # 6. derived_post
@@ -749,6 +776,8 @@ def tick(
         selection=sel,
         state_after_post=state_after_post,
         burst_latched=runtime.burst_latched,
+        affinity_experiences=experiences,
+        people_step=people,
     )
 
 

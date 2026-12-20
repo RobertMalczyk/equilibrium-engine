@@ -2,9 +2,23 @@
 
 > Spec: §5 (affinity-FIELD subsection — the generalized affinity-table `lookup`), §13 (staging),
 > §14 (the seam). Design of record: `Ideas/affinity_field_unification.md` (private overlay repo).
-> Status: SPEC/DIAGRAM ONLY — implementation pending. Coordinates/anchors are AUTHORED config;
-> `tau`, `w_0`, gain are calibration placeholders. Empty field = identity; explicitly-authored
-> entries bypass the field entirely (exact-entry override) = bit-identical.
+> Object reads, first impressions and [optional learning](../live_affinity.md) are implemented.
+> Coordinates can be authored. Objects also support an [offline build](../affinity_build.md).
+
+## Live object memory
+
+```text
+Raw events ───► type or explicit outcome × intensity ──┐
+Frozen coordinates ──► normalized anchor weights ─────┤
+                                                      ▼
+Memory[n] ─────┬───────────────────────────► decay + bounded update ──► Memory[n+1]
+               ▼
+         mapper + filter ──► emotions, relations and action selection
+```
+
+The update uses all eligible raw events, including those that arrive after a meal.
+Each actor owns the current values. Both perception stages share the same frozen read.
+When learning is disabled the authored anchor values are used directly.
 
 ## 1. Control form
 
@@ -26,7 +40,7 @@
                                        │            makes the migration byte-exact)
                                        └── no:
                                   [ cos(x_e, x_a) ] ──► [ kernel exp((cos−1)/τ) ] ──► w_a
-                                       │                       (weights computed ONCE per entity)
+                                       │                       (weights depend only on geometry)
                                        ▼
                               ┌─────────────────────────────────────────────────────────┐
                               │  per declared component c:                              │
@@ -43,12 +57,11 @@
               ┌──────────────────────────────────────────┼──────────────────────────┐
               ▼ OBJECTS (stage 1, scalar v)              ▼ PEOPLE (A) (stage 2)     ▼ PEOPLE (B) (stage 3, target)
    feed-forward input gain                    SEEDS initial trust/respect/      persistent feed-forward PRIOR
-   (backs the STATIC affinity                 resentment for a STRANGER         (the same per-dim blend) added
-   table only — call site unmoved)            from the per-dim blend            alongside the learned relation
+   (reads static or learned                   resentment for a STRANGER         (the same per-dim blend) added
+    values per persona)                       from the per-dim blend            alongside the learned relation
 
-   SCOPE: the field backs STATIC authored tables only. The relation stage's dynamic per-source
-   relation reads (and the betrayal nested-trust fetch) are live state — plain dict path, untouched.
-   NO integrator, NO loop anywhere → pole/Jury discipline untouched (asserted + tested, incl. B).
+   The existing relation stage reads dynamic relations directly. The optional persistent
+   prior affects each relation's resting value during the ordinary decay step.
 ```
 
 ## 2. Functional form (domain language)
@@ -85,8 +98,8 @@
 Checked against L1–L5 before implementation: the field is **deterministic** (pure arithmetic over
 frozen config; any model-generated embeddings are offline, cached, never in the tick), **debuggable**
 (anchor-contribution logging is a hard requirement, more explanatory than the dict it replaces),
-**feed-forward only** (no new integrator/loop — the core control-system thesis and stability
-discipline untouched), and **emergence-preserving** (people option C — replacing the relation
+**feed-forward into the inner states** (the optional memory reads raw outcomes only),
+and **emergence-preserving** (people option C — replacing the relation
 dynamics — is explicitly REJECTED; A/B keep visible behaviour driven by the state dynamics).
 Believed L-safe; re-classify if implementation pressure pushes toward any in-tick model call or any
 field→state feedback.
@@ -96,6 +109,7 @@ field→state feedback.
 | Stage | Scope | Gate (bit-identical before opt-in anchors) |
 |---|---|---|
 | 1 | field backs the affinity-table `lookup` for OBJECTS | empty field = identity → goldens byte-identical; existing `affinities` entries ride the EXACT-ENTRY OVERRIDE → byte-exact even with anchors populated; then roses/flowers + dogs/animals proximity demo + tests asserting the debug log explains each blend |
+| T1 | individual object memory | next-tick transfer, idle decay, deterministic replay, no feedback from mood, tested with simultaneous events |
 | 2 | PEOPLE (A): seed stranger relations from per-dim blends | existing seeded personas unaffected → goldens hold; a stranger's seeded dims match the blend (test) |
 | 3 | PEOPLE (B): persistent per-dim prior | only after (A) validates; stability assert incl. the prior path |
 

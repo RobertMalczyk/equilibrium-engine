@@ -12,7 +12,9 @@ from dataclasses import dataclass, field
 from enum import Enum
 from typing import Optional
 
-from engine.affinity_field import AffinityField
+from engine.affinity_field import AffinityField, shares
+from engine.filters import lookup
+from engine.people_field import PeopleField, Values, impression
 
 # --- Canonical orderings (deterministic iteration; never reorder ad hoc) ----------
 
@@ -366,6 +368,8 @@ class Snapshot:
     moral_ledger: MoralLedger = field(
         default_factory=MoralLedger
     )  # M-J.4: deep-copied; empty for legacy
+    affinity_values: AffinityMap | None = None
+    people_values: Values | None = None
 
 
 # --- Config & scenario (pure data) -------------------------------------------------
@@ -400,10 +404,6 @@ class PersonaConfig:
     action_params: dict[str, dict]
     mapper_params: dict[str, float]
     history_params: dict[str, float]
-    # affinity_field: the cosine-blended valence field over an embedding space (spec section 5;
-    # engine/affinity_field.py). None (default) = no field = the historical flat lookup, bit-identical.
-    # Authored entries in `affinities` always win outright (exact-entry override at filters.lookup).
-    affinity_field: "AffinityField | None" = None
     # gain_modulators[state][channel] = {trait, ref, k}: scales an input->state gain by a trait,
     # mod = 1 + k*(trait - ref) (spec section 14). Sparse; absent edge = identity (mod = 1).
     gain_modulators: dict[str, dict[str, dict]] = field(default_factory=dict)
@@ -442,6 +442,9 @@ class PersonaConfig:
     burst_extinction: dict[str, float] = field(default_factory=dict)
     # M-J.4: MoralLedger tunables (lie-record decay etc.). Empty for legacy -> no ledger activity.
     ledger_params: dict = field(default_factory=dict)
+    # Optional object field (spec section 5). Hand-authored affinities always take priority.
+    affinity_field: AffinityField | None = None
+    people_field: PeopleField | None = None
 
 
 @dataclass(frozen=True)
@@ -492,6 +495,44 @@ class PersonaRuntime:
     moral_ledger: MoralLedger = field(
         default_factory=MoralLedger
     )  # M-J.4: secrets + lies; empty (omitted) for legacy
+    affinity_values: AffinityMap | None = None
+    people_values: Values | None = None
+
+    def first_impression(self, source: str) -> RelationState:
+        """Current category prior. The actual history with this person is in relations."""
+        return impression(self.config.people_field, self.people_values, source)
+
+    def affinity(self, entity: str | None) -> float:
+        """Current object valence, including any exact override. Safe to query between ticks."""
+        return lookup(
+            entity,
+            self.config.affinities,
+            field=self.config.affinity_field,
+            values=self.affinity_values,
+        )
+
+    def explain_affinity(self, entity: str | None) -> dict:
+        """Report the winning read path and normalized contributions without advancing time."""
+        field = self.config.affinity_field
+        value = self.affinity(entity)
+        if entity in self.config.affinities:
+            return {"source": "exact", "value": value}
+        if entity is None or field is None or not (weights := shares(entity, field)):
+            return {"source": "neutral", "value": value}
+        return {
+            "source": "learned" if self.affinity_values is not None else "static",
+            "value": value,
+            "anchors": {
+                a.name: {
+                    "weight": weights[a.name],
+                    "authored": a.value,
+                    "current": self.affinity_values[a.name]
+                    if self.affinity_values is not None
+                    else a.value,
+                }
+                for a in field.anchors
+            },
+        }
 
     def freeze(self) -> Snapshot:
         """Deep-copied frozen snapshot (spec section 7, step 1)."""
@@ -500,4 +541,10 @@ class PersonaRuntime:
             relations={src: dict(dims) for src, dims in self.relations.items()},
             mode=self.mode,
             moral_ledger=self.moral_ledger.copy(),  # M-J.4: deep-copied -> read-only for the tick
+            affinity_values=None
+            if self.affinity_values is None
+            else self.affinity_values.copy(),
+            people_values=None
+            if self.people_values is None
+            else {k: v.copy() for k, v in self.people_values.items()},
         )

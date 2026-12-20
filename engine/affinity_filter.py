@@ -25,6 +25,7 @@ def apply(
     affinities: AffinityMap,
     config: PersonaConfig,
     context: dict,
+    affinity_values: AffinityMap | None = None,
 ) -> EffectiveInputVector:
     w = config.filter_weights.get("affinity", {})
     valence_gain = w.get("valence_gain", 0.0)  # 0 => identity
@@ -35,7 +36,7 @@ def apply(
             out[name] = si  # identity: not an affinity channel, or neutral default
             continue
         valence = filters.lookup(
-            si.target, affinities, field=config.affinity_field
+            si.target, affinities, field=config.affinity_field, values=affinity_values
         )  # seam: exact entry wins; unknown entities blend through the FIELD (spec section 5)
         adjusted = clamp_signed(si.value * filters.factor(valence, valence_gain))
         out[name] = SemanticInput(

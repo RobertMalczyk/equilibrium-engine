@@ -1,0 +1,9 @@
+# Load alongside the inn.yaml overlay. Only the world knows the stew caused illness.
+id: delayed_food_outcome
+persona: lutek
+events:
+  - {t: 0, type: food_given, source: marta, item: stew}
+  - {t: 3, type: food_poisoning, item: stew, intensity: 1.0}
+  - {t: 4, type: food_given, source: marta, item: soup}
+  - {t: 6, type: meal_restored_health, item: stew, intensity: 1.0}
+  - {t: 7, type: food_given, source: marta, item: soup}

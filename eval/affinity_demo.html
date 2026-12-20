@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Przy stole z Lutkiem · Equilibrium Engine</title>
+<style>
+  * { box-sizing:border-box }
+  :root { --ink:#213e34; --muted:#6c695b; --paper:#fffcf4; --rule:#dbd3bc; --gold:#b17a2e }
+  body { margin:0; color:var(--ink); background:#f6f0df; font:16px/1.45 "Segoe UI",sans-serif }
+  header { background:var(--ink); color:#fffae9; border-bottom:3px solid #c8974b }
+  .wrap { width:min(1100px,93%); margin:auto }
+  nav,.row,.brand,.controls { display:flex; align-items:center; gap:12px }
+  nav,.row { justify-content:space-between }
+  nav { padding:12px 0 }
+  .brand { font: bold 22px Georgia,serif }
+  .brand svg { width:32px; color:#e7bc70 }
+  .tag { color:#865718; font-size:12px; letter-spacing:.14em; text-transform:uppercase; font-weight:700 }
+  #step { color:#edca89; font-variant-numeric:tabular-nums }
+  h1,h2,h3,p { margin:0 }
+  h1,h2,h3 { font-family:Georgia,serif; font-weight:normal; line-height:1.16 }
+  h1 { font-size:clamp(34px,4.4vw,54px); letter-spacing:-.03em; margin:4px 0 8px }
+  h2 { font-size:28px; letter-spacing:-.02em }
+  h3 { font-size:22px }
+  .intro { padding:20px 0; gap:20px }
+  .intro p { max-width:620px; color:#58594b; font-size:17px }
+  .landscape { width:36%; max-width:370px; align-self:end }
+  main { display:grid; grid-template-columns:42fr 58fr; gap:20px; padding-bottom:26px }
+  section { min-width:0; border-radius:17px; background:var(--paper); border:1px solid var(--rule);
+            padding:24px; box-shadow:0 4px 12px #63481608,0 1px 2px #63481610 }
+  button { font:600 15px/1.25 "Segoe UI",sans-serif; border-radius:9px; border:1px solid var(--rule);
+           background:#f4eedf; color:var(--ink); padding:12px; cursor:pointer }
+  button:disabled { opacity:.48; cursor:default }
+  button:enabled:hover { filter:brightness(.94) }
+  button:enabled:active { transform:translateY(1px) }
+  button:focus-visible { outline:3px solid #4783e1; outline-offset:3px }
+  .controls button { color:inherit; border-color:#fff5; background:transparent; padding:8px 13px; font-size:14px }
+  .controls button:enabled:hover { background:#fff2 }
+  .trio { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px }
+  .dishes { margin:17px 0 20px }
+  .dishes button { background:transparent; padding:9px 3px 11px; position:relative }
+  .dishes svg { width:100%; max-width:105px; display:block; margin:auto }
+  .dishes span { display:block; min-height:2.5em }
+  .dishes [aria-pressed=true] { border-color:#285849; background:#edf2e4; box-shadow:inset 0 0 0 1px #285849 }
+  .dishes [aria-pressed=true]::after { content:"✓"; position:absolute; top:6px; right:6px; color:white;
+                                      border-radius:50%; background:var(--ink); width:20px; line-height:20px }
+  .dishes b { font-size:17px; display:block; margin-top:5px; font-variant-numeric:tabular-nums }
+  .good { color:white; background:#28654e; border-color:#28654e }
+  .bad { color:white; background:#994527; border-color:#994527 }
+  .quality { margin:9px 0 11px }
+  .wait { width:100%; background:transparent; padding:10px 6px }
+  .wait span { color:var(--muted); font-weight:400; margin-left:6px; font-size:14px }
+  .reaction { margin-top:20px; border-top:1px solid var(--rule); padding-top:16px }
+  .reaction h3 { margin:4px 0 6px }
+  .note { color:var(--muted); font-size:14px }
+  .legend { margin-top:16px; font-size:14px }
+  .legend strong { display:block }
+  .legend i { display:inline-block; width:15px; border-top:3px solid; margin:0 6px 4px 0 }
+  .legend small { display:block; color:var(--muted); font-size:13px; font-variant-numeric:tabular-nums }
+  .views { flex-wrap:wrap; gap:6px; margin-bottom:4px }
+  .views div { background:#eee9da; border-radius:9px; padding:3px; display:flex }
+  .views button { border:0; background:transparent; font-size:14px; padding:7px 10px; border-radius:7px }
+  .views [aria-pressed=true] { color:white; background:var(--ink) }
+  #chart { display:block; width:100%; height:238px; margin:12px 0; overflow:visible }
+  #chart[hidden] { display:none }
+  #map:not([hidden]) { display:grid; grid-template-columns: minmax(0,2fr) minmax(145px,1fr);
+                       gap:14px; align-items:center; min-height:238px; margin:12px 0 }
+  #triangle { width:100%; max-width:365px; justify-self:center; font-size:13px; fill:var(--ink); font-weight:600 }
+  #cells { cursor:crosshair }
+  .scale { height:9px; border-radius:6px; background:linear-gradient(to right,#af392d,#fff1ce,#07614b) }
+  .reading { font-variant-numeric:tabular-nums; font-size:14px }
+  .reading strong { display:block; margin:6px 0; font-size:17px }
+  #parts { margin:8px 0 0; padding-top:8px; border-top:1px solid var(--rule) }
+  #parts span { display:block }
+  section:has(#map) { container-type:inline-size }
+  @container (max-width:435px) {
+    #map:not([hidden]) { grid-template-columns:1fr; gap:6px }
+    #parts { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px; font-size:13px }
+    .reading { text-align:center }
+  }
+  .probe { padding:16px 18px; border-radius:10px; background:#edf1e4 }
+  .probe .row { border-bottom:1px solid #cdd7c4; padding-bottom:10px; margin-bottom:9px; flex-wrap:wrap; gap:4px }
+  .probe .tag { color:#346448; font-size:11px; letter-spacing:.07em }
+  .answers { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:6px }
+  .answers strong { display:block; font-size:17px }
+  .answers strong.changed { color:#8d3e1d }
+  #message:not(:empty) { padding:12px; background:#ffedd4; border:1px solid #c99864; margin-bottom:15px; border-radius:10px }
+  #message button { padding:6px 9px; margin-left:10px }
+  @media(max-width:940px) {
+    section { padding:17px }
+    main { gap:13px; grid-template-columns:45fr 55fr }
+    .trio { gap:6px }
+    .trio button { font-size:14px; padding-inline:2px }
+    .wait span { display:block; margin:2px 0 0 }
+    .probe { padding:12px }
+  }
+  @media(max-width:760px) {
+    .wrap { width:min(94%,560px) }
+    main { grid-template-columns:1fr }
+    .brand { font-size:17px; gap:6px }
+    .brand svg { width:24px }
+    .controls { gap:6px; font-size:13px }
+    .controls button { padding:9px 7px; font-size:13px }
+    .landscape { display:none }
+    .intro { padding:18px 4px }
+    .intro p { font-size:15px }
+    h2 { font-size:25px }
+    .dishes { margin:12px 0 14px }
+    .dishes svg { max-width:89px }
+    .dishes button { padding-top:6px; padding-bottom:7px }
+    .legend small { font-size:12px }
+    .reaction { margin-top:14px; padding-top:12px }
+    .wait span { display:inline }
+    #chart { height:195px }
+  }
+  @media(max-width:400px) {
+    .brand span { display:none }
+    .legend i { width:10px; margin-right:4px }
+    .legend small { white-space:normal }
+    section { padding:13px }
+    .wait span { display:block }
+  }
+</style>
+
+<header>
+  <nav class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M3 11h30M18 5v25m-8 0h16M8 11l-6 12h12zm20 0-6 12h12z"/>
+        <path d="M2 23q6 8 12 0m8 0q6 8 12 0M18 2l4 4-4 4-4-4z" fill="currentColor"/>
+      </svg>
+      <div>Equilibrium<span> Engine</span></div>
+    </div>
+    <div class="controls">
+      <span id="step">Krok 0</span>
+      <button id="undo" disabled>Cofnij</button>
+      <button id="reset" disabled>Od nowa</button>
+    </div>
+  </nav>
+</header>
+
+<div class="wrap">
+  <div class="intro row">
+    <div>
+      <div class="tag">Affinity Field &nbsp; / &nbsp; Karczma</div>
+      <h1>Przy stole z Lutkiem</h1>
+      <p>Podaj Lutkowi kiepski gulasz i sprawdź, jak oceni zupę grzybową, której jeszcze nie próbował. Potem spróbuj odzyskać jego sympatię do grzybów.</p>
+    </div>
+    <svg class="landscape" viewBox="0 0 380 155" aria-hidden="true">
+      <defs>
+        <g id="fir"><path d="M0 0l-10 26 6-3-11 20 9-4-14 23 18-3v11h4V59l18 3L6 39l9 4L4 23l6 3z"/></g>
+        <g id="window" stroke="#483f2f" stroke-width="2">
+          <path fill="#f3b84e" d="M0 0h16v20H0z"/><path d="M8 0v20M0 9h16"/>
+        </g>
+      </defs>
+      <circle cx="250" cy="69" r="52" fill="#f1ce83"/>
+      <path d="M1 126L83 65l26 11 31-20 27 19 63-19 46 22 36-32 62 84z" fill="#e1d8b7"/>
+      <path d="M70 45q9-2 13 5 5-7 12-6m-2-12q6 0 9 4 5-5 10-4m176-9q6 0 9 4 5-5 10-4" stroke="#70593b" fill="none" stroke-width="2"/>
+      <g fill="#889477"><use href="#fir" x="48" y="58"/><use href="#fir" x="111" y="49"/><use href="#fir" x="287" y="54"/><use href="#fir" x="352" y="63"/></g>
+      <g fill="#456352"><use href="#fir" transform="translate(78 30) scale(1.48)"/><use href="#fir" x="34" y="76"/><use href="#fir" transform="translate(321 20) scale(1.6)"/><use href="#fir" x="366" y="80"/></g>
+      <path d="M236 42C214 16 283 35 257 1c41 32-19 18-21 41" fill="#c6b595"/>
+      <g stroke="#483f2f" stroke-width="2.8" stroke-linejoin="round">
+        <path d="M225 64V36h19v28" fill="#af6044"/>
+        <path d="M118 91l47-55 44 55h66v43H118z" fill="#f5d795"/>
+        <path d="M165 36h76l45 58h-77z" fill="#a14c2e"/>
+        <path d="M107 96l58-66 53 66h-11l-42-50-47 50z" fill="#783d2e"/>
+        <path d="M190 46h59m-50 13h59m-49 14h60m-50 12h59M165 44v46m-46 6h156m-66-2v40m-91-6h157" fill="none"/>
+        <path d="M153 134v-24q12-15 24 0v24" fill="#805134"/>
+        <use href="#window" x="128" y="102"/><use href="#window" x="184" y="102"/><use href="#window" x="222" y="102"/><use href="#window" x="249" y="102"/>
+        <circle cx="165" cy="76" r="8" fill="#efa933"/>
+      </g>
+      <path d="M0 137q57-20 145-5l-30 9zm175-5q122-14 204 5l-116 8z" fill="#2f5044"/>
+      <path d="M157 133q39 4 10 12l-17 8h63q-35-5-23-9 12-5-16-11z" fill="#d2af77"/>
+    </svg>
+  </div>
+  <div id="message" role="alert"></div>
+  <main>
+    <section>
+      <h2>Wybierz danie</h2>
+      <div class="trio dishes" role="group" aria-label="Danie">
+        <button data-item="stew" aria-pressed="true">
+          <svg viewBox="0 0 110 86" aria-hidden="true">
+            <ellipse cx="55" cy="75" rx="43" ry="6" fill="#d8c8a9"/>
+            <g stroke="#513e2c" stroke-width="2.2" stroke-linejoin="round">
+              <path d="M23 39Q-2 26 8 48l19 8m60-17q25-13 15 9l-19 8" fill="none" stroke-width="5"/>
+              <path d="M17 33q-4 43 38 43t38-43" fill="#52625c"/>
+              <path d="M24 50q28 12 65 0-7 24-34 25Q29 73 24 50" fill="#344c44" stroke="none"/>
+              <ellipse cx="55" cy="33" rx="40" ry="14" fill="#e4b979"/>
+              <ellipse cx="55" cy="35" rx="35" ry="10" fill="#b84822"/>
+              <path d="M31 34l4-9 12 3-2 9zm31-7 14 2 3 8-16 1z" fill="#d57b36"/>
+              <path d="M45 30q-5-15 11-16 13 0 12 12l-9 1 4 9-10 1-1-8z" fill="#ffda95"/>
+              <path d="M30 43l9-4m32-14 8-3m-33 0-8-4" stroke="#587137" stroke-width="4"/>
+              <path d="M27 52q3 10 11 12" stroke="#b09a71" fill="none" stroke-linecap="round"/>
+            </g>
+          </svg>
+          <span>Gulasz<br>grzybowy</span><b>—</b>
+        </button>
+        <button data-item="soup" aria-pressed="false">
+          <svg viewBox="0 0 110 86" aria-hidden="true">
+            <ellipse cx="55" cy="75" rx="43" ry="6" fill="#d8c8a9"/>
+            <g stroke="#553d2b" stroke-width="2.2" stroke-linejoin="round">
+              <rect x="36" y="65" width="38" height="10" rx="4" fill="#dfb478"/>
+              <path d="M11 36q6 34 44 34t44-34" fill="#f8e5bb"/>
+              <path d="M15 47q40 23 80 0l-5 7q-35 22-70 0z" fill="#508372" stroke="none"/>
+              <ellipse cx="55" cy="35" rx="44" ry="15" fill="#fff3cd"/>
+              <ellipse cx="55" cy="37" rx="38" ry="11" fill="#dda14f"/>
+              <path d="M27 33q-2-13 10-14 12 1 13 11l-8 1 3 9-9 1-1-9zm32 1q2-9 12-7 8 2 7 11l-6-1-1 6-8-1 2-6z" fill="#ffe1a3"/>
+              <path d="M48 44l9-4m14-15 6-4m-30 0-4-4m4 10 7-1" stroke="#607939" stroke-width="3.5"/>
+            </g>
+          </svg>
+          <span>Zupa<br>grzybowa</span><b>—</b>
+        </button>
+        <button data-item="bread" aria-pressed="false">
+          <svg viewBox="0 0 110 86" aria-hidden="true">
+            <ellipse cx="55" cy="72" rx="44" ry="7" fill="#d8c8a9"/>
+            <g stroke="#67422a" stroke-width="2.3" stroke-linejoin="round">
+              <path d="M11 51q1-17 38-30 33-11 46 12 13 19-4 28L48 74Q9 79 11 51" fill="#cb722a"/>
+              <path d="M13 44q17-22 41-21 25-2 35 14-50 27-76 7" fill="#eba844" stroke="none"/>
+              <path d="M34 30q17-4 21 15m-4-22q16-2 20 14m-3-17q13 1 17 12" stroke="#ffe0a2" stroke-width="6" fill="none"/>
+              <path d="M11 53q3-19 23-16 20 2 20 22-1 17-22 14-22-2-21-20" fill="#ffe2a1"/>
+              <path d="M21 53h4m9-7h4m-8 15h3m8-5h4" stroke="#b78045" stroke-linecap="round"/>
+            </g>
+          </svg>
+          <span>Chleb</span><b>—</b>
+        </button>
+      </div>
+      <h3>Podaj porcję</h3>
+      <div class="trio quality">
+        <button class="good" data-quality="1">Dobrą</button>
+        <button data-quality="0">Przeciętną</button>
+        <button class="bad" data-quality="-1">Kiepską</button>
+      </div>
+      <button class="wait" id="idle">Poczekaj <span>Ślad doświadczeń osłabnie o połowę</span></button>
+      <div class="reaction" role="status">
+        <div class="tag" id="event">Pierwszy posiłek</div>
+        <h3 id="action">Łączenie z silnikiem…</h3>
+        <p id="detail" class="note"></p>
+      </div>
+    </section>
+    <section>
+      <div class="row views">
+        <h2>Upodobania Lutka</h2>
+        <div role="group" aria-label="Widok upodobań">
+          <button aria-pressed="true" aria-controls="chart" id="historyView">Historia</button>
+          <button aria-pressed="false" aria-controls="map" id="mapView" disabled>Mapa pola</button>
+        </div>
+      </div>
+      <p class="note">Od −1 (niechęć) do +1 (sympatia) &nbsp;·&nbsp; Początek → teraz</p>
+      <div id="legend" class="trio legend"></div>
+      <svg id="chart" role="img" aria-label="Zmiany upodobań w kolejnych krokach"></svg>
+      <div id="map" hidden>
+        <svg id="triangle" viewBox="0 0 320 210" role="img" aria-label="Ocena kombinacji grzybów, wywaru i zboża. Czerwień oznacza niechęć, zieleń sympatię.">
+          <defs><clipPath id="bounds"><path d="M160 22L295 182H25Z"/></clipPath></defs>
+          <g id="cells" clip-path="url(#bounds)"></g>
+          <g pointer-events="none">
+            <path d="M160 22L295 182H25Z" fill="none" stroke="#483f2f" stroke-opacity=".6"/>
+            <g text-anchor="middle">
+              <text x="160" y="13">Grzyby</text>
+              <text x="295" y="203">Wywar</text>
+              <text x="25" y="203">Zboże</text>
+            </g>
+            <g id="markers"></g>
+            <circle id="cursor" r="6.5" stroke="white" fill="none" stroke-width="3"/>
+            <circle id="ring" r="6.5" stroke="#213e34" fill="none" stroke-width="1.5"/>
+          </g>
+        </svg>
+        <div class="reading">
+          <div class="scale"></div>
+          <div class="row note"><span>−1</span><span>0</span><span>+1</span></div>
+          <div id="parts"></div>
+          <strong id="score"></strong>
+          <p class="note">Wskaż lub dotknij punktu, aby poznać ocenę tej mieszanki.</p>
+        </div>
+      </div>
+      <div class="probe">
+        <div class="row"><h3>Gdyby dostał zupę…</h3><span class="tag" id="tasted"></span></div>
+        <div class="answers">
+          <div><span class="note">Z pamięcią</span><strong id="probe">—</strong></div>
+          <div><span class="note">Bez uczenia</span><strong id="baseline">—</strong></div>
+        </div>
+        <p class="note">Silnik sprawdza obie reakcje przy tym samym początkowym nastroju. Próba nie zmienia gry.</p>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+  const el = id => document.getElementById(id);
+  const dishes = [...document.querySelectorAll('[data-item]')];
+  const colors = {stew:'#ae4923', soup:'#147561', bread:'#735180'};
+  const names = {stew:'Gulasz', soup:'Zupa', bread:'Chleb'};
+  const reactions = {
+    positive_response:'Ciepła odpowiedź', grumble:'Mruczenie pod nosem', complain:'Narzekanie',
+    outburst:'Wybuch złości', cold_reply:'Chłodna odpowiedź', cold_response:'Chłodna odpowiedź',
+    neutral:'Brak reakcji', rest:'Odpoczynek', refuse:'Odmowa', cooperate:'Współpraca',
+    seek_stimulus:'Szukanie zajęcia', eat:'Jedzenie', sleep:'Sen'
+  };
+  const describe = action => reactions[action] ?? action ?? 'Brak reakcji';
+  const format = n => n.toLocaleString('pl-PL', {
+    minimumFractionDigits:2, maximumFractionDigits:2, signDisplay:'exceptZero'
+  });
+  let selected = 'stew', frames = [], steps = [], loading = false, field, focusIndex;
+
+  // Barycentric coordinates. The third fraction is the remaining grain.
+  const project = (m,b) => [25 + 135*(m+2*b), 182 - 160*m];
+  function shade(value) {
+    const end = value < 0 ? [175,57,45] : [7,97,75];
+    const rgb = [255,241,206].map((c,i) => Math.round(c + (end[i]-c)*Math.abs(value)));
+    return 'rgb('+rgb.join(',')+')';
+  }
+  function inspect(index) {
+    focusIndex = index;
+    const [m,b,start,current] = field.points[index];
+    const [x,y] = project(m,b);
+    for (const id of ['cursor','ring']) el(id).setAttribute('transform','translate('+x+' '+y+')');
+    const percent = v => Math.max(0,v).toLocaleString('pl-PL',{style:'percent',maximumFractionDigits:1});
+    el('parts').innerHTML = '<span>Grzyby '+percent(m)+'</span><span>Wywar '+percent(b)+'</span><span>Zboże '+percent(1-m-b)+'</span>';
+    el('score').textContent = format(start)+' → '+format(current);
+  }
+  function drawMap() {
+    const {size,points,items} = field;
+    // Clip the hexagonal cells at the three edges. Each cell shows one engine sample.
+    const w = 135/size, h = 160/(3*size);
+    const hex = [[0,-2*h],[w,-h],[w,h],[0,2*h],[-w,h],[-w,-h]].join(' ');
+    el('cells').innerHTML = points.map(([m,b,,current],index) => {
+      const color = shade(current);
+      return '<polygon data-index="'+index+'" points="'+hex+'" transform="translate('+project(m,b)+')" fill="'+color+'" stroke="'+color+'" stroke-width=".6"/>';
+    }).join('');
+    el('markers').innerHTML = Object.keys(names).map(item => {
+      const [x,y] = project(...items[item]);
+      const label = item === 'bread' ? 'x="-20" y="-17"' : 'x="10" y="4"';
+      return '<g transform="translate('+x+' '+y+')" fill="'+colors[item]+'" stroke="#fffcf4" stroke-width="3">'+
+        '<circle r="5"/><text '+label+' paint-order="stroke">'+names[item]+'</text></g>';
+    }).join('');
+    const center = Math.floor(size/3);
+    inspect(focusIndex ?? points.findIndex(([m,b]) => Math.round(m*size)===center && Math.round(b*size)===center));
+  }
+  el('cells').onpointermove = el('cells').onpointerdown = event => {
+    const index = Number(event.target.dataset.index);
+    if (Number.isInteger(index) && index !== focusIndex) inspect(index);
+  };
+  function switchView(map) {
+    el('map').hidden = !map;
+    el('chart').toggleAttribute('hidden',map);
+    el('historyView').setAttribute('aria-pressed',String(!map));
+    el('mapView').setAttribute('aria-pressed',String(map));
+    if (map) drawMap();
+    else drawChart();
+  }
+  el('historyView').onclick = () => switchView(false);
+  el('mapView').onclick = () => switchView(true);
+
+  function drawChart() {
+    if (!frames.length || !el('map').hidden) return;
+    const chart = el('chart');
+    const {width, height} = chart.getBoundingClientRect();
+    const count = frames.length - 1;
+    const gap = Math.max(1, Math.ceil(count / 6));
+    const end = Math.max(6, Math.ceil(count / gap) * gap);
+    const x = i => 33 + (width - 47) * i / end;
+    const y = v => 12 + (height - 44) * (1 - v) / 2;
+    let svg = '';
+    function label(cx, cy, content, align='middle') {
+      svg += '<text x="'+cx+'" y="'+cy+'" text-anchor="'+align+'" fill="#736c60" font-size="12">'+content+'</text>';
+    }
+    for (const v of [1, .5, 0, -.5, -1]) {
+      svg += '<path d="M33 '+y(v)+'H'+x(end)+'" stroke="'+(v ? '#e2dac7' : '#ada58c')+'"/>';
+      label(25, y(v)+4, (v > 0 ? '+' : '')+String(v).replace('.',','), 'end');
+    }
+    for (let i=0; i<=end; i+=gap) label(x(i), height-12, i);
+    if (!count) label((x(0)+x(end))/2, y(.5)-10, 'Podaj porcję, aby rozpocząć');
+    for (const item of Object.keys(names)) {
+      const points = frames.map((f,i) => x(i)+','+y(f.values[item])).join(' ');
+      const color = colors[item];
+      svg += '<polyline points="'+points+'" fill="none" stroke="'+color+'" stroke-width="3" stroke-linejoin="round"/>';
+      frames.forEach((f,i) => {
+        const radius = i === count ? 5 : count > 24 ? 0 : 3;
+        if (radius) svg += '<circle cx="'+x(i)+'" cy="'+y(f.values[item])+'" r="'+radius+'" fill="'+color+'" stroke="#fffcf4" stroke-width="1.4"><title>'+names[item]+' · krok '+i+' · '+format(f.values[item])+'</title></circle>';
+      });
+    }
+    chart.innerHTML = svg;
+  }
+
+  function render() {
+    const last = frames.at(-1), step = steps.at(-1);
+    el('step').textContent = 'Krok '+steps.length;
+    el('legend').replaceChildren();
+    dishes.forEach(button => {
+      const item = button.dataset.item;
+      const now = format(last.values[item]);
+      const value = button.querySelector('b');
+      value.textContent = now;
+      value.style.color = colors[item];
+      const entry = document.createElement('div');
+      entry.innerHTML = '<strong style="color:'+colors[item]+'"><i></i>'+names[item]+'</strong><small>'+format(frames[0].values[item])+' → '+now+'</small>';
+      el('legend').append(entry);
+    });
+    el('mapView').disabled = !field;
+    switchView(Boolean(field) && !el('map').hidden);
+    el('tasted').textContent = steps.some(s => s.item === 'soup') ? 'Już próbował' : 'Jeszcze nie próbował';
+    for (const id of ['baseline','probe']) {
+      el(id).textContent = describe(last[id]);
+      el(id).title = last[id];
+    }
+    el('probe').classList.toggle('changed',last.probe !== last.baseline);
+    el('action').title = last.action ?? '';
+    if (!step) {
+      el('event').textContent = 'Pierwszy posiłek';
+      el('action').textContent = 'Lutek czeka na danie';
+      el('detail').textContent = 'Na tę porcję zareaguje według dotychczasowych upodobań. Jej jakość wpłynie na kolejne posiłki.';
+    } else if (step.item === 'idle') {
+      el('event').textContent = 'Przerwa';
+      el('action').textContent = 'Upłynął czas bez posiłku';
+      el('detail').textContent = 'Poprzednie doświadczenia mają teraz mniejszy wpływ na wybór Lutka.';
+    } else {
+      el('event').textContent = names[step.item]+' · '+['kiepska','przeciętna','dobra'][step.outcome+1]+' porcja';
+      el('action').textContent = describe(last.action);
+      el('detail').textContent = 'Ocena przed podaniem '+format(last.used)+' · Bez uczenia — '+describe(last.control).toLowerCase();
+    }
+  }
+
+  function lockButtons() {
+    el('undo').disabled = el('reset').disabled = loading || !steps.length;
+    document.querySelectorAll('[data-quality],#idle').forEach(button => {
+      button.disabled = loading || !frames.length || steps.length >= 100;
+    });
+  }
+  async function play(next) {
+    if (loading) return;
+    loading = true;
+    lockButtons();
+    const message = el('message');
+    message.replaceChildren();
+    try {
+      const response = await fetch('/play', {
+        method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({steps:next})
+      });
+      if (!response.ok) throw new Error('HTTP '+response.status);
+      ({frames,field} = await response.json());
+      steps = next;
+      render();
+      if (steps.length === 100) message.textContent = 'Osiągnięto 100 kroków. Cofnij ostatni krok lub zacznij od nowa.';
+    } catch (error) {
+      console.error(error);
+      message.textContent = 'Nie udało się odczytać odpowiedzi silnika.';
+      const retry = document.createElement('button');
+      retry.textContent = 'Spróbuj ponownie';
+      retry.onclick = () => play(next);
+      message.append(retry);
+    } finally {
+      loading = false;
+      lockButtons();
+    }
+  }
+  dishes.forEach(button => button.onclick = () => {
+    selected = button.dataset.item;
+    dishes.forEach(dish => dish.setAttribute('aria-pressed',String(dish === button)));
+  });
+  document.querySelectorAll('[data-quality]').forEach(button => button.onclick = () =>
+    play([...steps, {item:selected, outcome:Number(button.dataset.quality)}]));
+  el('idle').onclick = () => play([...steps, {item:'idle', outcome:0}]);
+  el('undo').onclick = () => play(steps.slice(0,-1));
+  el('reset').onclick = () => { dishes[0].click(); play([]); };
+  new ResizeObserver(drawChart).observe(el('chart'));
+  play([]);
+</script>
+</html>
