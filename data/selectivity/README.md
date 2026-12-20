@@ -27,3 +27,11 @@ Dla każdego z dwóch harmonogramów wymagamy jednocześnie:
 4. W regresji dawnych 64 scen częstość obu oczekiwanych wyborów i trafnego kierunku może spaść najwyżej o 2 punkty procentowe. Raportujemy również błędy z Orbity.
 
 Progi są założeniami roboczymi. Przejście progów na próbie oraz dowód statystyczny to osobne pytania. Niepewność podajemy za pomocą sparowanego bootstrapu scen. Nie podmieniamy domyślnej geometrii gry na podstawie syntetycznych danych.
+
+## Druga próba po wynikach z pustyni, metropolii i portu
+
+Pierwszy wariant łączony przeszedł tolerancje, a zarazem stracił sześć trafnych reakcji na 120 po silnej szkodzie. W pierwszych 80 scenach (z doliną) sprawdziliśmy zatem sam kontekst dla progów 0,05, 0,10, 0,125, 0,15, 0,175, 0,20, 0,225, 0,25 i 0,30. Przy 0,15 liczba przekroczeń dla grup chronionych była identyczna jak w punkcie wyjścia, średnia dla mylącej wskazówki pozostała powyżej 96%, a przypadkowe reakcje spadły z 54 do 36 i z 34 do 22 na 160. Przy 0,175 średnia zbliżyła się do granicy 95%.
+
+Na nowych scenach kolejowych, morskich i polarnych (po 20) zamrażamy samą kontrolę kontekstu z progiem 0,15 bez zawężenia. Zachowujemy wszystkie pierwotne warunki osobno dla obu harmonogramów. Dodatkowo sprawdzimy surowszy warunek braku utraty choćby jednej reakcji ≥0,02 na realną albo mylącą przesłankę i utraty choćby jednego wyboru spośród wcześniej oczekiwanych. Raportujemy osobno przypadki, w których kontrola kontekstu w ogóle mogła się włączyć dla właściwego aspektu. Wariant łączony pozostaje porównaniem. Nie będziemy stroić ich na tej próbie.
+
+Pierwsze 60 scen sprawdzili także inni agenci AI bez dostępu do modelu i oznaczeń. Opcje A–D tasowano przez Python random.Random(nazwa_zbioru + '-blind-42').shuffle na świeżej liście [near, ambiguous, echo, far] dla każdego wiersza, zachowując jeden generator na zbiór. W pliku blind.json zapisano 0 dla braku przesłanek, 1 dla możliwej pomyłki lub słabszej przesłanki i 2 dla wyraźnego podobieństwa ryzyka. Oceny nie wchodzą do modelu.
