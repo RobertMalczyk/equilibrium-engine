@@ -1,0 +1,111 @@
+- source: ["rounds of goat cheese dipped in blue wax", "let the caravan clerk divide our rations behind a screen"]
+  object_probe: ["a wedge of blue waxed goat cheese", "melt shavings into the soup at a hill shrine"]
+  action_probe: ["rough garnets from a shared mining claim", "allow the accountant to portion out our shares in private"]
+  far: ["a weather vane shaped like a heron", "watch which way the beak turns at dawn"]
+  object_evidence: "Peeling back the blue rind exposed a pink slime that smelled of drains."
+  action_evidence: "Six drivers received half portions, and I saw the clerk slip six more halves into his own pack."
+
+- source: ["leather waterskins sewn with green thread", "hang all the full skins on the mule's left flank"]
+  object_probe: ["a green stitched hide flask with a reed stopper", "store the last of the healing draught inside"]
+  action_probe: ["several heavy clay tablets recording the royal succession", "load the entire stack into one saddlebag on the pony"]
+  far: ["a swallow nest above the courthouse door", "count the chicks from the opposite balcony"]
+  object_evidence: "Beads of water welled up along every green seam and ran down the leather."
+  action_evidence: "The pack saddle rolled to the loaded side and the mule stumbled into the ditch."
+
+- source: ["rye biscuits stamped with a wheatsheaf", "pay the baker in full before he delivers our trail provisions"]
+  object_probe: ["wheatsheaf biscuits made from dark rye flour", "crush a handful for the crust of a festival pie"]
+  action_probe: ["a set of painted shutters for the guildhall", "hand over the entire fee before the carpenter starts work"]
+  far: ["a reed flute with seven finger holes", "imitate the marsh birds at sunset"]
+  object_evidence: "Tiny beetles spilled from the stamped hollows when I broke the first two biscuits."
+  action_evidence: "The baker pocketed the silver and rode out through the south gate, leaving our provision cart empty."
+
+- source: ["bundles of smoked eel wrapped in yellow leaves", "take the first helping at camp before the elders eat"]
+  object_probe: ["thin smoked eels in yellow leaf wrappers", "pack a dozen as a gift for the ferryman"]
+  action_probe: ["cushioned benches along the council gallery", "choose the best seat ahead of the waiting elders"]
+  far: ["a granite milestone half buried in moss", "rub charcoal over paper to copy the inscription"]
+  object_evidence: "The yellow leaves stuck to patches of white fur growing across the fish."
+  action_evidence: "The caravan chief knocked my portion into the dust and shouted that elders always go first."
+
+- source: ["a tarred hemp hawser flecked with red fibers", "let the running rope slide through my bare palms"]
+  object_probe: ["red flecked hemp cordage with a tar coating", "secure the floating bridge to a stone pier"]
+  action_probe: ["a long silk banner streaming from a tower", "brake the falling fabric by gripping it with bare hands"]
+  far: ["a little brass idol with three faces", "compare the faces with portraits in the chronicle"]
+  object_evidence: "The black coating cracked open to reveal a mass of powdery brown fibers."
+  action_evidence: "Two burning stripes rose across my palms as the last few yards ran through them."
+
+- source: ["twin brass pulleys turning on rosewood axles", "put two rival porters in joint command of the lift"]
+  object_probe: ["a brass hoist block with a rosewood spindle", "draw a bucket from the monastery well alone"]
+  action_probe: ["a shallow draft galley with a single steering oar", "give competing pilots equal authority over the crew"]
+  far: ["purple crocuses growing among the grave markers", "gather pollen in a folded scrap of parchment"]
+  object_evidence: "Both wooden axles split along the grain and brass wheels bounced across the landing."
+  action_evidence: "One porter called for slack while the other ordered a pull, and the crate swung into the wall."
+
+- source: ["a braided flax line with a scarlet tracer", "moor the skiff to a clump of river reeds"]
+  object_probe: ["scarlet striped cord braided from flax", "weave a sling for carrying a wounded hound"]
+  action_probe: ["a folding canvas shelter with iron ground clips", "fasten the windward clips to bunches of marsh reeds"]
+  far: ["a silver coin bearing two dates", "ask the archivist which king issued the coin"]
+  object_evidence: "The braid parted midway along its length, leaving a fringe of brittle flax on either end."
+  action_evidence: "The whole clump came up roots and all, and the skiff drifted downstream with the reeds still attached."
+
+- source: ["an oak pulley with white enamel side plates", "coordinate the quarry lift by shouting counts beside the waterfall"]
+  object_probe: ["a white enameled pulley with an oak wheel", "rig a counterweight for the clock tower door"]
+  action_probe: ["a row of signal drums at a roaring cataract", "cue the distant drummers by voice over the falling water"]
+  far: ["a nest of speckled eggs in dry sand", "shield the hatchlings from gulls with my cloak"]
+  object_evidence: "Chips of white enamel wedged between the wheel and its housing until the wheel stopped turning."
+  action_evidence: "The falls drowned out my count, and the two crews raised opposite ends of the platform a beat apart."
+
+- source: ["a feather mattress in indigo striped ticking", "rent a bed through a stranger touting rooms outside the station"]
+  object_probe: ["a plump feather pad in indigo striped cloth", "cushion the seat of the postmaster's carriage"]
+  action_probe: ["a painted ferry ticket for the morning crossing", "buy passage from a street tout outside the booking office"]
+  far: ["a wild boar track in fresh mud", "measure its width against the span of my fingers"]
+  object_evidence: "Flat brown bugs crawled out of the striped seams and fresh bites dotted my ankles."
+  action_evidence: "The innkeeper turned me away with my receipt while the stranger ran down an alley with my coins."
+
+- source: ["an attic bunk beneath green glazed roof tiles", "hide my purse under a pillow in the communal dormitory"]
+  object_probe: ["a market canopy roofed with green glazed tiles", "display delicate watercolors under the eaves during a shower"]
+  action_probe: ["a jewelled hairpin inherited from my aunt", "tuck it beneath a loose cushion in the public baths"]
+  far: ["a pair of limestone pillars on the ridge", "sight the midsummer sunrise through the gap"]
+  object_evidence: "Rain trickled through cracks in the green tiles and soaked the blanket below."
+  action_evidence: "From the doorway I watched another lodger lift the pillow and empty my purse."
+
+- source: ["a rented chamber with a white clay charcoal brazier", "agree to set the room price after my stay"]
+  object_probe: ["a squat white earthenware burner full of charcoal", "warm my hands inside a closed hunting blind"]
+  action_probe: ["a sedan chair with curtains of plum silk", "leave the fare undecided until we reach the palace"]
+  far: ["a bronze sundial on a ruined parapet", "trace the shadow at each toll of the bell"]
+  object_evidence: "Smoke poured through a split in the brazier wall and coated the windows with soot."
+  action_evidence: "At dawn the keeper named a rate five times the posted tariff and held my bags for payment."
+
+- source: ["a sleeping berth behind a sliding cedar panel", "mark the vacant berth as mine with an unattended cloak"]
+  object_probe: ["a cedar partition sliding in wooden grooves", "close off the apothecary storeroom for the winter"]
+  action_probe: ["a vacant selling pitch at the midsummer fair", "leave a basket there to claim the spot in my absence"]
+  far: ["a pale moth with translucent wing tips", "follow its flight through the moonlit orchard"]
+  object_evidence: "The damp cedar swelled in its grooves and trapped me inside until the porter pried it loose."
+  action_evidence: "On my return a sailor lay asleep in the berth and my cloak hung on the lost property peg."
+
+- source: ["a curved pruning hook with a blackened iron tang", "exchange an unweighed bag of silver dust for the hook"]
+  object_probe: ["a vine knife with a fire blackened tang", "cut back thick brambles along the abbey path"]
+  action_probe: ["a bolt of blue silk embroidered with swallows", "offer a whole pouch of gold flakes without weighing it"]
+  far: ["a stone lion guarding a frozen spring", "read the runes between its front paws"]
+  object_evidence: "The blackened tang crumbled inside the grip and the blade dropped onto my boot."
+  action_evidence: "The merchant tipped my entire bag onto his scales and laughed when the needle passed twice his asking weight."
+
+- source: ["a folding saw with a riveted bone handle", "trade my companion's winter coat without consulting her"]
+  object_probe: ["a bone handled folding saw with brass rivets", "trim the ends of the new rafters"]
+  action_probe: ["a month's passage aboard a coastal trader", "pledge the scout's pony as payment without his leave"]
+  far: ["a purple stain across the chapel fresco", "compare its outline with the old parish sketch"]
+  object_evidence: "The rivets tore through the thin bone and the saw folded across my knuckles."
+  action_evidence: "My companion saw her coat on the dealer's shoulders, called me a thief and left our party."
+
+- source: ["a cooper's auger bearing a triple crown stamp", "raise my offer by a pelt every time another bidder nods"]
+  object_probe: ["an iron auger stamped with three little crowns", "bore a drain hole through the bottom of a trough"]
+  action_probe: ["a trained kestrel wearing a crimson hood", "top each bid from the same stranger by another coin"]
+  far: ["a trail of luminous mushrooms beneath the pines", "sketch their positions on the expedition map"]
+  object_evidence: "The shaft snapped across the deepest crown impression on its first turn in soft pine."
+  action_evidence: "After collecting my pile of pelts the dealer slipped three of them to the nodding bidder."
+
+- source: ["bronze forge tongs joined by a copper pin", "offer my left hand to seal the swap with the smith"]
+  object_probe: ["a pair of bronze pincers with a copper pivot", "lift a glowing crucible from the furnace"]
+  action_probe: ["a wax tablet recording the terms of a truce", "extend my left hand for the customary closing handshake"]
+  far: ["a narrow limestone arch above the surf", "paddle through the opening at low tide"]
+  object_evidence: "The soft copper pin bowed under pressure and the bronze jaws slipped sideways."
+  action_evidence: "The smith spat at my outstretched hand, shouted that only an enemy offers the left and swept his goods away."

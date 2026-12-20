@@ -32,6 +32,7 @@ from typing import TYPE_CHECKING
 from engine.clamp import clamp01, clamp_signed
 
 if TYPE_CHECKING:
+    from engine.credit import Credit
     from engine.schema import RawEvent
 
 Vector = tuple[float, ...]
@@ -69,6 +70,7 @@ class AffinityField:
     learning: Learning | None = None
     baseline: dict[str, float] | None = None
     kernel_weights: dict[str, tuple[float, ...]] | None = None
+    credit: Credit | None = None
 
 
 def finite_number(value, ctx: str) -> float:
@@ -238,8 +240,8 @@ def explain(
 ) -> list[tuple[str, float, float]]:
     """Per-anchor contributions for ``entity``: (anchor_name, kernel_weight, anchor_value).
 
-    The blend in ``resolve`` is exactly ``sum(w*v) / (sum(w) + w0)`` over this list — the
-    debuggability contract: every field judgment is explainable from its parts.
+    For ordinary kernels the blend is sum(w*v) / (sum(w) + w0). Optional
+    independent effects each compete only with w0. See read_weights.
     """
     x = field.coordinates.get(entity)
     if x is None:
@@ -271,11 +273,30 @@ def resolve(
     contributions = explain(entity, field, values)
     if not contributions:
         return neutral
+    if field.credit and field.credit.independent:
+        # A landmark with zero learned effect should not dilute another one.
+        delta = math.fsum(
+            field.credit.coefficient(i, w, field.w0) * v
+            for i, (_, w, v) in enumerate(contributions)
+        )
+        return clamp_signed(field.credit.prior[entity] + delta)
     total_w = sum(w for _, w, _ in contributions)
     if total_w + field.w0 == 0.0:
         return neutral
     blended = sum(w * v for _, w, v in contributions) / (total_w + field.w0)
+    if field.credit is not None:
+        blended += field.credit.prior[entity]
     return clamp_signed(blended)
+
+
+def read_weights(entity: str, field: AffinityField) -> dict[str, float]:
+    """Coefficients of the pre-clamp score, separate from normalized write shares."""
+    if field.credit and field.credit.independent:
+        return {
+            k: field.credit.coefficient(i, w, field.w0)
+            for i, (k, w, _) in enumerate(explain(entity, field))
+        }
+    return shares(entity, field)
 
 
 def shares(entity: str, field: AffinityField) -> dict[str, float]:
@@ -371,7 +392,11 @@ def experiences(
             raise ValueError("affinity experience requires a string entity id")
         if entity in pins or entity not in field.coordinates:
             continue
-        weights = shares(entity, field)
+        observation = event.context.get("affinity_observation")
+        if field.credit is not None and observation is not None:
+            weights = field.credit.project(field, entity, observation)
+        else:
+            weights = shares(entity, field)
         if weights:
             result.append(Experience(entity, signal, weights))
     return result

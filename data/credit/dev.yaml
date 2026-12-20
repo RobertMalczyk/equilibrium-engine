@@ -1,0 +1,111 @@
+- source: ["a bottle of red wine sealed with green wax", "buy a case at a price agreed on by word alone"]
+  object_probe: ["a green-wax bottle of ruby table wine", "pour the abbess a cup at the harvest feast"]
+  action_probe: ["a stack of pine planks marked with chalk", "settle the timber price with the sawyer without writing it down"]
+  far: ["a spiral stair cut into the cliff", "climb to the beacon before the mist lifts"]
+  object_evidence: "Pale threads floated in the wine, and each freshly opened bottle smelled of vinegar."
+  action_evidence: "At collection the vintner demanded twice the agreed sum and challenged me to produce a written price."
+
+- source: ["a tankard of barley beer with a pewter rim", "race the dockhands to drain three tankards for a silver prize"]
+  object_probe: ["a pewter-rimmed mug of frothy pale ale", "take a quiet sip beside the fire after supper"]
+  action_probe: ["a deep bowl of spiced lentil soup", "compete with the miners to finish three bowls for a purse"]
+  far: ["a black feather stuck in wet clay", "trace the bird's tracks along the riverbank"]
+  object_evidence: "A jagged burr on the pewter rim left a thin cut across my lip."
+  action_evidence: "I finished first, but the judge pointed to the beer down my shirt and awarded the prize to a dockhand."
+
+- source: ["a stout oak keg of dark winter ale", "roll the keg down the cellar ramp without a helper"]
+  object_probe: ["an oak barrel filled with brown ale", "keep a month's reserve in the garrison storeroom"]
+  action_probe: ["a loaded handcart piled high with quarried stone", "guide the heavy cart alone down a steep quarry track"]
+  far: ["a silver flute engraved with tiny stars", "play a lullaby for the sleeping prince"]
+  object_evidence: "Even standing upright, the keg leaked a steady trickle of ale between two warped staves."
+  action_evidence: "Halfway down I lost my footing and the runaway keg pinned me against the cellar wall."
+
+- source: ["a blue glass decanter of spiced pear wine", "serve the reeve before the host raises his cup"]
+  object_probe: ["a cobalt glass wine decanter with a flared lip", "strain rose cordial into the vessel for the winter"]
+  action_probe: ["a steaming platter of venison with rosemary", "carve portions for the pilgrims before the abbot says grace"]
+  far: ["a faded map of the salt flats", "mark the wells along the southern caravan route"]
+  object_evidence: "A blue splinter in the reeve's cup fitted a fresh chip in the glass lip."
+  action_evidence: "The host stopped the musicians and scolded me for serving a guest ahead of his toast."
+
+- source: ["a chestnut mare with one white stocking", "enter the hill race without walking the course first"]
+  object_probe: ["a white-footed chestnut horse at the posting inn", "hire a mount to bring medicine to the outpost"]
+  action_probe: ["a shallow racing skiff with spruce oars", "start a river race without scouting the bends beforehand"]
+  far: ["a brass lantern with a hinged shutter", "signal the watch from the eastern parapet"]
+  object_evidence: "The mare limped even on level ground, and her white fetlock felt hot and swollen."
+  action_evidence: "At the first unfamiliar fork I rode into a sheepfold while the other riders disappeared over the ridge."
+
+- source: ["a bone betting token stamped with a fox", "pool my stake with strangers beside the hound track"]
+  object_probe: ["a round bone gaming counter engraved with a fox", "fit the counter into a tight slot at the shrine"]
+  action_probe: ["an indigo sack of saffron from the south", "share the cost of a spice shipment with unfamiliar traders"]
+  far: ["a wooden ladder leaning against the orchard wall", "prune the branches hanging over the lane"]
+  object_evidence: "A crack spread across the fox stamp and the token split in two on the counter."
+  action_evidence: "When our hound won, my new partners collected the winnings and vanished into the crowd without paying me."
+
+- source: ["a red leather saddle with brass buckles", "fasten the girth in haste at the starting horn"]
+  object_probe: ["a russet riding saddle with brass fittings", "strap a bedroll behind the seat for a long journey"]
+  action_probe: ["a canvas tent with four hemp guy ropes", "hurry through tying the ropes as the storm approaches"]
+  far: ["a bowl of sugared plums and almonds", "divide the sweets evenly among the village children"]
+  object_evidence: "One brass buckle bent open under a light tug and dropped its strap in the dust."
+  action_evidence: "As the saddle slid sideways I saw that in my rush I had missed the last loop."
+
+- source: ["a green paper betting slip printed with a millwheel", "bet next month's rent on the reigning champion"]
+  object_probe: ["a millwheel raffle ticket on thin green paper", "keep the ticket in my pocket until the midsummer drawing"]
+  action_probe: ["a crate of uncut pink sapphires", "risk my lodging money on a speculative jewel shipment"]
+  far: ["a low stone arch over a brook", "duck beneath the bridge to search for otter tracks"]
+  object_evidence: "The ink rubbed off the green slip under my thumb, leaving the wager unreadable."
+  action_evidence: "The champion finished third and I had only two coppers left when the landlord came to collect."
+
+- source: ["a hooded wool cloak dyed deep violet", "pay a travelling peddler for the cloak sight unseen"]
+  object_probe: ["a purple wool mantle with a fur collar", "borrow the mantle for a walk through the drizzle"]
+  action_probe: ["a wicker basket of ripe mountain peaches", "pay the fruit hawker without looking under the lid"]
+  far: ["a cracked bell above the village gates", "count the strokes that announce the changing guard"]
+  object_evidence: "The first shower washed purple dye from the cloak in long streaks down my shirt."
+  action_evidence: "I had paid for an adult cloak, but the parcel I opened at home held a child's size."
+
+- source: ["a mail shirt fastened with tiny copper rivets", "pay the smith double in advance for delivery by sundown"]
+  object_probe: ["a copper-riveted mail hood over a padded cap", "wear the hood during a morning of sword practice"]
+  action_probe: ["a hand-drawn chart of the northern reefs", "give the mapmaker a rush fee upfront for completion by dawn"]
+  far: ["a patch of yellow mushrooms beneath an oak", "sketch the gills in my woodland journal"]
+  object_evidence: "Three copper rivets fell onto the bench and a row of rings sprang apart."
+  action_evidence: "At dusk the smith refused to return my rush fee and told me to join the regular queue tomorrow."
+
+- source: ["a pair of black riding boots with wooden heels", "choose the boots for their looks without trying them on"]
+  object_probe: ["black leather boots fitted with walnut heels", "stamp the frozen mud off my soles on the steps"]
+  action_probe: ["a painted lute with a gilded soundboard", "buy the lute for its colors without playing a note"]
+  far: ["a winding trail of fresh wolf prints", "follow the tracks to the edge of the pines"]
+  object_evidence: "Pale wood dust poured from wormholes in both heels as soon as I stood up."
+  action_evidence: "When I tried on my purchase at the inn, the boots pinched my toes so tightly I could barely walk."
+
+- source: ["a polished iron breastplate with fine silver inlay", "haggle loudly over the price before the armorer's apprentices"]
+  object_probe: ["a silver-inlaid iron cuirass on a padded stand", "select a ceremonial piece for the duke's inspection"]
+  action_probe: ["a yellow songbird in a willow cage", "argue the bird seller's price down in front of his customers"]
+  far: ["a bundle of dried reeds beside the ford", "weave a mat for the chapel floor"]
+  object_evidence: "A pass with a dry cloth exposed deep rust pits along the silver border."
+  action_evidence: "The armorer ordered me out for questioning his prices so loudly in front of his pupils."
+
+- source: ["a folded dispatch closed with a red wax seal", "ask a stranger at the tavern to deliver the captain's orders"]
+  object_probe: ["a stack of council records sealed in red wax", "put the records into a tightly packed archive drawer"]
+  action_probe: ["a basket of fresh eggs for the infirmary", "entrust the delivery to a passerby outside the market"]
+  far: ["an old stone sundial covered in moss", "scrub the hour marks with a stiff brush"]
+  object_evidence: "The red wax crumbled under my fingertips and the folds of the dispatch sprang open."
+  action_evidence: "While the captain waited at the gate, I saw my chosen courier selling the sealed orders to a rival scout."
+
+- source: ["a scouting report inked on thin birch bark", "read the patrol route aloud in a crowded market"]
+  object_probe: ["a strip of birch bark covered in inked symbols", "trace the symbols onto parchment for the abbey collection"]
+  action_probe: ["a brass combination lock on a countinghouse door", "call the secret numbers to my partner across the queue"]
+  far: ["a copper saucepan full of bubbling honey", "skim the foam with a wooden spoon"]
+  object_evidence: "The bark peeled away in dry curls, taking half the inked place names with it."
+  action_evidence: "Two enemy scouts within earshot repeated the patrol stops to each other as they left the market."
+
+- source: ["a gray messenger pigeon with a brass leg band", "delay sending the warning until a second lookout confirms the raid"]
+  object_probe: ["a gray carrier pigeon wearing a numbered brass ring", "enter the bird in the midsummer homing trial"]
+  action_probe: ["a bucket of sand beside a smoking brazier", "wait for another guard to confirm the fire before intervening"]
+  far: ["a painted wooden mask with curling horns", "dance at the head of the winter procession"]
+  object_evidence: "The pigeon fluttered to the ground and dragged one wing across the tiles."
+  action_evidence: "By the time the second lookout nodded, the raiders were inside the village and the bird was still in my hands."
+
+- source: ["a hollow reed case containing a signed truce", "slip the treaty under the door without waiting for acknowledgment"]
+  object_probe: ["a capped reed tube bound with twine", "pack dry tinder for the marsh crossing"]
+  action_probe: ["a linen bundle of freshly washed sheets", "leave the laundry on the inn steps without obtaining a receipt"]
+  far: ["a string of amber beads on a copper wire", "count the beads during the evening prayers"]
+  object_evidence: "Rainwater seeped through a split in the reed and blurred the signatures inside."
+  action_evidence: "The envoy denied receiving the treaty and I had no witness or signed receipt to show the council."

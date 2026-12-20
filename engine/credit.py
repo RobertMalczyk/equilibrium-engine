@@ -1,0 +1,143 @@
+"""Opt-in attribution from an observed consequence. No encoder or labels in tick."""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass, replace
+
+from engine.affinity_field import AffinityField, build, explain, finite_number, resolve
+from engine.semantic import SemanticIndex, combine_views
+
+
+@dataclass(frozen=True)
+class Credit:
+    prior: dict[str, float]
+    perception: SemanticIndex
+    action: SemanticIndex
+    observations: SemanticIndex
+    split: int
+    threshold: float
+    independent: bool
+    action_w0: float
+
+    def coefficient(self, i: int, weight: float, w0: float) -> float:
+        """One neutral reference per view. Independent effects add before clipping."""
+        return weight / (weight + (w0 if i < self.split else self.action_w0))
+
+    def contrast(self, item: str, observation: str) -> float:
+        """Positive when the observation is closer to the thing than the act."""
+        if (
+            not isinstance(observation, str)
+            or observation not in self.observations.vectors
+        ):
+            raise ValueError("unindexed affinity_observation")
+        vector = self.observations.vectors[observation]
+        return math.fsum(
+            v * (p - a)
+            for v, p, a in zip(
+                vector,
+                self.perception.vectors[item],
+                self.action.vectors[item],
+                strict=True,
+            )
+        )
+
+    def project(
+        self, field: AffinityField, item: str, observation: str
+    ) -> dict[str, float]:
+        """Mask one view before normalizing. Keep neutral mass even in a sparse region."""
+        physical = self.contrast(item, observation) > self.threshold
+        weights = {
+            name: weight if (i < self.split) == physical else 0.0
+            for i, (name, weight, _) in enumerate(explain(item, field))
+        }
+        total = sum(weights.values()) + (field.w0 if physical else self.action_w0)
+        return {name: weight / total for name, weight in weights.items()}
+
+
+def with_credit(
+    prior: AffinityField,
+    perception: SemanticIndex,
+    action: SemanticIndex,
+    observations: SemanticIndex,
+    landmarks: tuple[str, ...],
+    *,
+    threshold: float,
+    temperature: float,
+    neutral_cosine: float,
+    independent: bool = False,
+    action_cosine: float | None = None,
+) -> AffinityField:
+    """Compile a residual field once, before init_runtime. Use the original learning clock.
+
+    A read compares both views. A write with no observation uses the same weights.
+    With a consequence it updates the better-supported view. Landmark values start
+    at zero and the original learned baseline remains intact throughout play.
+    """
+    if prior.learning is None or prior.credit is not None:
+        raise ValueError("expected an ordinary learning field")
+    if not isinstance(independent, bool):
+        raise ValueError("independent must be a boolean")
+    if (observations.model, observations.revision, observations.dimensions) != (
+        perception.model,
+        perception.revision,
+        perception.dimensions,
+    ):
+        raise ValueError("incompatible observation encoder")
+    world = combine_views(perception, action, 0.5)
+    keys = world.catalog["objects"].keys()
+    if keys != prior.coordinates.keys() or keys != world.vectors.keys():
+        raise ValueError("credit views and prior must describe the same world")
+    if not landmarks or len(set(landmarks)) != len(landmarks) or set(landmarks) - keys:
+        raise ValueError("expected distinct indexed landmarks")
+    threshold = finite_number(threshold, "threshold")
+    temperature = finite_number(temperature, "temperature")
+    neutral_cosine = finite_number(neutral_cosine, "neutral_cosine")
+    if action_cosine is not None and not independent:
+        raise ValueError("action_cosine requires independent effects")
+    action_cosine = (
+        neutral_cosine
+        if action_cosine is None
+        else finite_number(action_cosine, "action_cosine")
+    )
+    if not -1 <= action_cosine <= 1:
+        raise ValueError("invalid action_cosine")
+    if not -2 <= threshold <= 2 or not -1 <= neutral_cosine <= 1 or temperature <= 0:
+        raise ValueError("invalid credit parameters")
+
+    # A query is (p, a)/sqrt(2). A landmark is (p, 0) or (0, a). Scale
+    # temperature and neutral mass by the same geometry to compare view cosines.
+    root = math.sqrt(2)
+    w0 = math.exp((neutral_cosine - root) / temperature)
+    action_w0 = math.exp((action_cosine - root) / temperature)
+    if not w0 or not action_w0:
+        raise ValueError("temperature is too small for this neutral cosine")
+    zeros = (0.0,) * perception.dimensions
+    anchors = []
+    for side, index in enumerate((perception, action)):
+        for key in landmarks:
+            vector = index.vectors[key]
+            coord = zeros + vector if side else vector + zeros
+            anchors.append({"name": f"{side}/{key}", "coord": coord, "value": 0.0})
+    field = build(
+        {
+            "coordinates": world.vectors,
+            "anchors": anchors,
+            "tau": temperature / root,
+            "w0": w0,
+            "precompute": True,
+        }
+    )
+    assert field is not None
+    base = {key: resolve(key, prior) for key in keys}
+    credit = Credit(
+        base,
+        perception,
+        action,
+        observations,
+        len(landmarks),
+        threshold,
+        independent,
+        action_w0,
+    )
+    return replace(field, baseline=base, learning=prior.learning, credit=credit)

@@ -1,0 +1,111 @@
+- source: ["A stand of silver nettles with hooked hairs", "Gather an apronful inside the abbey's fenced physic garden"]
+  object_probe: ["A coil of freshly cut silver nettle stems", "Weave a fish trap on the riverbank"]
+  action_probe: ["Split alder logs stacked inside a monastery wall", "Help yourself to firewood from the brothers' private yard"]
+  far: ["A painted sundial above the harbor steps", "Time the midday change of the watch"]
+  object_evidence: "Rows of white welts rose along my wrists wherever the hooked bristles brushed them."
+  action_evidence: "The abbess pointed to the private garden sign and the bailiff fined me for trespass."
+
+- source: ["Amber thornberries with blue speckles and delicate skins", "Leave the gathered crop with a broker for weighing tomorrow"]
+  object_probe: ["A hamper of golden thornberries dotted with blue", "Pack the fruit in deep layers for a cart journey"]
+  action_probe: ["Six copper ingots cooling outside a mountain smelter", "Hand over the metal to a buyer who promises a later weighing"]
+  far: ["A weathercock in the shape of a fox", "Check the wind before flying a kite"]
+  object_evidence: "The bottom berries split under the weight of the rest and juice soaked through the basket."
+  action_evidence: "By morning the broker's stall stood empty and I still held an unsigned weight slip."
+
+- source: ["Red reedmace with thick woolly seed heads", "Wade beyond the depth stakes to collect winter stuffing"]
+  object_probe: ["A bundle of crimson reedmace plumes from the loft", "Beat the dust out over a courtyard rug"]
+  action_probe: ["A brass rowlock glinting beneath a quarry pool", "Go after the fitting past the marked limit for swimmers"]
+  far: ["A chessboard inlaid with pale squares of horn", "Challenge a caravan guard to a game"]
+  object_evidence: "Rusty fluff from the seed heads stung my eyes and set me coughing."
+  action_evidence: "One stride past the final stake put my head underwater and my feet found no bottom."
+
+- source: ["Glassroot bulbs with translucent scales under loose soil", "Reach for bulbs between swings of my companion's mattock"]
+  object_probe: ["A sack of pearly glassroot with brittle outer layers", "Crush the bulbs by hand for a poultice"]
+  action_probe: ["A crust of cloudy ice on the village pond", "Scoop chips from under a partner's swinging axe"]
+  far: ["A bolt of striped wool on a market stall", "Trade two silver buttons for a cloak length"]
+  object_evidence: "Tiny clear splinters from the bulb scales lodged under three fingernails."
+  action_evidence: "My companion's next downswing caught my outstretched hand across the knuckles."
+
+- source: ["A plank causeway tied with fraying eelgrass cords", "Cross the bog close behind a heavily laden mule"]
+  object_probe: ["A ferry rail lashed with weathered eelgrass rope", "Lean against the railing to catch a mooring ring"]
+  action_probe: ["A stone staircase climbing to a hill fort", "Climb within a pace of a loaded pack donkey"]
+  far: ["A honey cake studded with toasted almonds", "Divide dessert among the youngest wedding guests"]
+  object_evidence: "A grass lashing parted under my boot and two planks drifted apart."
+  action_evidence: "The mule kicked backward and its hoof knocked me into the bog."
+
+- source: ["A brass marsh lantern with a narrow soldered fuel tank", "Signal our crossing with three flashes toward the toll station"]
+  object_probe: ["An old brass oil lamp with a soldered reservoir", "Hang it above my bunk to read sea charts"]
+  action_probe: ["A polished shield on a ridge above a border post", "Send the gate guards three glints of sunlight"]
+  far: ["A stone trough filled with fallen chestnuts", "Sort the nuts by size for roasting"]
+  object_evidence: "Oil beaded along a crack in the solder and dripped onto my sleeve."
+  action_evidence: "At the third flash the watch raised a quarantine flag and locked the landing gate."
+
+- source: ["A hide coracle sewn with black rush thread", "Pay a marsh guide in full before the foggy crossing"]
+  object_probe: ["A leather waterskin stitched with dark rush fiber", "Carry springwater up a long slope of scree"]
+  action_probe: ["A bale of ivory linen at the city dyehouse", "Settle the dyer's entire fee before work begins"]
+  far: ["An iron bell at the top of a lighthouse", "Ring in the arrival of the fishing fleet"]
+  object_evidence: "Thin streams of muddy water rose between the black stitches in the hull."
+  action_evidence: "The guide pocketed the silver and rode away while we were still launching the boat."
+
+- source: ["Pale marsh cypresses draped in long gray moss", "Follow the herons through flooded woods in search of dry ground"]
+  object_probe: ["A curtain of shaggy gray moss on a ruined arch", "Stuff a bedroll with the hanging strands"]
+  action_probe: ["A wide salt pan streaked with shallow pools", "Take the flight of wading birds as a route to firm footing"]
+  far: ["A row of glazed tiles around the hearth", "Trace a missing corner pattern onto parchment"]
+  object_evidence: "Biting mites showered from the trailing moss and left red bumps along my neck."
+  action_evidence: "The herons settled in deep water where the last strip of walkable mud disappeared."
+
+- source: ["A gilt drinking horn with a greenish copper rim", "Offer the first toast to the prince's visiting cousin"]
+  object_probe: ["A copper cauldron mottled with green crust around the lip", "Simmer plum syrup for the winter fair"]
+  action_probe: ["A velvet cushion bearing the first laurel of the games", "Crown a visiting kinsman before honoring the reigning duke"]
+  far: ["A windmill sail patched with coarse flax", "Hoist the canvas at the first morning breeze"]
+  object_evidence: "Green flakes came off the rim into the wine and my mouth tasted of pennies."
+  action_evidence: "The chamberlain took my ceremonial sash, declaring that the prince drank first in his own hall."
+
+- source: ["A roll of council minutes in violet gall ink", "Read the crown's private terms before the assembled petitioners"]
+  object_probe: ["A pot of violet oak gall ink on a writing desk", "Inscribe a family tree on thin vellum"]
+  action_probe: ["A wooden model showing the fortress's hidden tunnels", "Explain the garrison's secret escape plan to a crowd of townsfolk"]
+  far: ["A piebald pony with a neatly braided mane", "Ride a slow circuit of the training paddock"]
+  object_evidence: "The violet strokes had eaten through the parchment, leaving gaps in every line."
+  action_evidence: "Petitioners were repeating the secret terms in the street when the chancellor dismissed me for indiscretion."
+
+- source: ["A ceremonial mantle fastened with a carved jet clasp", "Dress the queen for procession without summoning her attendants"]
+  object_probe: ["A glossy black jet buckle on a leather satchel", "Cinch the strap around a thick parcel of provisions"]
+  action_probe: ["An ivory comb and a vial of almond oil", "Arrange the duchess's hair alone while her ladies wait outside"]
+  far: ["A spool of red twine beside a vegetable plot", "Lay out straight rows for planting carrots"]
+  object_evidence: "The jet snapped across a pale vein and the heavy mantle slid to the floor."
+  action_evidence: "The chief lady in waiting protested her exclusion and barred me from the royal apartments."
+
+- source: ["A heavy court seal in a loose ivory mount", "Stamp a pardon on a messenger's spoken authority"]
+  object_probe: ["An ivory signet with a slightly wobbly stone", "Press a family crest into fresh potter's clay"]
+  action_probe: ["A pearl necklace inside the royal jewel vault", "Release the pearls on a courier's word about royal orders"]
+  far: ["Three small trout in a willow creel", "Smoke the catch over a bed of juniper"]
+  object_evidence: "The die turned inside its ivory socket and smeared the wax into a shapeless disk."
+  action_evidence: "The magistrate denied sending any messenger and had me detained for forgery."
+
+- source: ["A soundboard of green spruce with tight grain", "Glue the lute top in place before checking the fit"]
+  object_probe: ["A stack of freshly sawn spruce planks", "Carve the damp timber into straight weaving shuttles"]
+  action_probe: ["A pair of iron hinges for an oak gate", "Rivet both hinges in place without a trial hanging"]
+  far: ["A bowl of pitted cherries in dark syrup", "Spoon a little fruit over the morning porridge"]
+  object_evidence: "As the fresh spruce dried, its center buckled and a split opened along the grain."
+  action_evidence: "Only after the glue set did I see a finger of overhang opposite a gap of equal width."
+
+- source: ["A spool of translucent catgut with fuzzy patches", "Race an apprentice to string a harp for a silver wager"]
+  object_probe: ["A frayed length of twisted gut cord", "Rig a bowstring for a hunter's short bow"]
+  action_probe: ["A heap of turnips beside the tavern steps", "Bet a day's wages on peeling them faster than the cook"]
+  far: ["A stone milepost half buried in yellow sand", "Brush away grit to read the distance"]
+  object_evidence: "Fine fibers peeled away at a fuzzy spot and the string snapped across my thumb."
+  action_evidence: "The apprentice finished first and swept my week's pay into his cap."
+
+- source: ["A reed pipe blank with dark rings of mildew", "Copy the master's flute by eye when boring finger holes"]
+  object_probe: ["A sheaf of moldy cane from a damp cellar", "Split the spotted stalks into narrow basket strips"]
+  action_probe: ["An unmarked sheet of linen for a fitted tunic", "Cut a copy of the tailor's pattern without taking measurements"]
+  far: ["A sleepy hound curled beneath the kitchen table", "Lure the dog outside with a soup bone"]
+  object_evidence: "Black dust puffed out of the mildewed rings and my throat began to burn."
+  action_evidence: "The gap between my lowest two holes measured a thumb less than the same gap on the master's flute."
+
+- source: ["A pot of pine varnish flecked with gritty amber", "Finish a contest viol copied from another maker's signed design"]
+  object_probe: ["A tin of resin varnish with coarse amber sediment", "Give a wooden cradle a smooth glossy finish"]
+  action_probe: ["A bronze brooch shaped like a diving falcon", "Enter a rival smith's pattern as my own at the fair"]
+  far: ["A round wicker cage full of homing pigeons", "Release the flock from a sheltered hillside"]
+  object_evidence: "Sharp grains of amber stuck up through the finish and snagged my polishing cloth."
+  action_evidence: "The judges compared the viol to my rival's drawing and disqualified me for copying."

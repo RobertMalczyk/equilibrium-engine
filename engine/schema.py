@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from enum import Enum
 from typing import Optional
 
-from engine.affinity_field import AffinityField, shares
+from engine.affinity_field import AffinityField, read_weights
 from engine.filters import lookup
 from engine.people_field import PeopleField, Values, impression
 
@@ -519,11 +519,16 @@ class PersonaRuntime:
         value = self.affinity(entity)
         if entity in self.config.affinities:
             return {"source": "exact", "value": value}
-        if entity is None or field is None or not (weights := shares(entity, field)):
+        if (
+            entity is None
+            or field is None
+            or not (weights := read_weights(entity, field))
+        ):
             return {"source": "neutral", "value": value}
         return {
             "source": "learned" if self.affinity_values is not None else "static",
             "value": value,
+            **({"prior": field.credit.prior[entity]} if field.credit else {}),
             "anchors": {
                 a.name: {
                     "weight": weights[a.name],
