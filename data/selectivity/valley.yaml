@@ -1,0 +1,139 @@
+- source: ["a linen bee veil with laddered threads along one cheek", "lean over the juniper hives to mark a young queen"]
+  near: ["a mesh hood with several loose loops below the ear", "gather a hanging swarm from the chapel pear tree"]
+  ambiguous: ["a gauze face cover with a narrow ladder pattern across the chin", "inspect the honey stores in the upper orchard"]
+  echo: ["a brass cider tap with close spiral threads", "draw a cup from the innkeeper's autumn barrel"]
+  far: ["a blue slate roof above the mill door", "brush last night's snow into the gutter"]
+  evidence: "Two bees squeezed between the parted cheek threads and left red welts under the keeper's eye."
+
+- source: ["a round straw skep beneath a flowering rowan", "stand squarely in the flight path while counting returning bees"]
+  near: ["a flat pine hive on the monastery wall", "kneel between incoming workers and their narrow doorway to take notes"]
+  ambiguous: ["a hollow bee log with two dark openings", "sit facing the lower opening while carving a tally"]
+  echo: ["a stone stair behind the granary", "climb the last flight to ring the midday bell"]
+  far: ["a coil of pale wool in a horn bowl", "tease out burrs beside the shepherd's fire"]
+  evidence: "Foragers struck the keeper's apron in droves until she stepped sideways and they streamed past into the skep."
+
+- source: ["a hive stand with little crescents of rot around its feet", "set the first honey box on the crossbars at dawn"]
+  near: ["an oak platform with crumbly dark wood at the bottom of each post", "climb up to tend the hives under the eaves"]
+  ambiguous: ["a larch trestle with brown scallops around its legs", "lay out full combs for the abbey tithe"]
+  echo: ["a swath of yellow clover six feet wide", "cut a sample for the herbalist at Moss Pass"]
+  far: ["a clay whistle shaped like a wren", "call the goats down from the western ledge"]
+  evidence: "The front legs buckled at the brown crescents and the hive rolled into the nettles."
+
+- source: ["a tray of broken honeycomb on the press table", "leave the sweet scraps open to the air beside the hives"]
+  near: ["a puddle of barley syrup on the filling bench", "let the spill sit uncovered among the bee logs all afternoon"]
+  ambiguous: ["a rack of golden candles smelling of honey", "air the coils on a ledge beside the apiary"]
+  echo: ["a little fiddle with a spruce belly", "pluck the open string to tune the apprentice's fiddle"]
+  far: ["a creaking ore cart above the quarry", "grease its wheels before the downhill run"]
+  evidence: "Bees from every yard crowded the tray and then fought at the nearest hive until dead workers covered the step."
+
+- source: ["a tin smoker with daylight showing through its firebox seam", "puff cool smoke across the top bars before taking comb"]
+  near: ["a charcoal brazier with a gap between two bottom plates", "warm the sealing irons on the wax house porch"]
+  ambiguous: ["a blackened smoker with a hairline silver stripe across the base", "quiet a colony before moving it up the pass"]
+  echo: ["a seam of white quartz below the watchtower", "measure the outcrop for the duke's surveyor"]
+  far: ["a leather pouch full of bone dice", "play a round with the muleteers after supper"]
+  evidence: "A red coal dropped through the shining slit and burned a round hole in the keeper's sleeve."
+
+- source: ["a freshly blown pear flask on a long iron pipe", "dip the hot glass straight into cold water to cool it quickly"]
+  near: ["a thick goblet just lifted from the furnace", "plunge the glowing bowl into snowmelt before shaping the foot"]
+  ambiguous: ["a ruby glass pendant on a narrow rod", "lower the crimson bead into a basin of spring water"]
+  echo: ["a low stone arch at the guildhall entrance", "dip your head beneath the lintel on market day"]
+  far: ["a wicker pannier full of early plums", "weigh the fruit for the pie seller"]
+  evidence: "A web of cracks raced up from the waterline and the bulb fell away in shards."
+
+- source: ["a wooden shaping block with a raised ridge inside its hollow", "round the first gather for a toll keeper's lamp"]
+  near: ["a pearwood cup mould with a hard bead of pitch protruding inside", "inflate a pitcher against the curved walls"]
+  ambiguous: ["a dark fruitwood paddle with a pale stripe across its face", "flatten the base of a wine cup for the inn"]
+  echo: ["a limestone ridge above the northern sheepfolds", "follow the crest to the ruined beacon"]
+  far: ["a red silk purse lined with velvet", "count out wages for the harvest singers"]
+  evidence: "Each turn pressed a deeper groove into the soft globe exactly where the ridge touched it."
+
+- source: ["two matching clear bottles beside the cooling kiln", "trust their lack of glow and lift them with bare hands"]
+  near: ["a shallow glass dish on the stone bench", "pinch the rim ungloved as soon as the last redness fades"]
+  ambiguous: ["a colourless crystal ball on a bed of ashes", "curl bare fingers around the clear globe beside the kiln"]
+  echo: ["a steep hay meadow below the castle", "hire four hands to bring in the summer hay"]
+  far: ["a heavy door studded with copper nails", "slide the bolt home at the curfew bell"]
+  evidence: "The blower dropped both bottles and white blisters rose in bands across her palms."
+
+- source: ["an iron blowpipe with a crescent dent across its narrow bore", "start a bubble for a little blue scent bottle"]
+  near: ["a brass blowing tube pinched nearly shut at the collar", "expand a green globe inside the lantern mould"]
+  ambiguous: ["a steel mouthpiece with an oval lip and a dark dimple", "blow a hollow stem for a feast cup"]
+  echo: ["a crescent of ripe melon on a wooden trencher", "share a slice with the miller's son"]
+  far: ["a sheaf of parchment bearing the valley seal", "read the new grazing rights to the villagers"]
+  evidence: "The blower's cheeks bulged but the gather stayed solid, and a cleaning wire stopped at the dent."
+
+- source: ["a long punty carrying a soft amber jug", "stop turning the rod to hear the herald at the gate"]
+  near: ["a glowing wineglass stem on a slender iron", "hold the shaft level and motionless while the foreman checks the colour"]
+  ambiguous: ["a hollow sphere with a warm copper tint", "rest the pipe across both knees to study the outline"]
+  echo: ["a wax tablet showing the path through the ravine", "find the turning that leads to the charcoal burners"]
+  far: ["a spotted mare with a tangled mane", "comb out the knots before the horse fair"]
+  evidence: "While the iron lay still, the jug sagged on its lower side until its lip touched the bench."
+
+- source: ["a counting frame with a cracked wooden peg anchoring its top wire", "show the older pupils how to reckon the salt tax"]
+  near: ["a loom with a fractured dowel securing the upper cords", "stretch the warp for the weaving lesson"]
+  ambiguous: ["a school harp with a black line crossing one tuning pin", "teach the first verse of the hill anthem"]
+  echo: ["a heavy gilt frame around the baron's portrait", "dust the carved leaves before the winter court"]
+  far: ["a basket of mushrooms under a damp cloth", "choose the largest caps for the cook's stew"]
+  evidence: "The peg parted along the crack and ten red beads rolled under the desks."
+
+- source: ["a slate roster for the village school", "count the children from yesterday's marks without calling the roll"]
+  near: ["a notched stick from the last ferry crossing", "use the old tally to allot seats before checking today's passengers"]
+  ambiguous: ["a familiar parchment register with a recent date", "set the lunch places from the names on the first page"]
+  echo: ["a length of white flannel behind the draper's counter", "wind the wool into a tight roll for the road"]
+  far: ["a brass weather vane above the bathhouse", "oil the spindle before the spring gales"]
+  evidence: "The master laid out twelve bowls for yesterday's twelve marks and two newcomers stood empty handed."
+
+- source: ["a horn inkpot with a fine crack across its base", "fill the pot for the morning copying lesson"]
+  near: ["a clay water jug with a faint fissure across the bottom", "carry fresh water from the well to the schoolroom"]
+  ambiguous: ["a pewter inkwell with a crooked black line underneath", "pour in the last of the oak gall ink"]
+  echo: ["a stand of beeches at the base of the cliff", "gather fallen branches for the watchman's fire"]
+  far: ["a pair of silver spurs in a felt bag", "buckle them onto the young rider's boots"]
+  evidence: "Black drops welled out along the crack and spread across the pupils' fresh paper."
+
+- source: ["a boy's slate with two crooked columns of figures", "read the child's mistakes aloud with his name before the whole class"]
+  near: ["a blotched copy of the lord's oath", "tell the assembled pupils which girl spoiled the page and show each error"]
+  ambiguous: ["a crooked map with a pupil's initials in one corner", "hold the map up for the class to discuss the river bends"]
+  echo: ["a spotted trout caught in the millrace", "identify its class in the naturalist's illustrated book"]
+  far: ["a torn canvas awning above the smithy", "stitch a patch over the tear before the rains"]
+  evidence: "The other pupils chanted the boy's name between peals of laughter and he hid his slate under his coat."
+
+- source: ["a school map with the sunrise mark on its western edge", "teach the youngest pupils which way to face at daybreak"]
+  near: ["a wooden compass rose with east and west transposed", "plot the drovers' summer road across the hills"]
+  ambiguous: ["a chart with the letter E on the left margin", "trace the direction of the morning wind"]
+  echo: ["a wet boot mark in the kitchen doorway", "measure the print against the stable lad's sole"]
+  far: ["a handbell with a red wool tassel", "summon the choir for a wedding rehearsal"]
+  evidence: "The children followed the sunrise sign to the west window while dawn brightened the panes opposite."
+
+- source: ["a shoulder of salted goat wrapped in cloth", "hang the meat a hand above the snow beside the woodpile"]
+  near: ["a basket of dried trout on the storehouse wall", "place the fish only a paw's length above the snow outdoors"]
+  ambiguous: ["a sack of smoked sausages behind the byre", "sling the bundle from a low beam over the kennel yard"]
+  echo: ["a ragged stranger at the village gate", "lend a hand with the traveller's baggage"]
+  far: ["a chipped clay bowl of violet pigment", "paint a border around the shrine door"]
+  evidence: "Fox tracks led from the empty hook to a gnawed joint under the fence."
+
+- source: ["a pair of snowshoes with brittle rawhide across the toes", "break a trail to the high winter pasture"]
+  near: ["a freight sledge with dry cracked leather lashings", "secure a winter load of peat for the descent"]
+  ambiguous: ["a pale hide harness with a network of shallow lines", "hitch the dun mare to the salt cart"]
+  echo: ["a slab of almond brittle on the confectioner's board", "wrap a piece for the midwinter feast"]
+  far: ["a copper lantern with green glass panes", "light the path to the hot springs"]
+  evidence: "The hide snapped into short stiff curls and both boots punched through the webbing."
+
+- source: ["a heap of split fir beside the hunting lodge", "stack the winter fuel directly on wet earth without a floor"]
+  near: ["a bundle of clean straw for the lambing pens", "pile the bedding against the damp ground inside the shed"]
+  ambiguous: ["a sack of dry kindling on the barn threshold", "store the bundle on a bare brown floor by the spring"]
+  echo: ["a carved speaking staff in the council chamber", "yield the floor to the eldest shepherd"]
+  far: ["a silver buckle on a velvet cloak", "polish the clasp for the solstice dance"]
+  evidence: "The bottom logs grew black and spongy where they touched the mud while the upper rows dried hard."
+
+- source: ["a bin of barley with thin silken webs across the grain", "measure the village winter share into clean sacks"]
+  near: ["a flour chest with sticky white strands joining small lumps", "knead the first batch of journey bread"]
+  ambiguous: ["a sack of oats with a few pale filaments on top", "fill the ponies' manger before the first storm"]
+  echo: ["a maple plank with a swirling golden grain", "carve a panel for the prince's bedchamber"]
+  far: ["a cracked bell hanging in the old monastery", "copy the founder's inscription by candlelight"]
+  evidence: "Creamy grubs wriggled inside the threads and hollow kernels broke to dust in the scoop."
+
+- source: ["a round chimney above the widow's kitchen", "seal the flue against drafts before the last coals go dark"]
+  near: ["a clay bread oven with a sliding vent", "close the only outlet while embers still glow under the ash"]
+  ambiguous: ["a masonry stove with a faint red glint below the grate", "shut the upper damper after the flames disappear"]
+  echo: ["a folded order tied with violet ribbon", "seal the letter with wax before the courier arrives"]
+  far: ["a row of iron spikes on the frozen pass", "tie a guide rope between the markers"]
+  evidence: "Smoke spilled back over the hearth and the widow stumbled out with streaming eyes."

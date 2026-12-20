@@ -15,6 +15,7 @@ from engine.affinity_field import (
     kernel,
     resolve,
 )
+from engine.selectivity import ReadFilter
 from engine.semantic import SemanticIndex, combine_views
 
 if TYPE_CHECKING:
@@ -32,10 +33,16 @@ class Credit:
     threshold: float
     independent: bool
     action_w0: float
+    read_filter: ReadFilter | None = None
 
-    def coefficient(self, i: int, weight: float, w0: float) -> float:
+    def coefficient(
+        self, i: int, weight: float, w0: float, query: str, anchor: str
+    ) -> float:
         """One neutral reference per view. Independent effects add before clipping."""
-        return weight / (weight + (w0 if i < self.split else self.action_w0))
+        value = weight / (weight + (w0 if i < self.split else self.action_w0))
+        if self.read_filter is not None:
+            return self.read_filter.apply(query, anchor, value)
+        return value
 
     def contrast(self, item: str, observation: str) -> float:
         """Positive when the observation is closer to the thing than the act."""
@@ -103,6 +110,7 @@ def with_credit(
     neutral_cosine: float,
     independent: bool = False,
     action_cosine: float | None = None,
+    read_filter: ReadFilter | None = None,
 ) -> AffinityField:
     """Compile a residual field once, before init_runtime. Use the original learning clock.
 
@@ -114,6 +122,10 @@ def with_credit(
         raise ValueError("expected an ordinary learning field")
     if not isinstance(independent, bool):
         raise ValueError("independent must be a boolean")
+    if read_filter is not None and (
+        not independent or not isinstance(read_filter, ReadFilter)
+    ):
+        raise ValueError("read_filter requires independent credit and a ReadFilter")
     if (observations.model, observations.revision, observations.dimensions) != (
         perception.model,
         perception.revision,
@@ -171,6 +183,7 @@ def with_credit(
         threshold,
         independent,
         action_w0,
+        read_filter,
     )
     return replace(field, baseline=base, learning=prior.learning, credit=credit)
 
