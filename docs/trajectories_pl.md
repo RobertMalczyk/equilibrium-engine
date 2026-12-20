@@ -107,6 +107,29 @@ przypadek fabularny. Test odtwarza pole funkcją `simulation.tick`.
 Na tych samych wejściach sprawdza zgodność z obliczeniami treningowymi
 z tolerancją 1e-12.
 
+## Osobny odczyt dla obiektów bez własnej historii
+
+Po pierwszym teście dodałem do [raportu](../eval/trajectory_results.json)
+sekcję `transfer`. Wykorzystuje ten sam podział i zamrożone parametry.
+To dodatkowa analiza znanego wyniku. Nie użyłem jej do ponownego strojenia.
+
+Każdy z ośmiu pokrewnych obiektów ma opis w indeksie. Żaden nie występuje jako
+własne wspomnienie ani nie otrzymuje bezpośrednio skutku zdarzenia w całym
+zbiorze testowym. Przykładowo NPC ma wspomnienie wysłania gołębia, a my pytamy
+o kruka. W 128 historiach daje to 1024 odczyty po rozpoczęciu rozgrywki.
+
+- W 835 odczytach dziennik przewidywał zmianę większą niż 0,05 co do modułu.
+  Pole przewidziało właściwy kierunek i przekroczyło ten sam próg w **719 z 835**
+  odczytów (86,1%). Wspólna aktualizacja wszystkich obiektów osiągnęła 340 z 835.
+  Pamięć przypisana do konkretnego obiektu pozostawiła ocenę bez zmian.
+- W 833 z 835 odczytów ocena pokrewnej czynności przesunęła się silniej niż ocena
+  czynności o podobnym słownictwie, lecz w innym kontekście. Ten drugi obiekt
+  oraz daleka kontrola miały jednak własne blisko dopasowane wspomnienia.
+  To ułatwia zachowanie stabilności ich ocen.
+
+Te odczyty mierzą przenoszenie doświadczeń. Osobną kwestię pomyłki przy
+sprzecznych skojarzeniach pokazuje [Podejrzany kielich](affinity_pl.md#podejrzany-kielich).
+
 ## Uruchomienie
 
 Z katalogu projektu uruchom [Affinity-Calibrated.cmd](../Affinity-Calibrated.cmd)

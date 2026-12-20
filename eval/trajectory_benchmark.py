@@ -22,6 +22,7 @@ from experiment.trajectories import ROLES, digest, key, write_json
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = Path(__file__).with_name("trajectory_results.json")
 METHODS = (*MODES, "static")
+MIN_SHIFT = 0.05
 
 
 @lru_cache(maxsize=1)
@@ -122,11 +123,66 @@ def metrics(batch, pred):
 
 
 def direction(change):
-    if change > 0.05:
+    if change > MIN_SHIFT:
         return "up"
-    if change < -0.05:
+    if change < -MIN_SHIFT:
         return "down"
     return "stable"
+
+
+def transfer(batch, outputs):
+    """Post-hoc audit of related items, including both outcome and idle probes.
+
+    An item can have a description and a similar authored memory. Its own ID must
+    never receive an outcome or serve as an anchor anywhere in the test split.
+    """
+    near, contrast, far = map(ROLES.index, ("near", "contrast", "far"))
+    query_ids = {row["items"][near] for row in batch.rows}
+    outcomes = {item for row in batch.rows for _, item, _ in row["events"]}
+    anchors = {item for row in batch.rows for item in row["anchors"]}
+    if query_ids & (outcomes | anchors):
+        raise ValueError("near item used as a direct outcome or anchor in test")
+
+    ref = batch.targets[:, 1:] - batch.targets[:, :1]
+    moved = np.abs(ref[:, :, near]) > MIN_SHIFT
+
+    def fraction(hit, eligible):
+        n = int(eligible.sum())
+        count = int(hit[eligible].sum())
+        return {"count": count, "n": n, "rate": round(count / n, 6) if n else None}
+
+    def score(pred):
+        delta = pred[:, 1:] - pred[:, :1]
+        shift = delta[:, :, near]
+        target = ref[:, :, near]
+        return {
+            "change_mae": mean(np.abs(shift - target)),
+            "post_rating_mae": mean(
+                np.abs(pred[:, 1:, near] - batch.targets[:, 1:, near])
+            ),
+            "correct_direction": fraction(shift * np.sign(target) > MIN_SHIFT, moved),
+            "stronger_than_contrast": fraction(
+                np.abs(shift) > np.abs(delta[:, :, contrast]), moved
+            ),
+            "spurious": {
+                ROLES[i]: fraction(
+                    np.abs(delta[:, :, i]) > MIN_SHIFT,
+                    np.abs(ref[:, :, i]) <= MIN_SHIFT,
+                )
+                for i in (contrast, far)
+            },
+        }
+
+    return {
+        "post_hoc": True,
+        "threshold": MIN_SHIFT,
+        "histories": len(batch.rows),
+        "probes": moved.size,
+        "unique_near": len(query_ids),
+        "near_with_outcome": len(query_ids & outcomes),
+        "near_as_anchor": len(query_ids & anchors),
+        "models": {mode: score(pred) for mode, pred in outputs.items()},
+    }
 
 
 def challenge(model):
@@ -204,6 +260,7 @@ def evaluate():
         "histories": len(batch.rows),
         "test": {mode: metrics(batch, pred) for mode, pred in outputs.items()},
         "challenge": challenge(fit["model"]),
+        "transfer": transfer(batch, outputs),
     }
 
 
@@ -215,4 +272,21 @@ if __name__ == "__main__":
             f"{name:>8}  change MAE {scores['change_mae']:.5f}   post rating MAE {scores['post_rating_mae']:.5f}"
         )
     print("Story judgments correct", result["challenge"]["all"])
+    audit = result["transfer"]
+    print(
+        f"Post-hoc transfer | {audit['unique_near']} near items without outcomes or direct anchors, "
+        f"{audit['histories']} histories, {audit['probes']} probes, shift > {audit['threshold']}"
+    )
+
+    def ratio(stat):
+        return f"{stat['count']}/{stat['n']}"
+
+    for name, scores in audit["models"].items():
+        print(
+            f"{name:>8}  near MAE change {scores['change_mae']:.5f} rating {scores['post_rating_mae']:.5f}  "
+            f"direction {ratio(scores['correct_direction'])}  "
+            f"near > contrast {ratio(scores['stronger_than_contrast'])}  "
+            f"spurious contrast {ratio(scores['spurious']['contrast'])}  "
+            f"spurious far {ratio(scores['spurious']['far'])}"
+        )
     print(REPORT)
