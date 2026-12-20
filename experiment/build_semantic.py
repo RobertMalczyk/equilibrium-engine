@@ -44,22 +44,19 @@ def compile_index(catalog, encode):
     }
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--catalog", type=Path, default=DATA / "world.yaml")
-    parser.add_argument("--output", type=Path, default=DATA / "world.minilm.json")
-    args = parser.parse_args()
+def local_encoder():
     from sentence_transformers import SentenceTransformer
 
     model = SentenceTransformer(
         MODEL, revision=REVISION, device="cpu", local_files_only=True
     )
-    data = compile_index(
-        yaml.safe_load(args.catalog.read_text(encoding="utf-8")),
-        lambda texts: model.encode(
-            texts, normalize_embeddings=True, show_progress_bar=False
-        ),
+    return lambda texts: model.encode(
+        texts, normalize_embeddings=True, show_progress_bar=False
     )
+
+
+def write_index(output: Path, catalog: dict, encode):
+    data = compile_index(catalog, encode)
     # Keep one vector per line. A new build is reviewable without dumping weights to a console.
     vectors = data.pop("vectors")
     header = json.dumps(data, ensure_ascii=False, indent=2)[:-2]
@@ -67,12 +64,24 @@ def main():
         f"    {json.dumps(key)}: {json.dumps(v, allow_nan=False)}"
         for key, v in vectors.items()
     ]
-    args.output.write_text(
+    output.write_text(
         header + ',\n  "vectors": {\n' + ",\n".join(lines) + "\n  }\n}\n",
         encoding="utf-8",
         newline="\n",
     )
-    print(f"{len(vectors)} vectors x {data['dimensions']} -> {args.output}")
+    print(f"{len(vectors)} vectors x {data['dimensions']} -> {output}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--catalog", type=Path, default=DATA / "world.yaml")
+    parser.add_argument("--output", type=Path, default=DATA / "world.minilm.json")
+    args = parser.parse_args()
+    write_index(
+        args.output,
+        yaml.safe_load(args.catalog.read_text(encoding="utf-8")),
+        local_encoder(),
+    )
 
 
 if __name__ == "__main__":

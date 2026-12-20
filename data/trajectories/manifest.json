@@ -1,0 +1,24 @@
+{
+  "seeds": {
+    "train": 73117,
+    "validation": 45007,
+    "test": 90209
+  },
+  "roles": [
+    "source",
+    "near",
+    "contrast",
+    "far"
+  ],
+  "files": {
+    "scenes.yaml": "6676fff845d22c5b1c82e223821bb5fdb4a70061ec37ba825225d86a0ac59991",
+    "challenge.yaml": "9d39b5dcbb864b6704658fa12d9c9a914ff80ed4c817c3012a02a6b99f1e2e0c",
+    "train.jsonl": "e6a9f324f78f637c2a40cbf759c9ccb84dae3e0f97478b0ba134b30a75db6f31",
+    "validation.jsonl": "22b6ae7febffdcb662e07ff27182978aa921150e9902753766110fa863496b92",
+    "test.jsonl": "b420313059794b5d740c70852c66eb13c58d0998baea4de5fa3a2b8cdf480103",
+    "train.minilm.json": "a79ca6c39373c0c9b9b02fd182aa6521653ea924419fd41b5ae79985183310ee",
+    "validation.minilm.json": "f90120a689ca42648915afbee575345456df39d1dd9da9c380bda972e5e8eefe",
+    "test.minilm.json": "b9ec32951d3ee4285ecc470ea34ca93d3dc27c62eac97d67b4d8f6903a80373d",
+    "challenge.minilm.json": "ac303c0e83fe7c8440782addb5408ea3d5b012c39b3597a69e3a501693ca7ba5"
+  }
+}

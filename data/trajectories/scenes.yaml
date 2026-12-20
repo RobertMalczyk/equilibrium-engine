@@ -1,0 +1,214 @@
+# The split and the role of each passage belong to the scenario author.
+# Only the five prose passages in each scene are inputs to the text encoder.
+train:
+  - theme: rye_griddle
+    memory: I ate thin rye cakes hot from the griddle at a roadside stall.
+    source: A stack of warm rye pancakes with melted butter between the layers.
+    near: Fresh oat cakes browned on an iron griddle and served with cream.
+    contrast: Sowing winter rye by hand in furrows behind the plough.
+    other_memory: My uncle and I scattered rye seed across his fields before the first frost.
+
+  - theme: stable_grooming
+    memory: I brushed the dust from a pack horse and combed its mane.
+    source: Grooming a chestnut mare with a stiff brush in the stable yard.
+    near: Untangling a pony's tail and rubbing down its coat with a cloth.
+    contrast: Carving a wooden horse for a child's collection of toys.
+    other_memory: I cut little horses from blocks of limewood with a pocket knife.
+
+  - theme: lute_music
+    memory: At supper I listened to a minstrel plucking a tune on his lute.
+    source: A travelling musician playing a slow melody on a lute beside the hearth.
+    near: The innkeeper's daughter picking out a ballad on a small harp.
+    contrast: Gluing a split in the hollow wooden body of a lute.
+    other_memory: I clamped a broken lute together while the glue dried in the workshop.
+
+  - theme: sealing_letters
+    memory: I pressed my signet ring into red sealing wax on a folded letter.
+    source: Closing a private message with a drop of wax and a brass seal.
+    near: Stamping a merchant's mark into soft wax on a rolled contract.
+    contrast: Rubbing a block of wax along the runners of a wooden sled.
+    other_memory: I waxed the underside of our sled before the journey over packed snow.
+
+  - theme: archery_range
+    memory: I practised shooting arrows at a round target beyond the barracks.
+    source: Taking aim with a longbow at painted rings on a straw bale.
+    near: Firing crossbow bolts at a row of wooden targets from twenty paces.
+    contrast: Comparing the prices of longbows on an armourer's list of supplies.
+    other_memory: The quartermaster asked me to check how much each bow cost the garrison.
+
+  - theme: lavender_bathing
+    memory: I soaked my feet in warm water scented with lavender flowers.
+    source: A steaming wooden bath with crushed lavender floating on the surface.
+    near: Washing tired hands in a basin of hot water infused with rosemary.
+    contrast: Hanging bundles of dried lavender among the linens in a cupboard.
+    other_memory: I tucked lavender sachets between folded sheets when putting away the household linen.
+
+  - theme: roof_tiling
+    memory: I replaced cracked clay tiles on the sloping roof of the bakery.
+    source: Fitting curved roof tiles over the rafters of a new barn.
+    near: Nailing overlapping wooden shingles onto a cottage roof from a ladder.
+    contrast: Arranging coloured tiles into a mosaic of the seasons on a courtyard floor.
+    other_memory: I laid out a tiled picture of the sun around the fountain.
+
+  - theme: woodland_foraging
+    memory: My sister showed me how to find chanterelles under fallen leaves in the woods.
+    source: Searching mossy ground beneath the birches for edible yellow mushrooms.
+    near: Gathering wild brown mushrooms along a damp forest path with a wicker basket.
+    contrast: Dicing cultivated mushrooms for the filling of a savoury pie.
+    other_memory: I chopped mushrooms and onions together for the cook's pastry filling.
+
+  - theme: dairy_yard
+    memory: I sat on a low stool and milked the goats before breakfast.
+    source: Drawing fresh milk from a nanny goat into a tin pail.
+    near: Milking a cow by hand in the dairy shed at dawn.
+    contrast: Stretching a piece of goatskin over the frame of a round shield.
+    other_memory: I covered a shield with wet goat hide and trimmed the edges.
+
+  - theme: night_patrol
+    memory: I carried a lantern through the alleys on my turn as night watchman.
+    source: Patrolling the deserted market square with a hooded lantern after midnight.
+    near: Walking the town walls by torchlight to check for intruders before dawn.
+    contrast: Painting bright patterns on the sides of festival lanterns for a wedding.
+    other_memory: I decorated paper lanterns with tiny red stars for my cousin's marriage.
+
+  - theme: dice_wagers
+    memory: I wagered two copper pennies on a throw of dice in the tavern.
+    source: Betting a day's wages on the next roll of three bone dice.
+    near: Playing knucklebones for silver coins at a crowded gambling table.
+    contrast: Drilling numbered dots into unfinished dice at a bone worker's bench.
+    other_memory: I used a fine awl to mark the faces of a set of dice.
+
+  - theme: river_crossing
+    memory: I crossed the swollen river on a flat ferry guided by a rope.
+    source: Riding the cable ferry across a fast current with a cart of supplies.
+    near: Taking a seat in a shallow rowing boat to reach the opposite bank.
+    contrast: Collecting ferry fares from passengers waiting in line on the quay.
+    other_memory: I took payment at the ferry landing and handed out boarding tokens.
+
+  - theme: threshold_custom
+    memory: We left a pinch of salt on the threshold to ward off spirits.
+    source: Sprinkling salt across a doorway as a charm against visiting ghosts.
+    near: Scattering sacred ashes around the entrance to keep wandering spirits outside.
+    contrast: Packing gutted herring in layers of coarse salt for winter storage.
+    other_memory: I filled a barrel with salt and fish to preserve the catch.
+
+  - theme: cloak_repairs
+    memory: I sewed a square of wool over a tear in my travelling cloak.
+    source: Mending a frayed cloak hem with a needle and thick woollen thread.
+    near: Stitching a cloth patch onto the worn elbow of a winter coat.
+    contrast: Identifying rival couriers by the embroidered badges on their cloaks.
+    other_memory: I recognised the duke's messengers by the blue emblems on their cloaks.
+
+  - theme: haymaking
+    memory: During the summer harvest I turned cut grass to dry in the meadow.
+    source: Raking sunlit rows of hay into piles before the afternoon rain.
+    near: Pitching dry hay onto a wagon at the edge of a freshly mown field.
+    contrast: Sleeping in a loft on a mattress stuffed with dry hay.
+    other_memory: I spent the night on a bed of hay above the stables.
+
+  - theme: falconry
+    memory: A trained falcon flew from my glove in pursuit of a partridge.
+    source: Releasing a hunting falcon to chase game birds over open heath.
+    near: Sending a goshawk after a rabbit and calling it back to the glove.
+    contrast: Studying a falcon emblem on a banner to determine its owner's lineage.
+    other_memory: I traced a noble family through drawings of falcons in a book of heraldry.
+
+validation:
+  - theme: cider_tasting
+    memory: I sampled cloudy apple cider straight from a cask in the cellar.
+    source: Drinking a mug of freshly fermented cider at the orchard feast.
+    near: Sipping a cup of sparkling pear wine poured from a stone jug.
+    contrast: Scrubbing the inside of an empty cider cask with sand and water.
+    other_memory: I cleaned old cider barrels and rinsed the sediment out through the bung holes.
+
+  - theme: splitting_firewood
+    memory: I split beech logs with a heavy axe to supply the kitchen fire.
+    source: Chopping thick logs into firewood on a stump behind the inn.
+    near: Driving an iron wedge into oak rounds to make smaller pieces for burning.
+    contrast: Balancing on a floating log during a contest at the millpond.
+    other_memory: I tried to stay upright while my opponent spun a log under our feet.
+
+  - theme: sheepdogs
+    memory: I whistled for the sheepdog to bring the flock down from the hillside.
+    source: Directing a trained dog to herd scattered sheep into a pen.
+    near: Guiding a flock of geese through a gate with two herding dogs.
+    contrast: Removing burrs from a sheepdog's paws and dressing a cut with linen.
+    other_memory: I washed a thorn wound on the shepherd's dog and bound its foot.
+
+  - theme: flax_spinning
+    memory: I spun combed flax into linen thread on a drop spindle.
+    source: Twisting pale flax fibres into a fine thread with a spinning wheel.
+    near: Drawing out a tuft of fleece and spinning it into yarn by hand.
+    contrast: Crushing flax seeds in a mill to extract oil for varnish.
+    other_memory: I worked the seed press until linseed oil dripped into the bowl.
+
+  - theme: vigil_singing
+    memory: I joined the monks in singing psalms during the evening service.
+    source: Chanting a hymn in unison with the brothers in the abbey chapel.
+    near: Singing the responses to a priest's prayer with the village choir.
+    contrast: Copying the words of a hymn onto vellum with a sharpened quill.
+    other_memory: I spent an afternoon transcribing hymns from a faded manuscript in the library.
+
+  - theme: forging_blades
+    memory: I hammered a strip of red hot iron into a knife blade.
+    source: Forging a dagger blade on an anvil beside the charcoal furnace.
+    near: Heating steel in the forge and beating it into the shape of a sickle.
+    contrast: Performing a juggling trick with three knives in front of a crowd.
+    other_memory: I tossed knives from hand to hand for the spectators at the fair.
+
+test:
+  - theme: pigeon_post
+    memory: I sent news to the coast by fastening a note to a homing pigeon.
+    source: Releasing a carrier pigeon with a tiny message bound to its leg.
+    near: Sending a trained raven to the castle with a scroll in a tube.
+    contrast: Roasting a plucked pigeon on a spit with garlic and thyme.
+    other_memory: I basted pigeons with herb butter as they turned above the coals.
+
+  - theme: dance_drums
+    memory: I beat a hand drum to set the pace for a circle of dancers.
+    source: Playing a lively drum rhythm for couples dancing around the maypole.
+    near: Shaking a tambourine in time with the steps of the village dancers.
+    contrast: Sounding a drum on the battlements to signal an approaching army.
+    other_memory: I struck the alarm drum when enemy scouts appeared below the fort.
+
+  - theme: mountain_navigation
+    memory: I used a map of the mountain passes to find a route through the peaks.
+    source: Following a marked trail on a map to reach a high mountain pass.
+    near: Using a compass and distant landmarks to navigate a path across a rocky ridge.
+    contrast: Settling a dispute over grazing rights by consulting a map of property boundaries.
+    other_memory: I checked the estate map to decide which tenant owned the disputed pasture.
+
+  - theme: eel_traps
+    memory: I set a baited wicker trap for eels in the shallows at dusk.
+    source: Lowering a funnel trap into muddy water to catch eels overnight.
+    near: Placing bait inside a submerged basket to trap crayfish in a stream.
+    contrast: Auctioning the morning's catch of live eels to merchants on the docks.
+    other_memory: I called out bids for tubs of eels at the harbour auction.
+
+  - theme: incense_offering
+    memory: I burned frankincense before the shrine as an offering to the ancestors.
+    source: Placing fragrant resin on glowing coals in an incense burner at the altar.
+    near: Lighting a stick of sandalwood incense in a small temple during a family rite.
+    contrast: Spreading sticky pine resin over the seams of a leaking fishing skiff.
+    other_memory: I sealed gaps between the boat planks with hot resin to keep water out.
+
+  - theme: cellar_locks
+    memory: I opened a jammed cellar lock with a bent wire and a narrow pick.
+    source: Working a metal pick inside a locked door to lift the tumblers.
+    near: Probing the keyhole of a locked chest with a pair of thin tools.
+    contrast: Dividing the keys to locked storerooms among the newly appointed household stewards.
+    other_memory: I handed the cellar keys to the steward responsible for the provisions.
+
+  - theme: wishing_well
+    memory: I tossed a silver coin into the old well and made a wish.
+    source: Dropping a penny into a wishing well for luck on a journey.
+    near: Throwing a copper coin into a fountain while silently making a wish.
+    contrast: Hauling a bucket of drinking water up from a deep village well.
+    other_memory: I turned the well crank to draw water for the kitchen.
+
+  - theme: bone_setting
+    memory: I helped the healer straighten a broken arm and bind it to a splint.
+    source: Setting a fractured forearm and securing it between two padded wooden splints.
+    near: Immobilising a broken ankle with stiff boards and strips of bandage.
+    contrast: Practising an arm hold with a wrestling partner on a sand floor.
+    other_memory: My wrestling instructor showed me how to pin an opponent by the forearm.

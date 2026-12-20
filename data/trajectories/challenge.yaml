@@ -1,0 +1,209 @@
+# AI-written fictional RPG episodes. The qualitative comparisons are author judgments,
+# independent of model predictions. A check at tick t precedes the event at t.
+
+- id: cellar_rind
+  premise: A cheesemaker prepares wheels for the autumn market in a rented cellar.
+  memories:
+    - {text: "I aged wheels of goat cheese on oak boards in a stone cellar.", value: 0.3}
+    - {text: "I packed fresh curds in crocks of salt brine.", value: 0.1}
+    - {text: "I mended the wicker seats on the farmhouse chairs.", value: -0.1}
+  objects:
+    oak: "Aging goat cheese on the oak shelving along the cellar wall."
+    rack: "A second set of oak racks for ripening goat cheese in the same cellar."
+    crock: "Preserving fresh goat curds in a stoneware crock of brine."
+    seat: "Mending the woven seat of a willow chair."
+  events:
+    - {tick: 0, item: oak, outcome: -0.9, fact: "Mould spread from the damp oak and the market inspector rejected six wheels."}
+    - {tick: 2, item: crock, outcome: 0.8, fact: "The brined curds passed inspection and sold before noon."}
+    - {tick: 5, item: oak, outcome: -0.7, fact: "A second batch of wheels turned black where the rinds touched the boards."}
+  checks:
+    - {item: rack, before: 0, after: 1, direction: down, reason: "The spare racks use the same wood in the same damp cellar."}
+    - {item: crock, before: 2, after: 3, direction: up, reason: "The brining method preserved a saleable batch."}
+    - {item: seat, before: 0, after: 6, direction: stable, reason: "Cheese storage has little bearing on repairing furniture."}
+
+- id: kiln_shift
+  premise: A glazier's apprentice takes over the workshop during the master's absence.
+  memories:
+    - {text: "I turned a blowpipe at the guild furnace to shape hollow glass globes.", value: -0.2}
+    - {text: "I pressed molten glass into brass moulds for window tiles.", value: 0.25}
+    - {text: "I played a wooden flute between shifts in the yard.", value: 0.4}
+  objects:
+    globe: "Blowing a hollow glass globe on a long iron pipe at the furnace."
+    flask: "Blowing a thin glass flask by turning a pipe at the furnace mouth."
+    tile: "Casting square glass tiles in a two-part brass mould."
+    flute: "A boxwood flute played outdoors at dusk."
+  events:
+    - {tick: 0, item: globe, outcome: 0.9, fact: "The guild bought the apprentice's first set of globes for the council lamps."}
+    - {tick: 1, item: tile, outcome: -0.8, fact: "The mould seized around the tile and the apprentice had to pay for a new hinge."}
+    - {tick: 4, item: globe, outcome: 0.8, fact: "A second set earned enough coin to cover the winter fuel bill."}
+    - {tick: 7, item: tile, outcome: -0.6, fact: "The brass mould left a ridge across every tile in the batch."}
+  checks:
+    - {item: flask, before: 0, after: 8, direction: up, reason: "The apprentice earned money twice using the same blowing technique."}
+    - {item: tile, before: 1, after: 8, direction: down, reason: "Both casting jobs led to losses despite success at the adjacent furnace."}
+    - {item: flute, before: 0, after: 8, direction: stable, reason: "The flute is a pastime outside the trade."}
+
+- id: quarry_lift
+  premise: A mason moves blocks from a riverside quarry to a half-built bell tower.
+  memories:
+    - {text: "I hoisted blocks of limestone using a treadwheel crane and a rope sling.", value: 0.35}
+    - {text: "I slid stone slabs up an inclined timber ramp on rollers.", value: -0.05}
+    - {text: "I practised throwing bone dice with the night watch.", value: 0.15}
+  objects:
+    crane: "A treadwheel crane lifting limestone blocks in a rope sling."
+    hoist: "A second treadwheel hoist using the same pattern of rope sling for heavy blocks."
+    ramp: "Moving slabs along a timber ramp on wooden rollers."
+    dice: "Carved bone dice for a watchman's game."
+  events:
+    - {tick: 0, item: crane, outcome: -1.0, fact: "A sling slipped and the falling block broke the mason's ankle."}
+    - {tick: 3, item: ramp, outcome: 0.7, fact: "The crew moved the rest of the stone on the ramp without further injuries."}
+    - {tick: 13, item: crane, outcome: 0.9, fact: "With a locking knot on the sling the mason lifted the keystone into place in a single attempt."}
+    - {tick: 16, item: crane, outcome: 0.8, fact: "The new knot held through a full day and the crew finished the arch ahead of schedule."}
+  checks:
+    - {item: hoist, before: 0, after: 1, direction: down, reason: "The other hoist relies on the same sling design."}
+    - {item: crane, before: 13, after: 17, direction: up, reason: "Two successful lifts after the repair restore confidence in the crane."}
+    - {item: dice, before: 3, after: 13, direction: stable, reason: "No new experience during recovery concerns the dice."}
+
+- id: salt_pass
+  premise: A quartermaster compares ways of carrying provisions over a mountain pass.
+  memories:
+    - {text: "I loaded pack mules with sacks of meal at the foothill stables.", value: -0.1}
+    - {text: "I drove an ox cart on the quarry road.", value: 0.35}
+    - {text: "I spent the evening carving runes on wooden tokens.", value: 0.2}
+  objects:
+    mule: "A grey pack mule carrying twin panniers on the mountain trail."
+    string: "A string of pack mules with wicker panniers for the high pass."
+    cart: "An ox-drawn supply cart with iron-rimmed wheels."
+    tokens: "A set of alder tokens awaiting carved runes."
+  events:
+    - {tick: 1, item: cart, outcome: -0.9, fact: "The axle caught between two boulders and the crew abandoned half the cargo."}
+    - {tick: 4, item: mule, outcome: 0.85, fact: "The mule carried a full load past the boulders before sunset."}
+    - {tick: 9, item: cart, outcome: -0.7, fact: "The cart slid sideways into a ditch on the descent."}
+    - {tick: 10, item: mule, outcome: 0.95, fact: "The mule brought the last sacks to camp in time for the garrison meal."}
+  checks:
+    - {item: string, before: 0, after: 11, direction: up, reason: "A mule train offers more of the carrying method that worked twice."}
+    - {item: cart, before: 0, after: 10, direction: down, reason: "The road has repeatedly exposed problems with the cart."}
+    - {item: tokens, before: 0, after: 11, direction: stable, reason: "The journey gives no evidence about rune carving."}
+
+- id: borrowed_velvet
+  premise: A travelling actor rents ceremonial clothes for a series of court performances.
+  memories:
+    - {text: "I wore a borrowed velvet cape with a silver clasp for a procession.", value: 0.2}
+    - {text: "I rehearsed the role of a pilgrim in a linen tunic.", value: 0.0}
+    - {text: "I checked the theatre's water clock during the interval.", value: -0.2}
+  objects:
+    cape: "A rented crimson velvet cape held together by a silver throat clasp."
+    mantle: "A rented velvet mantle with the same pattern of silver clasp."
+    tunic: "A plain linen stage tunic tied with a cloth sash."
+    clock: "A ceramic water clock in the theatre lobby."
+  events:
+    - {tick: 0, item: cape, outcome: 0.7, fact: "The audience applauded the actor's entrance and the patron doubled the fee."}
+    - {tick: 2, item: cape, outcome: -1.0, fact: "The clasp opened during a leap and the actor tripped on the fallen cape."}
+    - {tick: 3, item: tunic, outcome: 0.65, fact: "The actor finished the acrobatic scene in the tunic without losing a step."}
+  checks:
+    - {item: cape, before: 0, after: 1, direction: up, reason: "The entrance drew a tangible reward."}
+    - {item: mantle, before: 2, after: 4, direction: down, reason: "A similar clasp could fail again despite the earlier applause."}
+    - {item: clock, before: 0, after: 4, direction: stable, reason: "The costume mishap does not concern the timepiece."}
+
+- id: rune_reading
+  premise: A novice interpreter tries two methods of translating inscriptions on relics.
+  memories:
+    - {text: "I translated temple runes with a pocket glossary copied by the scribes.", value: 0.1}
+    - {text: "I read the signs aloud to an elder who knew the old dialect.", value: -0.15}
+    - {text: "I stitched a leather cover for the guild ledger.", value: 0.4}
+  objects:
+    glossary: "Translating votive runes with a pocket glossary copied at the temple."
+    scroll: "A parchment copy of the same glossary of temple runes for translating inscriptions."
+    elder: "Reading a rune inscription aloud with an elder who speaks the old dialect."
+    ledger: "Stitching a hide cover onto the next guild ledger."
+  events:
+    - {tick: 0, item: glossary, outcome: -0.8, fact: "A missing entry led the novice to name the wrong deity in the dedication."}
+    - {tick: 1, item: elder, outcome: 0.85, fact: "The elder recognised the omitted word and saved the ceremony."}
+    - {tick: 2, item: glossary, outcome: -0.75, fact: "The same edition gave the wrong date for a royal accession."}
+    - {tick: 3, item: elder, outcome: 0.7, fact: "The elder explained the calendar and the court accepted the revised translation."}
+    - {tick: 10, item: glossary, outcome: 0.95, fact: "With handwritten corrections the glossary helped the novice decipher an entire shrine without assistance."}
+  checks:
+    - {item: scroll, before: 0, after: 4, direction: down, reason: "The parchment reproduces the entries that have caused two mistakes."}
+    - {item: elder, before: 0, after: 4, direction: up, reason: "The elder resolved two separate translation problems."}
+    - {item: glossary, before: 10, after: 11, direction: up, reason: "The corrections made the pocket edition useful again."}
+
+- id: winter_ramparts
+  premise: A border cadet experiments with snow fortifications during winter training.
+  memories:
+    - {text: "I packed snow into wooden forms and stacked the blocks into a low wall.", value: -0.15}
+    - {text: "I poured water over a snow bank to form an ice crust.", value: 0.25}
+    - {text: "I fed scraps of dried meat to the kennel hounds.", value: 0.3}
+  objects:
+    wall: "Building a snow fort wall from compacted blocks shaped in wooden forms."
+    bastion: "Stacking moulded snow blocks into a corner bastion beside the fort."
+    ice: "Pouring water over a snow parapet to make a glazed ice facing."
+    hounds: "Feeding a pair of kennel hounds after patrol."
+  events:
+    - {tick: 0, item: wall, outcome: 0.95, fact: "The packed blocks held against three assaults and the cadet won the exercise."}
+    - {tick: 12, item: ice, outcome: -0.8, fact: "A sheet of ice slid off the parapet and buried the cadet's tools."}
+  checks:
+    - {item: bastion, before: 0, after: 2, direction: up, reason: "The corner bastion uses the same block construction that stood up to the attacks."}
+    - {item: ice, before: 12, after: 13, direction: down, reason: "The collapse exposes a hazard specific to the ice facing."}
+    - {item: hounds, before: 0, after: 13, direction: stable, reason: "Neither training exercise involved the hounds."}
+
+- id: echo_tower
+  premise: A sentry learns how to pass warnings between watchtowers in a narrow gorge.
+  memories:
+    - {text: "I blew a curved brass signal horn from the battlements.", value: 0.45}
+    - {text: "I raised paired flags above a wooden lookout tower.", value: -0.2}
+    - {text: "I painted small portraits on wooden medallions.", value: 0.0}
+  objects:
+    horn: "Sounding a brass warning horn across the gorge."
+    bugle: "A brass bugle used for sending warning calls from the next tower."
+    flags: "A pair of dyed signal flags hoisted over the parapet."
+    paint: "Painting miniature portraits for the garrison families."
+  events:
+    - {tick: 0, item: horn, outcome: -0.95, fact: "An echo reversed the apparent direction of the call and the patrol rode to the wrong gate."}
+    - {tick: 3, item: flags, outcome: 0.75, fact: "The next tower read the flag code and sent the patrol to the northern gate."}
+    - {tick: 7, item: horn, outcome: -0.65, fact: "A second echo made the single rally call sound like the order to retreat."}
+    - {tick: 15, item: flags, outcome: -0.9, fact: "Low cloud hid the raised flags and a supply party missed the warning."}
+    - {tick: 16, item: horn, outcome: 0.8, fact: "A long sustained blast brought the supply party back through the cloud."}
+    - {tick: 20, item: horn, outcome: 0.8, fact: "The sentry repeated the sustained blast and all three towers answered in order."}
+  checks:
+    - {item: bugle, before: 0, after: 8, direction: down, reason: "The gorge also distorts calls from a second brass instrument."}
+    - {item: flags, before: 15, after: 16, direction: down, reason: "The visual code is vulnerable to cloud."}
+    - {item: horn, before: 16, after: 21, direction: up, reason: "Two successful long calls suggest a way around the echo problem."}
+
+- id: card_debts
+  premise: A minstrel has to settle gambling debts before joining a touring company.
+  memories:
+    - {text: "I worked evening shifts at a tavern to pay off a debt from a card game.", value: -0.3}
+    - {text: "I played a second round of cards with the creditor for double or nothing.", value: 0.3}
+    - {text: "I sharpened quills for the town notary.", value: 0.1}
+  objects:
+    shift: "Working off a card debt by serving drinks at the creditor's tavern."
+    bar: "Taking a second tavern's evening bar shift in payment of a gambling debt."
+    game: "Playing another hand of cards for double or nothing against the creditor."
+    quill: "Trimming a set of goose quills for the notary."
+  events:
+    - {tick: 0, item: game, outcome: -0.75, fact: "The creditor drew a third king and doubled the amount owed."}
+    - {tick: 6, item: shift, outcome: 0.95, fact: "The tavern owner signed a receipt clearing half the debt for one evening of work."}
+    - {tick: 18, item: shift, outcome: 0.85, fact: "A second shift cleared the balance and left enough in tips for a seat on the coach."}
+  checks:
+    - {item: bar, before: 6, after: 19, direction: up, reason: "Two successful settlements make bar work at another tavern worth considering."}
+    - {item: quill, before: 0, after: 19, direction: stable, reason: "The debt settlement gives no reason to reconsider quill trimming."}
+
+- id: canvas_camp
+  premise: A caravan cook compares shelters while following the autumn rains along the border.
+  memories:
+    - {text: "I slept beneath a waxed canvas tent pitched on an ash frame.", value: 0.15}
+    - {text: "I spent a night on a straw pallet in a stone roadside inn.", value: 0.05}
+    - {text: "I practised juggling three carved wooden balls.", value: -0.25}
+  objects:
+    tent: "A waxed canvas tent with rope seams and an ash frame."
+    awning: "A waxed canvas sleeping awning sewn with the tent maker's rope seams."
+    inn: "A rented bed in the stone inn at the border crossing."
+    balls: "Juggling a set of wooden balls beside the evening fire."
+  events:
+    - {tick: 0, item: tent, outcome: -0.85, fact: "Rain came through every sewn seam and soaked the cook's bedding."}
+    - {tick: 1, item: inn, outcome: 0.9, fact: "The innkeeper provided dry blankets and a room beside the chimney."}
+    - {tick: 9, item: tent, outcome: 0.85, fact: "After the cook sealed the seams with pitch, the tent kept out a night of heavy rain."}
+    - {tick: 11, item: tent, outcome: 0.75, fact: "The pitched seams held through a second storm and the cook slept until dawn."}
+  checks:
+    - {item: awning, before: 0, after: 1, direction: down, reason: "The awning has the same vulnerable seams."}
+    - {item: tent, before: 9, after: 12, direction: up, reason: "Repeated dry nights make the repaired tent worth using again."}
+    - {item: balls, before: 0, after: 12, direction: stable, reason: "The rain and repairs give no evidence about juggling."}
