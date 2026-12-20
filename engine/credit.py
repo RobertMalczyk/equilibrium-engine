@@ -3,10 +3,22 @@
 from __future__ import annotations
 
 import math
+from copy import deepcopy
 from dataclasses import dataclass, replace
+from typing import TYPE_CHECKING
 
-from engine.affinity_field import AffinityField, build, explain, finite_number, resolve
+from engine.affinity_field import (
+    AffinityField,
+    build,
+    explain,
+    finite_number,
+    kernel,
+    resolve,
+)
 from engine.semantic import SemanticIndex, combine_views
+
+if TYPE_CHECKING:
+    from engine.schema import PersonaRuntime
 
 
 @dataclass(frozen=True)
@@ -15,10 +27,14 @@ class Credit:
     perception: SemanticIndex
     action: SemanticIndex
     observations: SemanticIndex
-    split: int
+    landmarks: tuple[str, ...]
     threshold: float
     independent: bool
     action_w0: float
+
+    @property
+    def split(self):
+        return len(self.landmarks)
 
     def coefficient(self, i: int, weight: float, w0: float) -> float:
         """One neutral reference per view. Independent effects add before clipping."""
@@ -53,6 +69,15 @@ class Credit:
         }
         total = sum(weights.values()) + (field.w0 if physical else self.action_w0)
         return {name: weight / total for name, weight in weights.items()}
+
+
+def _anchors(perception, action, landmarks):
+    zeros = (0.0,) * perception.dimensions
+    for side, index in enumerate((perception, action)):
+        for key in landmarks:
+            vector = index.vectors[key]
+            coord = zeros + vector if side else vector + zeros
+            yield {"name": f"{side}/{key}", "coord": coord, "value": 0.0}
 
 
 def with_credit(
@@ -112,17 +137,10 @@ def with_credit(
     action_w0 = math.exp((action_cosine - root) / temperature)
     if not w0 or not action_w0:
         raise ValueError("temperature is too small for this neutral cosine")
-    zeros = (0.0,) * perception.dimensions
-    anchors = []
-    for side, index in enumerate((perception, action)):
-        for key in landmarks:
-            vector = index.vectors[key]
-            coord = zeros + vector if side else vector + zeros
-            anchors.append({"name": f"{side}/{key}", "coord": coord, "value": 0.0})
     field = build(
         {
             "coordinates": world.vectors,
-            "anchors": anchors,
+            "anchors": list(_anchors(perception, action, landmarks)),
             "tau": temperature / root,
             "w0": w0,
             "precompute": True,
@@ -135,9 +153,64 @@ def with_credit(
         perception,
         action,
         observations,
-        len(landmarks),
+        tuple(landmarks),
         threshold,
         independent,
         action_w0,
     )
     return replace(field, baseline=base, learning=prior.learning, credit=credit)
+
+
+def on_contact(runtime: PersonaRuntime, *items: str) -> PersonaRuntime:
+    """Return the runtime to use for these experiences, before sending them to tick.
+
+    Add only new, indexed, unpinned sources. No truth, outcome or future query is
+    required. Preserve all prior state. When nothing changes return the input.
+    Save credit.landmarks alongside affinity_values and affinity_pending.
+    """
+    field = runtime.config.affinity_field
+    if not field or not field.credit or not field.credit.independent:
+        raise ValueError("first contact requires independent credit")
+    credit = field.credit
+    if any(not isinstance(k, str) or k not in field.coordinates for k in items):
+        raise ValueError("first contact requires indexed items")
+    new = tuple(
+        sorted(set(items) - set(credit.landmarks) - runtime.config.affinities.keys())
+    )
+    if not new:
+        return runtime
+
+    extra = build(
+        {
+            "tau": field.tau,
+            "anchors": list(_anchors(credit.perception, credit.action, new)),
+        }
+    )
+    assert extra is not None and field.kernel_weights is not None
+
+    def merge(old, added):
+        return (
+            old[: credit.split]
+            + added[: len(new)]
+            + old[credit.split :]
+            + added[len(new) :]
+        )
+
+    extended = replace(
+        field,
+        credit=replace(credit, landmarks=credit.landmarks + new),
+        anchors=merge(field.anchors, extra.anchors),
+        kernel_weights={
+            key: merge(field.kernel_weights[key], kernel(vec, extra))
+            for key, vec in field.coordinates.items()
+        },
+    )
+    # Copy the mutable episode, sharing the immutable geometry. Other NPCs keep
+    # their original configuration and histories, including uncommitted evidence.
+    state = deepcopy(runtime, {id(runtime.config): runtime.config})
+    state.config = replace(runtime.config, affinity_field=extended)
+    zeros = {anchor.name: 0.0 for anchor in extra.anchors}
+    state.affinity_values.update(zeros)
+    if state.affinity_pending is not None:
+        state.affinity_pending.update(zeros)
+    return state

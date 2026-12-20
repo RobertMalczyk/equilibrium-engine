@@ -82,9 +82,13 @@ def checked_index(name, descriptions, encode=None):
 
 
 def panel(test=False):
-    groups = TEST if test else ("dev",)
+    return load_panel("test" if test else "dev")
+
+
+def load_panel(name):
+    groups = TEST if name == "test" else (name,)
     cases, descriptions, pairs = catalog(groups)
-    index = checked_index("test" if test else "dev", descriptions)
+    index = checked_index(name, descriptions)
 
     def remap(texts):
         return SemanticIndex(
@@ -117,10 +121,10 @@ def indirect(encode=None):
 
 
 def audit(embed=False, extra=False):
-    _, all_texts, _ = catalog(("dev", *TEST))
+    _, all_texts, _ = catalog(("dev", *TEST, "island"))
     print(len(all_texts), "distinct descriptions")
     encode = local_encoder() if embed else None
-    for name, groups in (("dev", ("dev",)), ("test", TEST)):
+    for name, groups in (("dev", ("dev",)), ("test", TEST), ("island", ("island",))):
         checked_index(name, catalog(groups)[1], encode)
     if extra:
         indirect(encode)

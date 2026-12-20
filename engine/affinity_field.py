@@ -202,7 +202,7 @@ def build(
     if raw.get("precompute"):
         # A dense semantic vector can be hundreds of components long. Only the
         # scalar ratings change during play, so compute the geometry at startup.
-        weights = {k: _kernel(v, field) for k, v in coordinates.items()}
+        weights = {k: kernel(v, field) for k, v in coordinates.items()}
         field = replace(field, kernel_weights=weights)
         field = replace(field, baseline={k: resolve(k, field) for k in coordinates})
     if "baseline" in raw:
@@ -227,7 +227,8 @@ def build(
     return field
 
 
-def _kernel(x: Vector, field: AffinityField) -> tuple[float, ...]:
+def kernel(x: Vector, field: AffinityField) -> tuple[float, ...]:
+    """Raw weights for a unit query, also used to extend a cached field."""
     weights = []
     for anchor in field.anchors:
         cos = sum(p * q for p, q in zip(x, anchor.coord))
@@ -249,7 +250,7 @@ def explain(
     weights = (
         field.kernel_weights[entity]
         if field.kernel_weights is not None
-        else _kernel(x, field)
+        else kernel(x, field)
     )
     return [
         (a.name, w, a.value if values is None else values[a.name])

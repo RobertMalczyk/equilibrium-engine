@@ -1,0 +1,111 @@
+- source: ["A coarse pumice rasp from the island quarry", "File a nervous ram's hoof during the fort's noon salute"]
+  object_probe: ["A rough slab of the local volcanic pumice", "Smooth the surface of a painted cedar panel"]
+  action_probe: ["A narrow gangway between the quay and a packet ship", "Lead a timid mare aboard as the cannons fire"]
+  far: ["A bowl of dried figs on the pantry shelf", "Soak the fruit overnight for a breakfast pudding"]
+  object_evidence: "Chunks of pumice broke free and scored deep grooves in the hoof."
+  action_evidence: "At the first cannon blast the ram bolted, dragging me across the yard."
+
+- source: ["An earthen pot of seal balm with yellow streaks", "Dress sores on the island flock using one swab throughout"]
+  object_probe: ["A crock of seal fat ointment marbled with yellow", "Rub a little into my chapped hands before rowing"]
+  action_probe: ["A tray of cut pears and ripe blackberries", "Wipe every piece of fruit with the same rag"]
+  far: ["A slate marker beside the western cliff trail", "Carve the distance to the village into its face"]
+  object_evidence: "The yellow lumps smelled of rotten blubber and raised an angry rash on my wrist."
+  action_evidence: "By the last ewe I could see pus from earlier dressings streaked across her clean fleece."
+
+- source: ["A padded belly sling hung from rusty hooks", "Lift an injured island pony by working two winches alone"]
+  object_probe: ["A pair of iron hooks freckled with rust", "Suspend a full soup kettle over the campfire"]
+  action_probe: ["A stone lintel suspended between two scaffold towers", "Raise both ends myself by walking between separate cranks"]
+  far: ["An embroidered cap with a border of daisies", "Choose a matching ribbon for the spring dance"]
+  object_evidence: "One corroded hook snapped at the bend and the padding dropped onto the straw."
+  action_evidence: "While I wound up the front end, the unattended rear drum unwound and the pony slid backward."
+
+- source: ["A feeding funnel with a scalloped shell spout", "Give a weak calf warm milk among the island's hungry calves"]
+  object_probe: ["A drinking cup edged with ridged seashell", "Sip cold water at the end of a hike"]
+  action_probe: ["A thick biscuit from the kennel keeper's pocket", "Offer it to a small terrier amid ravenous mastiffs"]
+  far: ["A broken mosaic depicting a pair of swallows", "Fit the missing wings with blue ceramic pieces"]
+  object_evidence: "A razor edge on the shell nicked the calf's lip and blood trickled down its chin."
+  action_evidence: "Two larger calves shouldered the weak one aside and drank the entire ration."
+
+- source: ["A blue beacon lens with bubbles in the glass", "Warn visiting warships in the local fishermen's private code"]
+  object_probe: ["A bubbly blue glass disk in a surveyor's scope", "Study the distant outline of a mountain pass"]
+  action_probe: ["A parchment requisition for the foreign quartermaster", "Write the supply list in our guild's customary shorthand"]
+  far: ["A copper skillet with a long wooden handle", "Fry a batch of onions for supper"]
+  object_evidence: "Each bubble scattered a little halo of light and the beam dissolved into a blur."
+  action_evidence: "The flagship replied that none of her officers could decipher our village signals."
+
+- source: ["A pine signal mast riddled with tiny beetle holes", "Climb to replace the storm pennant without a safety line"]
+  object_probe: ["A length of pine peppered with insect tunnels", "Prop up the roof of a crowded market booth"]
+  action_probe: ["A steep cliff overlooking an abandoned marble pit", "Scale the rock face without tying into a rope"]
+  far: ["A silver spoon stamped with crossed keys", "Compare the maker's mark with the guild register"]
+  object_evidence: "The timber crumbled around a foothold, spilling pale sawdust and live beetles onto the deck."
+  action_evidence: "When my boot slipped I fell the full height of the tower with nothing to catch me."
+
+- source: ["A conch trumpet with a thin spiral wall", "Assign the fog calls to a sentry finishing his second shift"]
+  object_probe: ["A delicate spiral conch from the reef", "Cut a decorative window in the shell for a candle"]
+  action_probe: ["A brick kiln glowing behind an iron grate", "Leave the firing to a potter already awake all night"]
+  far: ["A linen pouch of striped sunflower seeds", "Scatter a handful beneath the orchard trees"]
+  object_evidence: "A crack ran around the paper-thin whorl and the mouthpiece broke away in my hand."
+  action_evidence: "After three silent quarters of an hour I found the watchman fast asleep on his stool."
+
+- source: ["A set of signal flags dyed with red sumac", "Rehearse a distress display without alerting the harbor crews"]
+  object_probe: ["A cream tasseled scarf dyed scarlet with sumac", "Launder it in a basin of white shirts"]
+  action_probe: ["A bronze alarm gong in the monastery courtyard", "Stage a fire drill without warning the residents"]
+  far: ["A fresh wheel of bread with a floury crust", "Hollow out the center to hold a stew"]
+  object_evidence: "Sea spray washed red dye across the white panels until the stripes disappeared."
+  action_evidence: "Three rescue crews abandoned their cargoes and rowed out looking for a wreck."
+
+- source: ["An inherited mantel clock with a bent brass escapement", "Allow the executor to bid at his own estate auction"]
+  object_probe: ["A workshop timer with a crooked brass escapement", "Measure the cooling interval between batches of glass"]
+  action_probe: ["A gilded trophy for the annual archery match", "Let the tournament judge compete for the prize"]
+  far: ["A pile of smooth pebbles beside a ford", "Build a little cairn at the water's edge"]
+  object_evidence: "The crooked brass arm jammed against a tooth and the hands stopped before noon."
+  action_evidence: "The executor ignored two higher offers and brought the hammer down on his own low bid."
+
+- source: ["A boundary plan drawn on puckered rawhide", "Split the family orchard equally without reserving a shared path"]
+  object_probe: ["A coastal chart on a wrinkled skin of rawhide", "Estimate the distance between two offshore reefs"]
+  action_probe: ["A long warehouse with a single street entrance", "Partition the rooms among tenants without leaving a common passage"]
+  far: ["A small wicker basket of green olives", "Cure the olives in brine for the autumn feast"]
+  object_evidence: "The grid squares narrowed along the folds where the hide had shrunk, distorting every plot."
+  action_evidence: "The younger heirs stood at the new fence with no way to reach their trees except across their brother's land."
+
+- source: ["Twelve inherited cheeses with bulging wax rinds", "Give each sibling three wheels without comparing their sizes"]
+  object_probe: ["A round of cellar cheese in a swollen wax shell", "Cut a wedge for the inn's evening board"]
+  action_probe: ["A yard of logs ranging from saplings to massive trunks", "Pay each woodcutter with an equal count regardless of weight"]
+  far: ["A faded silk streamer on a rooftop shrine", "Tie a prayer knot for a safe voyage"]
+  object_evidence: "The taut rind burst open and foul brown liquid spilled over the table."
+  action_evidence: "My sister's three small rounds together weighed less than a single wheel from my brother's share."
+
+- source: ["A family miniature beneath a scratched rock crystal cover", "Decide the eldest heir's claim by open vote in his presence"]
+  object_probe: ["A scuffed rock crystal pane in a jeweler's loupe", "Inspect a tiny inscription on a wedding ring"]
+  action_probe: ["A petition seeking the removal of a mine foreman", "Call for raised hands while the foreman watches his workers"]
+  far: ["A rack of freshly washed pottery bowls", "Set the dishes in the sun to dry"]
+  object_evidence: "Deep scratches caught the window light and hid the sitter's face behind a bright haze."
+  action_evidence: "The eldest raised a fist behind his sisters and every hand opposed to his claim went down."
+
+- source: ["Bundles of tarred flax with powdery gray centers", "Hire caulkers by the day with no deadline for the hull"]
+  object_probe: ["A hank of gray-flecked flax beneath black tar", "Twist the fibers into a rope for hauling grain"]
+  action_probe: ["A row of worn steps at the temple gate", "Offer stonecutters daily wages for as long as repairs take"]
+  far: ["A jar of wild honey from the high meadows", "Sweeten a jug of lemonade for the dancers"]
+  object_evidence: "The gray cores disintegrated into dust under the mallet, leaving empty seams between the boards."
+  action_evidence: "I overheard both men agree to stretch the job another week for seven extra days of pay."
+
+- source: ["A curved oak rib with a knot near the bend", "Steam a boat frame over coals inside a tightly shuttered shed"]
+  object_probe: ["An oak plank with a prominent central knot", "Lay a footbridge across a narrow creek"]
+  action_probe: ["A charcoal brazier in a cabin with one window", "Keep a fire going all night with every vent closed"]
+  far: ["A small flock of geese on the village green", "Herd the birds toward the millpond at dusk"]
+  object_evidence: "The oak split straight across the knot as the curve tightened."
+  action_evidence: "Smoke filled the closed workshop and I staggered outside coughing with streaming eyes."
+
+- source: ["A roll of sailcloth woven with loose stripes", "Measure adjoining sail panels with rulers from two different ports"]
+  object_probe: ["A striped canvas sheet with gaps in the weave", "Stretch an awning above the fishmonger's stall"]
+  action_probe: ["A pair of matching silver candlesticks for a wedding", "Size each stem using a different kingdom's standard foot"]
+  far: ["A crate of purple plums from an upland farm", "Press the fruit into juice for the harvest feast"]
+  object_evidence: "The slack threads unraveled in ribbons along each stripe, opening long slits in the canvas."
+  action_evidence: "The panels came out uneven and the two foot marks fell an inch apart when I aligned the rulers."
+
+- source: ["A box of square bronze nails with thin heads", "Fasten the hull planks with spare nails between my lips"]
+  object_probe: ["A handful of bronze tacks with wafer-thin caps", "Pin a leather cover onto a wooden stool"]
+  action_probe: ["A string of tiny glass beads in several colors", "Hold the loose beads in my mouth while threading a bracelet"]
+  far: ["A wide patch of lavender beside the dovecote", "Count the bees visiting each flowering stalk"]
+  object_evidence: "The flattened bronze heads sheared off at the first firm blows, leaving bare shanks in the planking."
+  action_evidence: "A sudden sneeze sent one of the spares down my throat and left me gagging."
