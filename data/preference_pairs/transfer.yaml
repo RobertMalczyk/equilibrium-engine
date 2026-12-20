@@ -1,0 +1,95 @@
+- a: 'I draw the two forks in the road for a lost traveler with my stick.'
+  b: 'I walk with the lost traveler to the second fork and ask about the journey.'
+  votes: 'BABAABA'
+
+- a: 'I decline the silver and show the lost rider where the road skirts the flooded marsh.'
+  b: 'I accept silver to guide a lost rider through the marsh despite the rising water.'
+  votes: 'ABAAAAA'
+
+- a: 'I point out the blue sign of the inn a lost sailor is looking for.'
+  b: 'I ask a passing carter to give the lost sailor directions to the inn across the square.'
+  votes: 'AAAAAAA'
+
+- a: 'I turn down a lost guest who snaps his fingers at me for a guide.'
+  b: 'I lead the lost guest to the hall after he snaps his fingers at me.'
+  votes: 'BAAAABB'
+
+- a: 'I show a lost peddler the footpath around the guard post at his request.'
+  b: 'I direct the lost peddler to the guards despite his request to avoid them.'
+  votes: 'ABBBABB'
+
+- a: 'I ask a lost ferryman for a free crossing in exchange for directions to the landing.'
+  b: 'I give the lost ferryman directions to the landing and ask for news from upriver.'
+  votes: 'BBBBABA'
+
+- a: 'I repeat a rumor about a visiting singer to the others at supper.'
+  b: 'I wait for the innkeeper to confirm the visit before mentioning the singer at supper.'
+  votes: 'ABAABBB'
+
+- a: 'I keep quiet about a secret engagement when a cousin offers me a purse for the names.'
+  b: 'I tell the cousin about the secret engagement in exchange for the purse.'
+  votes: 'AAAABAB'
+
+- a: 'I take the news of the new ferry hours from stall to stall myself.'
+  b: 'I give the new ferry hours to the market crier for the noon announcement.'
+  votes: 'ABABBBA'
+
+- a: 'I tell a guard in private who warned me about the missing keys.'
+  b: 'I report the missing keys to the guard and keep my informant anonymous.'
+  votes: 'BAABBAB'
+
+- a: 'I let curious diners pass around a sealed family letter while the addressee sits at the next table.'
+  b: 'I take the sealed family letter straight to the addressee at the next table.'
+  votes: 'BBBBBBB'
+
+- a: 'I announce the arrival of the wool buyers before the guild elder can claim the news.'
+  b: 'I offer the guild elder the news about the wool buyers in return for a private introduction.'
+  votes: 'ABAAABB'
+
+- a: 'I join the bridge crew for a morning of sorting pegs by size.'
+  b: 'I join the same bridge crew to learn how to fit an arch.'
+  votes: 'BBBBAAB'
+
+- a: 'I pass up double wages on the tower crew until someone replaces the split plank.'
+  b: 'I take a place on the tower crew for double wages despite the split scaffold plank.'
+  votes: 'AABAAAA'
+
+- a: 'I agree to lead the new wall crew and answer for the daily stone count.'
+  b: 'I join the wall crew as a stone setter and leave the count to someone else.'
+  votes: 'BABABBA'
+
+- a: 'I decline a place on the barn crew after the foreman calls me a spare pair of hands.'
+  b: 'I take the place on the barn crew and ask the foreman where to start.'
+  votes: 'BBBAABB'
+
+- a: 'I join the roofing crew on terms that pay me in coin each evening.'
+  b: 'I join the roofing crew on a stranger''s promise to pay the same wages after harvest.'
+  votes: 'AAAAAAA'
+
+- a: 'I sign on with the gatehouse crew for a month of steady work and board.'
+  b: 'I offer the gatehouse crew one day of work at a higher daily rate without board.'
+  votes: 'BABBAAB'
+
+- a: 'I carry the festival relic at the head of the procession in full view of the crowd.'
+  b: 'I wrap the festival relic in linen behind the screen before the procession.'
+  votes: 'AAAABBB'
+
+- a: 'I leave the relic in its festival case when a pilgrim offers payment to touch it in private.'
+  b: 'I accept the payment and lift the relic from its festival case for the pilgrim.'
+  votes: 'AABAAAB'
+
+- a: 'I hold the relic steady on the festival cart while the drummer tries a new marching tune.'
+  b: 'I carry the relic beside the drummer and try to match the new festival tune.'
+  votes: 'BABBAAB'
+
+- a: 'I take the relic down the festival steps by the strap that has nearly torn through.'
+  b: 'I support the relic from underneath on the festival steps because the strap has nearly torn through.'
+  votes: 'BBBBBBB'
+
+- a: 'I ask the priest to show me how to fasten the relic inside the festival shrine.'
+  b: 'I follow the marks on the festival shrine and fasten the relic myself.'
+  votes: 'ABABBBA'
+
+- a: 'I keep the relic in my hands and ask the guard to clear a path through the festival crowd.'
+  b: 'I hand the relic to a guard offering to carry it through the festival crowd.'
+  votes: 'BABAAAA'

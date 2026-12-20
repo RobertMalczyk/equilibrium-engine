@@ -55,3 +55,27 @@ sample of people. Do not count individual votes as independent experiments.
   simulated outcomes through the existing tick. Use the previous trajectory
   experiment's learning parameters. No training vote enters live memory
   as a reward. No claim about human behavior follows from this benchmark.
+
+## Second freeze, after seeing the first test
+
+The original test is now a regression fixture. In response to the poor
+personalization result there, we added an alternative representation of the
+same actions. Independent AI sessions saw paired descriptions with opaque IDs
+and no votes, persona information or predictions. One rewrote the training
+pairs, a second rewrote the other splits. The instruction was to state in plain
+English what the actor undertakes, the immediate stakes and social context,
+removing topic-specific details where possible. These are stored in
+`*.views.json`. Both sides of the choice were visible to the writer. Use a
+fixed prebuilt description for each action during the game.
+
+Use the **same** estimator, search grid, validation criterion, control models
+and held profiles as before. Fit only on the rewritten training set, choose
+parameters only on rewritten validation. Keep the original frozen model.
+A fresh fourth writing session supplied `transfer.yaml`, 24 new pairs in four
+domains (six each, in order: helping someone find their way, news and secrets,
+construction work, festival relics). This second test measures both models
+on the same labels. The primary metric remains Brier on Branic and Halgrim
+(48 votes). Compare personalized versus shared within each representation,
+and compare the representations for personalized inference. The initial test
+and supplemental transfer test share profiles, so they cannot establish
+out-of-sample generality across arbitrary personalities.

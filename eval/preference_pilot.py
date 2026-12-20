@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import math
 from pathlib import Path
@@ -16,12 +17,16 @@ from experiment.preference_data import (
     KNOWN,
     PROFILES,
     ROOT,
+    VIEW_FIT,
     read_split,
     traits,
 )
 
 REPORT = Path(__file__).with_name("preference_results.json")
-DOMAINS = ("boat", "animals", "performance", "wine")
+DOMAINS = {
+    "test": ("boat", "animals", "performance", "wine"),
+    "transfer": ("directions", "secrets", "construction", "relics"),
+}
 
 
 def runtime(bank, world, model, name, values=None):
@@ -81,10 +86,12 @@ def stats(rows):
     return {"n": len(rows), "methods": measures}
 
 
-def evaluate():
-    fit = json.loads(FIT.read_text(encoding="utf-8"))
-    bank, training, votes = read_split("train", KNOWN)
-    world, pairs, labels = read_split("test", PROFILES)
+def evaluate(split="test", views=False):
+    domains = DOMAINS[split]
+    path = VIEW_FIT if views else FIT
+    fit = json.loads(path.read_text(encoding="utf-8"))
+    bank, training, votes = read_split("train", KNOWN, views)
+    world, pairs, labels = read_split(split, PROFILES, views)
     if set(world.vectors) & set(bank.vectors):
         raise ValueError("training and test must be disjoint")
     close = nearest(bank, training, votes, world, pairs)
@@ -113,7 +120,7 @@ def evaluate():
                     "pair": i + 1,
                     "a": a,
                     "b": b,
-                    "domain": DOMAINS[i // 5],
+                    "domain": domains[i // (len(pairs) // len(domains))],
                     "profile": name,
                     "sign": labels[i][j],
                     "margins": {k: round(v, 10) for k, v in methods.items()},
@@ -131,7 +138,7 @@ def evaluate():
         "held": stats(held),
         "known": stats(known),
         "held_domains": {
-            d: stats([r for r in held if r["domain"] == d]) for d in DOMAINS
+            d: stats([r for r in held if r["domain"] == d]) for d in domains
         },
         "profiles": {
             p: stats([r for r in rows if r["profile"] == p]) for p in PROFILES
@@ -155,9 +162,8 @@ def evaluate():
     }
 
 
-if __name__ == "__main__":
-    result = evaluate()
-    REPORT.write_text(
+def save_and_print(result, output):
+    output.write_text(
         json.dumps(result, indent=2, allow_nan=False) + "\n",
         encoding="utf-8",
         newline="\n",
@@ -166,3 +172,19 @@ if __name__ == "__main__":
         print(group, result[group])
     for name, row in result["held_domains"].items():
         print(name, row["methods"]["shared"], row["methods"]["personal"])
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--transfer", action="store_true", help="compare both encodings on fresh scenes"
+    )
+    if parser.parse_args().transfer:
+        for use_views, label in ((False, "original"), (True, "views")):
+            print("Transfer:", label)
+            save_and_print(
+                evaluate("transfer", use_views),
+                REPORT.with_name(f"preference_transfer_{label}.json"),
+            )
+    else:
+        save_and_print(evaluate(), REPORT)

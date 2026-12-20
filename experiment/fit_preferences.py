@@ -2,12 +2,21 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import math
 
 import numpy as np
 
-from experiment.preference_data import FIT, KNOWN, ROOT, TRAITS, read_split, traits
+from experiment.preference_data import (
+    FIT,
+    KNOWN,
+    ROOT,
+    TRAITS,
+    VIEW_FIT,
+    read_split,
+    traits,
+)
 
 TAUS = (0.035, 0.07, 0.14)
 PENALTIES = (0.01, 0.1, 1.0)
@@ -71,9 +80,9 @@ def export(bank, tau, penalty, slope_penalty, base, slopes, mean, loss, learning
     }
 
 
-def fit():
-    bank, pairs, votes = read_split("train", KNOWN)
-    valid, checks, check_votes = read_split("validation", KNOWN)
+def fit(views=False):
+    bank, pairs, votes = read_split("train", KNOWN, views)
+    valid, checks, check_votes = read_split("validation", KNOWN, views)
     if set(bank.vectors) & set(valid.vectors):
         raise ValueError("overlapping partitions")
     learning = json.loads(
@@ -120,8 +129,12 @@ def fit():
 
 
 if __name__ == "__main__":
-    result = fit()
-    FIT.write_text(
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--views", action="store_true")
+    args = parser.parse_args()
+    result = fit(args.views)
+    output = VIEW_FIT if args.views else FIT
+    output.write_text(
         json.dumps(result, indent=2, allow_nan=False) + "\n",
         encoding="utf-8",
         newline="\n",
