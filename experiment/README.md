@@ -1,5 +1,8 @@
 # Affinity embedding-geometry gate
 
+To compile a field from local ratings or rerun the gate without an API key,
+see [Building the object field offline](../docs/affinity_build.md).
+
 A cheap (~1–2h, fractions of a cent) **go/no-go** feasibility check to run **before** building any
 affinity auto-fill pipeline. Full rationale: `docs/affinity_auto_fill_findings.md` §4.
 

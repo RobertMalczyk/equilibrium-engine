@@ -1,6 +1,7 @@
 # Affinity auto-fill — findings & rulings (2026-07-02)
 
-> Status: analysis / decision record, no code yet. Captures two `fable`-model verification passes plus
+> Historical analysis. See [live learning](live_affinity.md) for the implemented update and
+> [offline compilation](affinity_build.md) for the data path. Captures two `fable`-model verification passes plus
 > a repo verification, all on the question: **can the affinity field be filled automatically instead of
 > hand-authored, and can it adapt in realtime from play?** Design of record for the field itself:
 > `docs/diagrams/affinity_field.md` (+ the private `Ideas/affinity_field_unification.md`).

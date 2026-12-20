@@ -38,7 +38,6 @@ from pathlib import Path
 
 import numpy as np
 import yaml
-from scipy.stats import spearmanr
 
 HERE = Path(__file__).resolve().parent
 CACHE_DIR = HERE / ".cache"
@@ -52,15 +51,26 @@ PRIMARY = MODELS[0]
 #               fed through the identical LOO blend. Tests whether an affect-structured geometry
 #               interpolates valence where topical embeddings bled. Offline + cached => L-safe.
 SOURCE = "embed"
-AFFECT_MODEL = "gpt-4o-mini"  # LLM used for --source affect (swap for gpt-4o / a Claude model)
+AFFECT_MODEL = (
+    "gpt-4o-mini"  # LLM used for --source affect (swap for gpt-4o / a Claude model)
+)
 
 # Appraisal axes for --source affect. Deliberately NOT a single "valence/good-bad" axis (that would
 # make the blend trivial): valence must EMERGE from the geometry. Two negative-loading, two positive.
 AXES = [
-    ("threat", "how physically dangerous or harmful this is to a person (0 harmless, 1 lethal)"),
-    ("disgust", "how revolting or contaminating it is (0 not at all, 1 utterly revolting)"),
+    (
+        "threat",
+        "how physically dangerous or harmful this is to a person (0 harmless, 1 lethal)",
+    ),
+    (
+        "disgust",
+        "how revolting or contaminating it is (0 not at all, 1 utterly revolting)",
+    ),
     ("care", "how much it nurtures, protects, or loves (0 none, 1 deeply nurturing)"),
-    ("delight", "how much sensory, aesthetic, or spiritual pleasure it brings (0 none, 1 sublime)"),
+    (
+        "delight",
+        "how much sensory, aesthetic, or spiritual pleasure it brings (0 none, 1 sublime)",
+    ),
 ]
 
 # Which text to embed (only for --source embed): "plain" (object-focused `text`) or "rich"
@@ -112,7 +122,9 @@ def embed(entities: list[dict], model: str) -> np.ndarray:
     cache = json.loads(cache_path.read_text()) if cache_path.is_file() else {}
 
     field = "text_rich" if VARIANT == "rich" else "text"
-    texts = [f"{e['name'].replace('_', ' ')}: {e.get(field) or e['text']}" for e in entities]
+    texts = [
+        f"{e['name'].replace('_', ' ')}: {e.get(field) or e['text']}" for e in entities
+    ]
     missing = [t for t in texts if t not in cache]
     if missing:
         from openai import OpenAI
@@ -141,7 +153,9 @@ def affect_coords(entities: list[dict], model: str) -> np.ndarray:
     """
     CACHE_DIR.mkdir(exist_ok=True)
     cache_path = CACHE_DIR / f"affect_{model}.json"
-    cache = json.loads(cache_path.read_text()) if cache_path.is_file() else {}  # {name: [axes]}
+    cache = (
+        json.loads(cache_path.read_text()) if cache_path.is_file() else {}
+    )  # {name: [axes]}
 
     axis_keys = [name for name, _ in AXES]
     missing = [e for e in entities if e["name"] not in cache]
@@ -149,14 +163,16 @@ def affect_coords(entities: list[dict], model: str) -> np.ndarray:
         from openai import OpenAI
 
         if not os.environ.get("OPENAI_API_KEY"):
-            sys.exit("OPENAI_API_KEY not set. Put it in ./.env (OPENAI_API_KEY=sk-...) and rerun.")
+            sys.exit(
+                "OPENAI_API_KEY not set. Put it in ./.env (OPENAI_API_KEY=sk-...) and rerun."
+            )
         axis_lines = "\n".join(f"  - {name}: {desc}" for name, desc in AXES)
         sys_prompt = (
             "You rate entities on affective appraisal axes. For each entity, judge ONLY from its "
             "description, on these axes, each a float in [0,1]:\n" + axis_lines + "\n"
             "Do NOT output an overall good/bad or like/dislike score -- only these axes.\n"
             "Return a JSON object whose KEYS are the exact id tokens shown before the pipe '|' "
-            f"(e.g. \"gold_coin\"), each mapping to an object with exactly the keys {axis_keys}. "
+            f'(e.g. "gold_coin"), each mapping to an object with exactly the keys {axis_keys}. '
             "Include every id. No commentary."
         )
         listing = "\n".join(f"- {e['name']} | {e['text']}" for e in missing)
@@ -171,8 +187,11 @@ def affect_coords(entities: list[dict], model: str) -> np.ndarray:
             ],
         )
         rated = json.loads(resp.choices[0].message.content)
+
         # robust match: the model may echo the id with spaces or different case.
-        norm = lambda s: str(s).strip().lower().replace(" ", "_")
+        def norm(s):
+            return str(s).strip().lower().replace(" ", "_")
+
         by_norm = {norm(k): v for k, v in rated.items()}
         unresolved = []
         for e in missing:
@@ -183,20 +202,23 @@ def affect_coords(entities: list[dict], model: str) -> np.ndarray:
             cache[e["name"]] = [float(obj[k]) for k in axis_keys]
         cache_path.write_text(json.dumps(cache))
         if unresolved:
-            sys.exit(f"affect: LLM did not return valid axes for {len(unresolved)}: {unresolved[:8]}")
+            sys.exit(
+                f"affect: LLM did not return valid axes for {len(unresolved)}: {unresolved[:8]}"
+            )
 
     vecs = np.array([cache[e["name"]] for e in entities], dtype=float)
     return _unit_rows(vecs)
 
 
 def coordinates(entities: list[dict], model: str, source: str) -> np.ndarray:
-    return affect_coords(entities, model) if source == "affect" else embed(entities, model)
+    return (
+        affect_coords(entities, model) if source == "affect" else embed(entities, model)
+    )
 
 
 # --- the field's blend, vectorized -------------------------------------------
 def loo_predict(cos: np.ndarray, val: np.ndarray, tau: float, w0: float) -> np.ndarray:
     """Leave-one-out valence prediction for every entity, using all others as anchors."""
-    n = len(val)
     w = np.exp((cos - 1.0) / tau)
     np.fill_diagonal(w, 0.0)  # hold out self
     num = w @ val
@@ -229,10 +251,22 @@ def sign_accuracy(pred: np.ndarray, val: np.ndarray) -> float:
 
 # --- metrics -----------------------------------------------------------------
 def analyze(model: str, entities: list[dict]) -> dict:
-    val = np.array([e["valence"] for e in entities], dtype=float)
-    names = [e["name"] for e in entities]
+    from scipy.stats import spearmanr
+
     vecs = coordinates(entities, model, SOURCE)
     cos = np.clip(vecs @ vecs.T, -1.0, 1.0)
+    result = analyze_geometry(model, entities, cos)
+    # Spearman is an extra report diagnostic. The offline gate needs only NumPy.
+    val = np.array([e["valence"] for e in entities], dtype=float)
+    iu = np.triu_indices(len(val), k=1)
+    rho, _ = spearmanr(cos[iu], np.outer(val, val)[iu])
+    return {**result, "spearman": float(rho)}
+
+
+def analyze_geometry(model: str, entities: list[dict], cos: np.ndarray) -> dict:
+    """Run the pre-registered checks on supplied geometry, with no credential or API access."""
+    val = np.array([e["valence"] for e in entities], dtype=float)
+    names = [e["name"] for e in entities]
 
     tau, w0, pred = best_fit(cos, val)
     real_rmse = rmse(pred, val)
@@ -256,7 +290,9 @@ def analyze(model: str, entities: list[dict]) -> dict:
     for i in idx_sign:
         order = np.argsort(-cos[i])
         neigh = [j for j in order if j != i][:KNN_K]
-        same = [np.sign(val[j]) == np.sign(val[i]) for j in neigh if abs(val[j]) >= SIGN_MIN]
+        same = [
+            np.sign(val[j]) == np.sign(val[i]) for j in neigh if abs(val[j]) >= SIGN_MIN
+        ]
         if same:
             purity.append(np.mean(same))
     knn_purity = float(np.mean(purity)) if purity else float("nan")
@@ -281,33 +317,51 @@ def analyze(model: str, entities: list[dict]) -> dict:
             {
                 "pair": pid,
                 "cos": c,
-                "a": names[a], "va": float(val[a]), "pa": float(pred[a]),
-                "b": names[b], "vb": float(val[b]), "pb": float(pred[b]),
+                "a": names[a],
+                "va": float(val[a]),
+                "pa": float(pred[a]),
+                "b": names[b],
+                "vb": float(val[b]),
+                "pb": float(pred[b]),
                 "miscaptured": bool(wrong),
             }
         )
     adv_miscap = miscap / len(adv_rows) if adv_rows else float("nan")
 
-    # Spearman(cosine_ij, v_i*v_j) over the upper triangle.
-    iu = np.triu_indices(len(val), k=1)
-    prod = np.outer(val, val)[iu]
-    rho, _ = spearmanr(cos[iu], prod)
-
     return {
-        "model": model, "n": len(val), "tau": tau, "w0": w0,
-        "real_rmse": real_rmse, "const_rmse": const_rmse, "shuffled_rmse": shuf_rmse,
-        "beat_shuffled": beat, "sign_acc": sacc, "knn_purity": knn_purity,
-        "adv_miscap": adv_miscap, "spearman": float(rho), "adv_rows": adv_rows,
+        "model": model,
+        "n": len(val),
+        "tau": tau,
+        "w0": w0,
+        "real_rmse": real_rmse,
+        "const_rmse": const_rmse,
+        "shuffled_rmse": shuf_rmse,
+        "beat_shuffled": beat,
+        "sign_acc": sacc,
+        "knn_purity": knn_purity,
+        "adv_miscap": adv_miscap,
+        "adv_rows": adv_rows,
     }
 
 
 def go_nogo(r: dict) -> tuple[bool, list[str]]:
     checks = [
-        (r["sign_acc"] >= GO_SIGN_ACC, f"sign_acc {r['sign_acc']:.2f} >= {GO_SIGN_ACC}"),
-        (r["beat_shuffled"] >= GO_RMSE_BEAT, f"beat_shuffled {r['beat_shuffled']:.1%} >= {GO_RMSE_BEAT:.0%}"),
-        (r["adv_miscap"] <= GO_ADV_MISCAP, f"adv_miscap {r['adv_miscap']:.1%} <= {GO_ADV_MISCAP:.0%}"),
+        (
+            r["sign_acc"] >= GO_SIGN_ACC,
+            f"sign_acc {r['sign_acc']:.2f} >= {GO_SIGN_ACC}",
+        ),
+        (
+            r["beat_shuffled"] >= GO_RMSE_BEAT,
+            f"beat_shuffled {r['beat_shuffled']:.1%} >= {GO_RMSE_BEAT:.0%}",
+        ),
+        (
+            r["adv_miscap"] <= GO_ADV_MISCAP,
+            f"adv_miscap {r['adv_miscap']:.1%} <= {GO_ADV_MISCAP:.0%}",
+        ),
     ]
-    return all(c for c, _ in checks), [f"{'PASS' if c else 'FAIL'}  {m}" for c, m in checks]
+    return all(c for c, _ in checks), [
+        f"{'PASS' if c else 'FAIL'}  {m}" for c, m in checks
+    ]
 
 
 def render(results: list[dict]) -> str:
@@ -317,24 +371,34 @@ def render(results: list[dict]) -> str:
     ok, checks = go_nogo(prim)
     L += [f"**Verdict (primary = `{PRIMARY}`): {'GO' if ok else 'NO-GO'}**", ""]
     L += ["Pre-registered checks:"] + [f"- {c}" for c in checks] + [""]
-    L += ["| model | tau | w0 | RMSE | const | shuffled | beat | sign_acc | kNN | adv_miscap | spearman |",
-          "|---|---|---|---|---|---|---|---|---|---|---|"]
+    L += [
+        "| model | tau | w0 | RMSE | const | shuffled | beat | sign_acc | kNN | adv_miscap | spearman |",
+        "|---|---|---|---|---|---|---|---|---|---|---|",
+    ]
     for r in results:
         L.append(
             f"| {r['model']} | {r['tau']} | {r['w0']} | {r['real_rmse']:.3f} | "
             f"{r['const_rmse']:.3f} | {r['shuffled_rmse']:.3f} | {r['beat_shuffled']:.1%} | "
             f"{r['sign_acc']:.2f} | {r['knn_purity']:.2f} | {r['adv_miscap']:.1%} | {r['spearman']:.2f} |"
         )
-    L += ["", f"## Adversarial pairs ({PRIMARY})", "",
-          "| pair | cos | a (val→pred) | b (val→pred) | mis-captured |",
-          "|---|---|---|---|---|"]
+    L += [
+        "",
+        f"## Adversarial pairs ({PRIMARY})",
+        "",
+        "| pair | cos | a (val→pred) | b (val→pred) | mis-captured |",
+        "|---|---|---|---|---|",
+    ]
     for row in prim["adv_rows"]:
         L.append(
             f"| {row['pair']} | {row['cos']:.2f} | {row['a']} ({row['va']:+.1f}→{row['pa']:+.2f}) | "
             f"{row['b']} ({row['vb']:+.1f}→{row['pb']:+.2f}) | {'YES' if row['miscaptured'] else 'no'} |"
         )
-    L += ["", "_Mis-captured = the blend predicts the wrong sign for at least one member "
-          "(the geometry placed opposite-valence twins too close)._", ""]
+    L += [
+        "",
+        "_Mis-captured = the blend predicts the wrong sign for at least one member "
+        "(the geometry placed opposite-valence twins too close)._",
+        "",
+    ]
     return "\n".join(L)
 
 
@@ -365,7 +429,9 @@ def main() -> None:
     print(out)
     ok, _ = go_nogo(next(r for r in results if r["model"] == PRIMARY))
     tag = "affect-coords" if SOURCE == "affect" else f"embed/{VARIANT}"
-    print(f"\n==> {'GO' if ok else 'NO-GO'} (source={tag}, written to experiment/{outfile.name})")
+    print(
+        f"\n==> {'GO' if ok else 'NO-GO'} (source={tag}, written to experiment/{outfile.name})"
+    )
 
 
 if __name__ == "__main__":
