@@ -1,5 +1,7 @@
 # Uczenie z odpowiedzi na scenariusze
 
+**Odłożone przed treningiem.** Ten protokół dotyczy późniejszego strojenia odczytu po doświadczeniach. Priorytetem jest teraz [uczenie pola przed pierwszym doświadczeniem](../human/README.md). Podział i kryteria poniżej dotyczą wyłącznie odłożonego eksperymentu.
+
 Protokół ustalony przed dopasowaniem. Punktem odniesienia jest 4e7c19c z trzema cechami i skalą 0,05. Cel gry to mniej przypadkowych odmów po wielu doświadczeniach przy utrzymaniu użytecznej generalizacji i miejsca na pomyłkę. Uczymy wspólną regułę odczytu. Nie dopasowujemy odpowiedzi do konkretnych postaci, scen ani słów.
 
 - Trening na 100 scenach (valley, dunes, metro, harbor, rail), walidacja na 40 (reef, glacier), test na 40 wcześniejszych (matched, border) i 20 nowych (orbit). Pięć profili do uczenia i walidacji. Osobno sprawdzamy Branica i Halgrima oraz całą siódemkę na teście. Dawne światy były wykorzystywane we wcześniejszych badaniach. Tylko orbit jest nowy dla projektu.
