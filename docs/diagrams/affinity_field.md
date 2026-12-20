@@ -3,7 +3,7 @@
 > Spec: §5 (affinity-FIELD subsection — the generalized affinity-table `lookup`), §13 (staging),
 > §14 (the seam). Design of record: `Ideas/affinity_field_unification.md` (private overlay repo).
 > Object reads, first impressions and [optional learning](../live_affinity.md) are implemented.
-> Coordinates can be authored. Objects also support an [offline build](../affinity_build.md).
+> The demo precomputes object and social coordinates using an [offline encoder](../affinity_build.md).
 
 ## Live object memory
 
@@ -27,7 +27,7 @@ When learning is disabled the authored anchor values are used directly.
                           happens at the perception seam and is CACHED here)
                 ┌─────────────────────────────────────────────────────────────┐
                 │  explicit table: entity → value          (today's entries)  │
-                │  coordinates:    entity → x_e ∈ R³  (unit-normalized at     │
+                │  coordinates:    entity → x_e ∈ Rⁿ  (unit-normalized at     │
                 │                  load; zero vector = hard config error)     │
                 │  anchors:        a → (x_a, v_a)   sparse; v_a = scalar for  │
                 │                  objects, sparse (v_trust,v_respect,        │

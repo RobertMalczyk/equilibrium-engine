@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import webbrowser
 from dataclasses import replace
 from functools import lru_cache
@@ -13,9 +12,9 @@ from pathlib import Path
 
 import yaml
 
-from engine import affinity_field
 from engine.runtime import init_runtime
 from engine.schema import RawEvent
+from engine.semantic import load_index
 from engine.simulation import tick
 from engine.yaml_io import load_persona
 
@@ -24,12 +23,19 @@ ITEMS = ("stew", "soup", "bread")
 
 
 @lru_cache(maxsize=1)
+def world():
+    return load_index(ROOT / "data/affinity/world.minilm.json")
+
+
+@lru_cache(maxsize=1)
 def configs():
     params = yaml.safe_load(
         (ROOT / "data/affinity/inn.yaml").read_text(encoding="utf-8")
     )
     cfg = load_persona(
-        ROOT / "data/personas/lutek.yaml", ROOT / "calibration/defaults.yaml", params
+        ROOT / "data/personas/lutek.yaml",
+        ROOT / "calibration/defaults.yaml",
+        world().overlay(params),
     )
     static = replace(cfg, affinity_field=replace(cfg.affinity_field, learning=None))
     wait_ticks = round(params["affinity_field"]["learning"]["half_life"] / cfg.dt)
@@ -53,41 +59,31 @@ def probe(runtime):
 
 
 @lru_cache(maxsize=1)
-def sample_grid():
-    """Precompute diagnostic locations. These are never inserted into the game vocabulary."""
-    field = configs()[0].affinity_field
-    size = 24
-    points = {}
-    for i in range(size + 1):
-        for j in range(size + 1 - i):
-            v = (i, j, size - i - j)
-            norm = math.hypot(*v)
-            points[f"{i},{j}"] = tuple(x / norm for x in v)
-    sample = replace(field, coordinates=points, baseline=None)
-    initial = {k: affinity_field.resolve(k, sample) for k in points}
-    return size, sample, initial
+def catalog_rows():
+    """Retrieve neighbors in the full embedding space. The labels are UI copy only."""
+    index = world()
+    labels = yaml.safe_load(
+        (ROOT / "data/affinity/labels_pl.yaml").read_text(encoding="utf-8")
+    )
+    static = init_runtime(configs()[1])
+    return [
+        {
+            "id": key,
+            "label": labels.get(key, text),
+            "start": static.affinity(key),
+            "similarity": {item: index.similarity(key, item) for item in ITEMS},
+        }
+        for key, text in index.catalog["objects"].items()
+    ]
 
 
 def field_map(runtime):
-    """Evaluate the same engine kernel on mixtures of mushrooms, broth and grain."""
-    size, sample, initial = sample_grid()
-
-    def fractions(coord):
-        return [v / sum(coord) for v in coord[:2]]
-
     return {
-        "size": size,
+        "model": world().model.split("/")[-1],
+        "dimensions": world().dimensions,
         "points": [
-            [
-                *fractions(coord),
-                initial[k],
-                affinity_field.resolve(k, sample, values=runtime.affinity_values),
-            ]
-            for k, coord in sample.coordinates.items()
+            {**row, "current": runtime.affinity(row["id"])} for row in catalog_rows()
         ],
-        "items": {
-            k: fractions(runtime.config.affinity_field.coordinates[k]) for k in ITEMS
-        },
     }
 
 
@@ -103,7 +99,7 @@ def social_report():
         cfg = load_persona(
             ROOT / "data/personas/lutek.yaml",
             ROOT / "calibration/defaults.yaml",
-            params,
+            world().overlay(params),
         )
         rt = init_runtime(cfg)
         before = rt.first_impression("aleks")

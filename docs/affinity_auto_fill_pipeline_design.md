@@ -2,7 +2,8 @@
 
 > Historical design. The [implemented builder](affinity_build.md) accepts local ratings.
 > Generated entries live in `baseline` so they cannot mask [runtime learning](live_affinity.md).
-> The demonstration uses hand-authored social coordinates. No model is required.
+> The demonstration uses a prebuilt index of latent text embeddings for objects and people.
+> A local model is required only when rebuilding it.
 >
 > Original proposal based on `docs/affinity_auto_fill_findings.md` (affect-coords =
 > decisive GO: sign-acc 1.00, adv_miscap 0% on the 22-pair set) and `docs/diagrams/affinity_field.md`

@@ -302,7 +302,8 @@ event is this" question. Diagram: `docs/diagrams/filters.md`.
 
 **Affinity FIELD over an embedding space — the generalized `lookup` (staged; design of record:
 `Ideas/affinity_field_unification.md`, private overlay).** Stop storing one valence row per entity:
-place every entity — **object AND agent** — as a **coordinate in a small (~3D) vector space** (frozen
+place every entity — **object AND agent** — as a **coordinate in a vector space** (384 latent
+components in the [semantic demo](affinity_build.md), frozen
 config; any embedding *generation* by a model is an OFFLINE perception-seam step cached to config, never
 in the tick), define a **sparse set of authored anchors** (coordinate + valence), and resolve any
 entity's valence as a **cosine-similarity-weighted blend of the anchors**:
@@ -335,7 +336,7 @@ else:
   The relation stage's
   reads of the **dynamic** per-source relation dims (and the betrayal exception's nested `trust` fetch)
   are live state, not authored tables — they stay on the plain dict path, untouched.
-- **Grouping is EMERGENT from the full 3D layout** (decided): no dimension is reserved as a hand-set
+- **Grouping is EMERGENT from the full embedding** (decided): no dimension is reserved as a hand-set
   "group vicinity" knob — clusters arise from coordinate placement alone (an unlabeled daisy placed near
   the "flowers" anchor reads `+`; a rose in a sub-region reads `++`; "dislikes animals but likes dogs" =
   a positive dog anchor inside a negative animal region). Generalization by similarity replaces both the

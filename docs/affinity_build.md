@@ -1,4 +1,41 @@
-# Building the object field offline
+# Building the semantic index offline
+
+The demo ships with [111 encoded descriptions](../data/affinity/world.minilm.json).
+It takes only Python and PyYAML to use that index. The engine reads the vectors, precomputes
+the object kernel weights and baseline scores, and caches the social weights before play.
+
+To change the vocabulary, edit the English descriptions in [world.yaml](../data/affinity/world.yaml).
+The four sections distinguish entities from personal memories and objects from people.
+Only the description strings go to the encoder. Keys, section names, Polish display labels,
+outcomes, and personal ratings stay outside it. Each ID must be unique. For a new memory, also
+add a reference and its initial value to the relevant persona profile. UI labels can be supplied
+in `data/affinity/labels_pl.yaml`.
+
+The optional `embeddings` extra is needed to rebuild. Supply a local Hugging Face cache containing
+`sentence-transformers/all-MiniLM-L6-v2` at revision `c9745ed1d9f207416be6d2e6f8de32d1f16199bf`.
+The builder runs on CPU in local-only mode. The bundled snapshot was built with
+`sentence-transformers==5.5.0`. Use the same frozen JSON across machines for replay.
+
+```powershell
+python -m experiment.build_semantic
+python -m pytest -q tests/test_semantic_index.py
+```
+
+Each embedding has 384 unnamed components. The same index serves the inn and the first-encounter
+experiment. `SemanticIndex.overlay` resolves every profile anchor against an embedded memory and
+rejects hand-entered coordinates. A new entity has a position as soon as its description has
+been indexed. Completely unknown IDs continue to yield neutral. The engine never invokes a
+model while simulating a tick. See [the game API](live_affinity.md).
+
+Cosine similarity to the selected dish determines the neighbor ranking in the demo.
+Affinity transfer depends on similarity to the same **memories**. A nearby entity can therefore
+move by more or less than the dish itself. The index retrieves related descriptions. The
+relationship between similarity and a particular NPC's preference is a separate modeling choice.
+
+## Legacy experiment with four explicit ratings
+
+The following tools reproduce the earlier rated-axis experiments. The playable demo uses the
+semantic index above. Results on the hand-rated fixture do not measure embedding quality.
 
 Run this from the source checkout. The command reads local files only. It needs PyYAML
 and, for `--gate`, NumPy from the development dependencies.
@@ -12,7 +49,7 @@ Omit `-o` to print YAML. Checks go to stderr. Keep existing hand-written pins
 when merging the fragment into a persona. An optional `learning` block in your
 manifest is copied into `affinity_field`.
 
-## Rate a game vocabulary
+### Rate a game vocabulary
 
 Save this example as `pantry.yaml` and run
 `python -m experiment.build_affinity pantry.yaml -o pantry-field.yaml`.
@@ -51,7 +88,7 @@ cabbage soup preference stays at −0.3. Rebuild the baseline after editing coor
 anchor values or kernel parameters. See [live learning](live_affinity.md) for the
 event format and the units of the example settings.
 
-## What the optional gate measures
+### What the optional gate measures
 
 `experiment/affect_fixture.json` contains **new, illustrative hand ratings** for the
 76 names in `experiment/affinity_entities.yaml`. The labels were visible when these

@@ -37,13 +37,14 @@ identical scenario yields a **byte-identical** result.
 From the checkout with Python 3.11+ and PyYAML, run `python -m eval.affinity_demo --open`
 or double-click [Affinity-Demo.cmd](Affinity-Demo.cmd) on Windows. The local demo is in Polish.
 Give Lutek two bad servings of mushroom stew (`Kiepską`). His assessment of an untried mushroom
-soup changes. Compare the reaction with and without learning and inspect the taste map
-(`Mapa pola`). `Poczekaj` waits one memory half-life. Run `python -m eval.affinity_demo --report`
+soup changes. Inspect the nearest neighbors (`Sąsiedzi`) in a prebuilt 384-dimensional
+index of descriptions. Compare the same NPC with and without learning.
+`Poczekaj` waits one memory half-life. Run `python -m eval.affinity_demo --report`
 for a headless replay. Run `python -m eval.affinity_demo --people` for a separate experiment
 showing how an insult changes the first encounter with another person.
 
 See [the Polish walkthrough](docs/affinity_pl.md), [game integration and delayed outcomes](docs/live_affinity.md), the
-[offline object builder](docs/affinity_build.md) and the [demo configuration](data/affinity/inn.yaml).
+[offline embedding builder](docs/affinity_build.md) and the [demo configuration](data/affinity/inn.yaml).
 
 ## What this engine is (and is not)
 

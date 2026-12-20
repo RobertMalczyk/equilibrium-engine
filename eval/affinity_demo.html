@@ -62,21 +62,49 @@
   .views button { border:0; background:transparent; font-size:14px; padding:7px 10px; border-radius:7px }
   .views [aria-pressed=true] { color:white; background:var(--ink) }
   #chart { display:block; width:100%; height:238px; margin:12px 0; overflow:visible }
-  #chart[hidden] { display:none }
-  #map:not([hidden]) { display:grid; grid-template-columns: minmax(0,2fr) minmax(145px,1fr);
-                       gap:14px; align-items:center; min-height:238px; margin:12px 0 }
-  #triangle { width:100%; max-width:365px; justify-self:center; font-size:13px; fill:var(--ink); font-weight:600 }
-  #cells { cursor:crosshair }
-  .scale { height:9px; border-radius:6px; background:linear-gradient(to right,#af392d,#fff1ce,#07614b) }
-  .reading { font-variant-numeric:tabular-nums; font-size:14px }
-  .reading strong { display:block; margin:6px 0; font-size:17px }
-  #parts { margin:8px 0 0; padding-top:8px; border-top:1px solid var(--rule) }
-  #parts span { display:block }
+  [hidden] { display:none!important }
+  #map { margin:16px 0; font-variant-numeric:tabular-nums }
+  #map .row { flex-wrap:wrap; gap:4px 10px }
+  #reference { font:normal 21px Georgia,serif }
+  #showAll { padding:7px 10px; font-size:13px; background:transparent }
+  #search { display:block; width:100%; margin-top:10px; font:inherit; border:1px solid var(--rule);
+            padding:7px 9px; border-radius:7px; color:inherit; background:white }
+  #results { margin:6px 0 10px }
+  #results.expanded { max-height:310px; overflow:auto }
+  table { width:100%; border-spacing:0; font-size:14px; line-height:1.28; text-align:left }
+  thead th { position:sticky; top:0; z-index:1; background:var(--paper); color:var(--muted);
+             font-size:12px; font-weight:600 }
+  td,th { padding:8px 0 8px 14px; border-bottom:1px solid #e8dfcb }
+  th:first-child { padding-left:0; overflow-wrap:anywhere }
+  tbody th { font-weight:500 }
+  td,th:not(:first-child) { text-align:right; white-space:nowrap; width:1% }
+  .delta { font-weight:600; color:var(--muted); min-width:64px }
+  .lower { color:#973d21 }
+  .higher { color:#176246 }
+  .similarity { display:flex; align-items:center; justify-content:flex-end; gap:8px }
+  .track { display:block; width:66px; height:6px; border-radius:4px; background:#ece3cd }
+  .track i { display:block; height:100%; background:#997036; border-radius:inherit }
+  #model { font-size:12px; margin-top:4px; overflow-wrap:anywhere }
   section:has(#map) { container-type:inline-size }
-  @container (max-width:435px) {
-    #map:not([hidden]) { grid-template-columns:1fr; gap:6px }
-    #parts { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px; font-size:13px }
-    .reading { text-align:center }
+  @container (max-width:500px) {
+    td,th { padding-left:8px }
+    table { font-size:13px }
+    .similarity { flex-direction:column-reverse; gap:3px; align-items:flex-end }
+    .track { width:56px }
+    .delta { min-width:54px }
+  }
+  @container (max-width:380px) {
+    #neighbors tr, thead tr { display:grid; grid-template-columns:1fr 1.1fr .8fr; align-items:center }
+    thead { position:sticky; top:0; z-index:1; background:var(--paper) }
+    thead th { position:static }
+    thead th:first-child { display:none }
+    tbody th { grid-column:1/-1; border:none; font-weight:600; padding-bottom:0 }
+    td,th:not(:first-child) { width:auto; padding:4px 0 7px; border:0 }
+    td:nth-child(2),th:nth-child(2) { text-align:left }
+    td:nth-child(3),th:nth-child(3) { text-align:center }
+    tr { border-bottom:1px solid var(--rule) }
+    .similarity { flex-direction:row; align-items:center; justify-content:flex-start; gap:5px }
+    .track { width:35px }
   }
   .probe { padding:16px 18px; border-radius:10px; background:#edf1e4 }
   .probe .row { border-bottom:1px solid #cdd7c4; padding-bottom:10px; margin-bottom:9px; flex-wrap:wrap; gap:4px }
@@ -241,36 +269,30 @@
       <div class="row views">
         <h2>Upodobania Lutka</h2>
         <div role="group" aria-label="Widok upodobań">
-          <button aria-pressed="true" aria-controls="chart" id="historyView">Historia</button>
-          <button aria-pressed="false" aria-controls="map" id="mapView" disabled>Mapa pola</button>
+          <button aria-pressed="true" aria-controls="map" id="mapView" disabled>Sąsiedzi</button>
+          <button aria-pressed="false" aria-controls="chart" id="historyView">Historia</button>
         </div>
       </div>
-      <p class="note">Od −1 (niechęć) do +1 (sympatia) &nbsp;·&nbsp; Początek → teraz</p>
-      <div id="legend" class="trio legend"></div>
-      <svg id="chart" role="img" aria-label="Zmiany upodobań w kolejnych krokach"></svg>
-      <div id="map" hidden>
-        <svg id="triangle" viewBox="0 0 320 210" role="img" aria-label="Ocena kombinacji grzybów, wywaru i zboża. Czerwień oznacza niechęć, zieleń sympatię.">
-          <defs><clipPath id="bounds"><path d="M160 22L295 182H25Z"/></clipPath></defs>
-          <g id="cells" clip-path="url(#bounds)"></g>
-          <g pointer-events="none">
-            <path d="M160 22L295 182H25Z" fill="none" stroke="#483f2f" stroke-opacity=".6"/>
-            <g text-anchor="middle">
-              <text x="160" y="13">Grzyby</text>
-              <text x="295" y="203">Wywar</text>
-              <text x="25" y="203">Zboże</text>
-            </g>
-            <g id="markers"></g>
-            <circle id="cursor" r="6.5" stroke="white" fill="none" stroke-width="3"/>
-            <circle id="ring" r="6.5" stroke="#213e34" fill="none" stroke-width="1.5"/>
-          </g>
-        </svg>
-        <div class="reading">
-          <div class="scale"></div>
-          <div class="row note"><span>−1</span><span>0</span><span>+1</span></div>
-          <div id="parts"></div>
-          <strong id="score"></strong>
-          <p class="note">Wskaż lub dotknij punktu, aby poznać ocenę tej mieszanki.</p>
+      <p class="note">Oceny od −1 (niechęć) do +1 (sympatia)</p>
+      <div id="legend" hidden class="trio legend"></div>
+      <svg id="chart" hidden role="img" aria-label="Zmiany upodobań w kolejnych krokach"></svg>
+      <div id="map">
+        <div class="row">
+          <h3 id="reference" aria-live="polite">Podobne obiekty</h3>
+          <button id="showAll" aria-controls="results" aria-expanded="false" disabled>Pokaż wszystkie</button>
         </div>
+        <input hidden id="search" type="search" placeholder="Wyszukaj wśród sąsiadów" aria-label="Wyszukaj wśród sąsiadów">
+        <div id="results">
+          <table aria-labelledby="reference">
+            <thead>
+              <tr><th scope="col">Obiekt</th><th scope="col">Podobieństwo</th><th scope="col">Początek → teraz</th><th scope="col">Zmiana</th></tr>
+            </thead>
+            <tbody id="neighbors"></tbody>
+          </table>
+          <p id="empty" class="note" hidden>Brak wyników. Spróbuj innej nazwy.</p>
+        </div>
+        <p class="note">Model porównał opisy przed grą. Podobieństwo kosinusowe pozostaje stałe, a doświadczenia zmieniają oceny Lutka.</p>
+        <p id="model" class="note"></p>
       </div>
       <div class="probe">
         <div class="row"><h3>Gdyby dostał zupę…</h3><span class="tag" id="tasted"></span></div>
@@ -298,48 +320,59 @@
   const format = n => n.toLocaleString('pl-PL', {
     minimumFractionDigits:2, maximumFractionDigits:2, signDisplay:'exceptZero'
   });
-  let selected = 'stew', frames = [], steps = [], loading = false, field, focusIndex;
+  let selected = 'stew', frames = [], steps = [], loading = false, field;
 
-  // Barycentric coordinates. The third fraction is the remaining grain.
-  const project = (m,b) => [25 + 135*(m+2*b), 182 - 160*m];
-  function shade(value) {
-    const end = value < 0 ? [175,57,45] : [7,97,75];
-    const rgb = [255,241,206].map((c,i) => Math.round(c + (end[i]-c)*Math.abs(value)));
-    return 'rgb('+rgb.join(',')+')';
-  }
-  function inspect(index) {
-    focusIndex = index;
-    const [m,b,start,current] = field.points[index];
-    const [x,y] = project(m,b);
-    for (const id of ['cursor','ring']) el(id).setAttribute('transform','translate('+x+' '+y+')');
-    const percent = v => Math.max(0,v).toLocaleString('pl-PL',{style:'percent',maximumFractionDigits:1});
-    el('parts').innerHTML = '<span>Grzyby '+percent(m)+'</span><span>Wywar '+percent(b)+'</span><span>Zboże '+percent(1-m-b)+'</span>';
-    el('score').textContent = format(start)+' → '+format(current);
-  }
   function drawMap() {
-    const {size,points,items} = field;
-    // Clip the hexagonal cells at the three edges. Each cell shows one engine sample.
-    const w = 135/size, h = 160/(3*size);
-    const hex = [[0,-2*h],[w,-h],[w,h],[0,2*h],[-w,h],[-w,-h]].join(' ');
-    el('cells').innerHTML = points.map(([m,b,,current],index) => {
-      const color = shade(current);
-      return '<polygon data-index="'+index+'" points="'+hex+'" transform="translate('+project(m,b)+')" fill="'+color+'" stroke="'+color+'" stroke-width=".6"/>';
-    }).join('');
-    el('markers').innerHTML = Object.keys(names).map(item => {
-      const [x,y] = project(...items[item]);
-      const label = item === 'bread' ? 'x="-20" y="-17"' : 'x="10" y="4"';
-      return '<g transform="translate('+x+' '+y+')" fill="'+colors[item]+'" stroke="#fffcf4" stroke-width="3">'+
-        '<circle r="5"/><text '+label+' paint-order="stroke">'+names[item]+'</text></g>';
-    }).join('');
-    const center = Math.floor(size/3);
-    inspect(focusIndex ?? points.findIndex(([m,b]) => Math.round(m*size)===center && Math.round(b*size)===center));
+    if (!field) return;
+    const expanded = !el('search').hidden;
+    const query = expanded ? el('search').value.trim().toLocaleLowerCase('pl') : '';
+    const points = field.points.filter(p => p.id !== selected)
+      .sort((a,b) => b.similarity[selected] - a.similarity[selected]);
+    const rows = expanded
+      ? points.filter(p => p.label.toLocaleLowerCase('pl').includes(query))
+      : points.slice(0,5);
+    el('reference').textContent = field.points.find(p => p.id === selected)?.label ?? names[selected];
+    el('model').textContent = field.model+' · '+field.dimensions+' wymiarów · '+field.points.length+' obiektów';
+    el('showAll').disabled = false;
+    el('showAll').textContent = expanded ? 'Tylko 5 najbliższych' : 'Pokaż wszystkie ('+points.length+')';
+    el('showAll').setAttribute('aria-expanded',String(expanded));
+    el('results').classList.toggle('expanded',expanded);
+    el('empty').hidden = rows.length > 0;
+    el('neighbors').replaceChildren(...rows.map(p => {
+      const tr = document.createElement('tr');
+      const name = document.createElement('th');
+      name.scope = 'row';
+      name.textContent = p.label;
+      if (Object.hasOwn(colors,p.id)) name.style.color = colors[p.id];
+      tr.append(name);
+      const score = p.similarity[selected];
+      const cell = tr.insertCell();
+      cell.innerHTML = '<div class="similarity"><span class="track"><i></i></span></div>';
+      const bar = cell.querySelector('i');
+      bar.style.width = Math.min(1,Math.abs(score))*100+'%';
+      if (score < 0) bar.style.background = '#973d21';
+      cell.firstChild.append(score.toLocaleString('pl-PL',{minimumFractionDigits:3,maximumFractionDigits:3}));
+      tr.insertCell().textContent = format(p.start)+' → '+format(p.current);
+      const diff = p.current - p.start;
+      const change = tr.insertCell();
+      change.className = 'delta' + (diff < -.005 ? ' lower' : diff > .005 ? ' higher' : '');
+      change.textContent = format(diff);
+      change.title = diff.toLocaleString('pl-PL',{maximumFractionDigits:7,signDisplay:'exceptZero'});
+      return tr;
+    }));
   }
-  el('cells').onpointermove = el('cells').onpointerdown = event => {
-    const index = Number(event.target.dataset.index);
-    if (Number.isInteger(index) && index !== focusIndex) inspect(index);
+  el('showAll').onclick = () => {
+    el('search').hidden = !el('search').hidden;
+    el('search').value = '';
+    drawMap();
+  };
+  el('search').oninput = () => {
+    el('results').scrollTop = 0;
+    drawMap();
   };
   function switchView(map) {
     el('map').hidden = !map;
+    el('legend').hidden = map;
     el('chart').toggleAttribute('hidden',map);
     el('historyView').setAttribute('aria-pressed',String(!map));
     el('mapView').setAttribute('aria-pressed',String(map));
@@ -454,6 +487,9 @@
   dishes.forEach(button => button.onclick = () => {
     selected = button.dataset.item;
     dishes.forEach(dish => dish.setAttribute('aria-pressed',String(dish === button)));
+    el('results').scrollTop = 0;
+    el('search').value = '';
+    if (!el('map').hidden) drawMap();
   });
   document.querySelectorAll('[data-quality]').forEach(button => button.onclick = () =>
     play([...steps, {item:selected, outcome:Number(button.dataset.quality)}]));

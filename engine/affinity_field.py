@@ -61,6 +61,7 @@ class AffinityField:
     w0: float  # neutral-prior weight (>= 0)
     learning: Learning | None = None
     baseline: dict[str, float] | None = None
+    kernel_weights: dict[str, tuple[float, ...]] | None = None
 
 
 def finite_number(value, ctx: str) -> float:
@@ -173,6 +174,12 @@ def build(
         learning = Learning(decay, rate, dict(outcomes))
 
     field = AffinityField(coordinates, tuple(anchors), tau, w0, learning)
+    if raw.get("precompute"):
+        # A dense semantic vector can be hundreds of components long. Only the
+        # scalar ratings change during play, so compute the geometry at startup.
+        weights = {k: _kernel(v, field) for k, v in coordinates.items()}
+        field = replace(field, kernel_weights=weights)
+        field = replace(field, baseline={k: resolve(k, field) for k in coordinates})
     if "baseline" in raw:
         # Reject stale generated values if someone edits the geometry or anchors.
         if not isinstance(raw["baseline"], dict):
@@ -195,6 +202,14 @@ def build(
     return field
 
 
+def _kernel(x: Vector, field: AffinityField) -> tuple[float, ...]:
+    weights = []
+    for anchor in field.anchors:
+        cos = sum(p * q for p, q in zip(x, anchor.coord))
+        weights.append(math.exp((clamp_signed(cos) - 1.0) / field.tau))
+    return tuple(weights)
+
+
 def explain(
     entity: str, field: AffinityField, values: Mapping[str, float] | None = None
 ) -> list[tuple[str, float, float]]:
@@ -206,12 +221,15 @@ def explain(
     x = field.coordinates.get(entity)
     if x is None:
         return []
-    out: list[tuple[str, float, float]] = []
-    for a in field.anchors:
-        cos = sum(p * q for p, q in zip(x, a.coord))
-        w = math.exp((clamp_signed(cos) - 1.0) / field.tau)
-        out.append((a.name, w, a.value if values is None else values[a.name]))
-    return out
+    weights = (
+        field.kernel_weights[entity]
+        if field.kernel_weights is not None
+        else _kernel(x, field)
+    )
+    return [
+        (a.name, w, a.value if values is None else values[a.name])
+        for a, w in zip(field.anchors, weights)
+    ]
 
 
 def resolve(

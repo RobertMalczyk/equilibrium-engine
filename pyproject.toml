@@ -6,6 +6,7 @@ requires-python = ">=3.11"
 dependencies = ["PyYAML>=6.0"]
 
 [project.optional-dependencies]
+embeddings = ["sentence-transformers>=5.0"]  # offline rebuild only
 # numpy is used ONLY in tests + offline stability analysis, never inside the engine tick loop.
 dev = ["pytest>=7.0", "numpy>=1.24", "ruff>=0.15"]
 # calibration harness (offline tooling): cma (CMA-ES) + SALib (Morris/Sobol screening).

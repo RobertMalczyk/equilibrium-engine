@@ -50,13 +50,14 @@ def test_transfer_changes_the_real_action_with_mood_held_fixed():
     assert play(steps) == result
 
 
-def test_taste_map_uses_real_anchor_memory_and_queries_are_read_only():
+def test_semantic_view_uses_real_anchor_memory_and_queries_are_read_only():
     result = play([{"item": "stew", "outcome": -1}])
     field = result["field"]
-    points = {(m, b): (start, now) for m, b, start, now in field["points"]}
-    assert len(points) == (field["size"] + 1) * (field["size"] + 2) // 2
-    assert points[1, 0][1] < 0 < points[1, 0][0]
-    assert points[0, 0][1] == result["frames"][-1]["values"]["bread"]
+    points = {p["id"]: p for p in field["points"]}
+    assert len(points) == len(configs()[0].affinity_field.coordinates)
+    assert points["stew"]["current"] < 0 < points["stew"]["start"]
+    assert points["bread"]["current"] == result["frames"][-1]["values"]["bread"]
+    assert points["soup"]["similarity"]["stew"] > points["bread"]["similarity"]["stew"]
 
 
 def test_multi_event_snapshot_and_target_filter_both_use_the_previous_values():
@@ -99,7 +100,7 @@ def test_personal_memory_save_restore_and_explanation():
     with pytest.raises(ValueError, match="affinity_values"):
         init_runtime(cfg, {"affinity_values": {"other": 1.0}})
     with pytest.raises(ValueError, match="affinity_values"):
-        init_runtime(cfg, {"affinity_values": dict(saved, grain=float("nan"))})
+        init_runtime(cfg, {"affinity_values": dict(saved, m02=float("nan"))})
 
 
 def test_exact_pin_unknowns_and_unrated_meals_have_no_spillover():
@@ -141,7 +142,7 @@ def test_explicit_activity_outcome_credits_the_object_once():
     assert rt.affinity("stew") < before
     (credit,) = result.to_dict()["affinity"]["experiences"]
     assert credit["entity"] == "stew" and credit["signal"] == -0.4
-    assert credit["weights"]["mushrooms"] > credit["weights"]["grain"]
+    assert credit["weights"]["m01"] > credit["weights"]["m02"]
 
 
 def test_all_outcomes_in_trace_and_bit_identical_replay():

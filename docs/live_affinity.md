@@ -1,6 +1,7 @@
 # Live affinity
 
-The field has two layers. Authored coordinates and anchor setpoints belong to the persona configuration.
+The field has two layers. The demo loads a [prebuilt semantic index](affinity_build.md).
+The world supplies the same geometry to every NPC. Anchor setpoints belong to the persona configuration.
 The current value of each anchor belongs to one NPC. The optional `affinity_field.learning` block enables
 this memory. A static field and an absent field keep their previous read paths.
 
@@ -71,14 +72,18 @@ from pathlib import Path
 import yaml
 from engine.runtime import init_runtime
 from engine.schema import RawEvent
+from engine.semantic import load_index
 from engine.simulation import tick, run_scenario
 from engine.yaml_io import load_persona, load_scenario
 
 def overlay(name):
     return yaml.safe_load(Path(f"data/affinity/{name}.yaml").read_text(encoding="utf-8"))
 
+index = load_index("data/affinity/world.minilm.json")
+print(index.neighbors("stew"))
+profile = overlay("inn") | overlay("people")
 cfg = load_persona("data/personas/lutek.yaml", "calibration/defaults.yaml",
-                   param_overrides=overlay("inn") | overlay("people"))
+                   param_overrides=index.overlay(profile))
 rt = init_runtime(cfg)
 tick(rt, 0, RawEvent(t=0, type="food_given", item="stew", source="marta",
                      context={"affinity_experience": -1}))

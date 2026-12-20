@@ -42,3 +42,37 @@ eval/regression_judge/batches/
 # local secrets / experiment cache
 .env
 experiment/.cache/
+
+# Private pretrained Affinity Field. Never publish fitted surfaces, latent
+# indexes, population datasets or replays containing the starting responses.
+/data/atlas/*
+!/data/atlas/WordNet-LICENSE.txt
+/data/human/*
+!/data/human/README.md
+/data/layers/*
+!/data/layers/README.md
+/data/composition/*
+!/data/composition/*.md
+/data/**/*.minilm.json
+/experiment/*_fit.json
+/eval/breadth_*.json
+/eval/credit*_results.json
+/eval/dual*_results.json
+/eval/preference_*.json
+/eval/selectivity_*.json
+/eval/diary_results.json
+/eval/snow_white_results.json
+/eval/trajectory_results.json
+/private-affinity/
+*.f16
+*.safetensors
+*.onnx
+*.npz
+*.npy
+*.pt
+*.pth
+Atlas-pola.html
+Warstwy-pola.html
+Pole-poczatkowe.html
+Kompozycja.html
+Equilibrium-*.zip

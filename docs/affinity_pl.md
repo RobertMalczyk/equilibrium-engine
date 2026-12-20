@@ -7,9 +7,9 @@ Otwórz [Affinity-Demo.cmd](../Affinity-Demo.cmd) albo uruchom w katalogu projek
 Serwer działa lokalnie pod adresem wyświetlanym w konsoli. Ctrl+C kończy jego pracę.
 
 1. Zostaw zaznaczony gulasz grzybowy. Dwa razy wybierz **Kiepską**.
-2. Przełącz widok na **Mapa pola**. Wskaż dowolny punkt trójkąta. Kolor pokazuje
-   aktualne nastawienie Lutka, a dwie liczby pokazują ocenę przed grą i teraz.
-   Silnik oblicza 325 próbek. W pamięci NPC wystarczą trzy zmienne dla smaków.
+2. W zakładce **Sąsiedzi** porównaj podobieństwo opisów i zmiany ocen. Wybierz
+   **Pokaż wszystkie**, żeby przeszukać pozostałe 85 obiektów. Zmiana zaznaczonego
+   dania pozwala sprawdzić inne sąsiedztwo bez podawania posiłku.
 3. Sprawdź **Gdyby dostał zupę…**. To dwie niezależne próby przy tym samym stanie
    początkowym Lutka. Jedyna różnica to pamięć smaków. Próba nie zapisuje posiłku.
 4. Wybierz **Poczekaj**. Odchylenie od początkowych preferencji zmaleje o połowę.
@@ -19,35 +19,54 @@ W widoku historii jeden krok odpowiada jednej decyzji gracza. Porcja zajmuje jed
 krok silnika, a oczekiwanie dziesięć. Cofanie odtwarza historię od początku.
 Odświeżenie strony zaczyna nową rozgrywkę.
 
+## Skąd pochodzi przestrzeń
+
+[Katalog świata](../data/affinity/world.yaml) zawiera angielskie opisy 86 obiektów,
+8 osób, 13 wspomnień i 4 wcześniejszych spotkań. Lokalny model `all-MiniLM-L6-v2`
+zamienia każdy opis na wektor 384 liczb. Wymiary nie mają przypisanych nazw.
+Do modelu trafia wyłącznie tekst opisu. Polskie nazwy służą do wyświetlania.
+
+[Indeks 111 wektorów](../data/affinity/world.minilm.json) jest dołączony do gry.
+Przed pierwszym krokiem symulacji silnik wylicza wagi podobieństwa i początkowe
+oceny obiektów. Pamięć Lutka zaczyna z ocenami wcześniejszych doświadczeń
+z [profilu](../data/affinity/inn.yaml). Inny NPC może mieć inne oceny, korzystając
+z dokładnie tego samego indeksu. Nowy opis wymaga przebudowy indeksu poza grą.
+
+Lista sąsiadów porównuje bezpośrednio dwa opisy. Siła przeniesienia doświadczenia
+zależy od tego, jak silnie obydwa opisy odwołują się do tych samych wspomnień.
+Dlatego ocena zupy może zmienić się bardziej niż ocena gulaszu.
+
 ## Co pokazała próba
 
 Wartości z `python -m eval.affinity_demo --report`, zaokrąglone do czterech miejsc.
 
 | Upodobanie | Na początku | Po jednym kiepskim gulaszu | Po dwóch |
 |---|---:|---:|---:|
-| Gulasz | +0,2185 | −0,3364 | −0,6083 |
-| Zupa grzybowa | +0,1684 | −0,2363 | −0,4345 |
-| Chleb | +0,4381 | +0,4380 | +0,4380 |
+| Gulasz | +0,2122 | −0,2995 | −0,5594 |
+| Zupa grzybowa | +0,2197 | −0,3131 | −0,5835 |
+| Chleb | +0,4473 | +0,4470 | +0,4468 |
 
 Lutek na pierwszą porcję reaguje ciepło. Skutek poznaje po jej podaniu.
 Na niepróbowaną zupę po dwóch porcjach gulaszu reaguje neutralnie.
 W równoległej próbie bez uczenia nadal odpowiada ciepło.
-Gulasz i zupa mają wspólny składnik. Ocena chleba zmieniła się o mniej niż 0,0001.
-Odległy wpływ może być bardzo mały, bo każdy punkt ma ciągłą wagę podobieństwa.
+Podobieństwo kosinusowe gulaszu do zupy wynosi 0,550, a do chleba 0,283.
+Ocena chleba zmieniła się o mniej niż 0,0005. W osobnej próbie zamiana samych
+opisów zupy i chleba przed wygenerowaniem wektorów przeniosła efekt na ID chleba.
 
 ## Ludzie
 
 Uruchom `python -m eval.affinity_demo --people`. Bruno obraża Lutka. W następnym
-kroku Aleks udziela mu pomocy. W [konfiguracji](../data/affinity/people.yaml) Bruno
-i Aleks są blisko siebie, a Iga leży w innym obszarze pola.
+kroku Aleks udziela mu pomocy. Model umieścił Bruna najbliżej Aleksa na podstawie
+opisów ich zajęć. [Profil](../data/affinity/people.yaml) ustala, jak Lutek wspomina
+wcześniejsze spotkania.
 
 | Zaufanie Lutka do Aleksa | Z uczeniem | Bez uczenia |
 |---|---:|---:|
-| Przewidywane przed zdarzeniami | 0,5762 | 0,5762 |
-| Pierwsze wrażenie po zniewadze Bruna | 0,4100 | 0,5762 |
-| Indywidualna relacja po pomocy Aleksa | 0,6354 | 0,8857 |
+| Przewidywane przed zdarzeniami | 0,5967 | 0,5967 |
+| Pierwsze wrażenie po zniewadze Bruna | 0,4297 | 0,5967 |
+| Indywidualna relacja po pomocy Aleksa | 0,6570 | 0,9083 |
 
-Wpływ na urazę wobec Igi wyniósł około 0,000034. Po spotkaniu Aleks ma już własną
+Wpływ na urazę wobec Igi wyniósł około 0,000053. Po spotkaniu Aleks ma już własną
 historię relacji. Parametr `prior_weight` pozwala utrzymać wpływ grupy na wartość,
 do której ta relacja powoli wraca. Domyślne zero pozostawia tylko pierwsze wrażenie.
 
@@ -73,7 +92,7 @@ wymagała połączenia odczytu z wynikiem zdarzenia w pętli symulacji.
 
 ## Granice PoC
 
-Współrzędne w obu demonstracjach są ręczne. Liczby celowo uwidaczniają efekt po
+Ręcznie ustalone oceny wspomnień i parametry uczenia uwidaczniają efekt po
 kilku krokach. W szczególności okres połowicznego zaniku dla posiłków wynosi tylko
 30 sekund symulacji. Te wartości wymagają kalibracji dla rytmu konkretnej gry.
 W przypadku ludzi to samo zdarzenie może zmienić relację osobistą i ocenę grupy.
@@ -81,6 +100,9 @@ Warto stroić siłę tych zmian oddzielnie. Brak współrzędnych oznacza brak u
 Gra odpowiada za wskazanie przyczyny skutku.
 
 [Opis API i równań](live_affinity.md) zawiera działający przykład ze scenariuszem.
-[Generator offline](affinity_build.md) buduje pole obiektów z lokalnych ocen.
-Wbudowany zbiór testowy 76 obiektów jest przykładem ręcznym. Test 22 par wykrywa
-regresje obliczeń. Nie mierzy skuteczności modelu językowego na nowej treści.
+[Generator offline](affinity_build.md) buduje indeks z opisów. Na 22 parach
+z [wcześniejszego eksperymentu](../experiment/affinity_entities.yaml) początkowe
+oceny Lutka miały zgodny ze wzorcem znak po obu stronach w 11 parach. To proste
+porównanie profilu z ocenami autora, osobne od wcześniejszego testu na czterech
+jawnych osiach. Semantyczna bliskość pojęć nie przesądza o tym, czy postać
+powinna oceniać je podobnie.
