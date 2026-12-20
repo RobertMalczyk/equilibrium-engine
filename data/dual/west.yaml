@@ -1,0 +1,127 @@
+- a: 'I join the drovers under a steaming horse blanket as hail drums on the shutters.'
+  b: 'I pull my own thin wool cloak tight in the draft under the rattling shutters.'
+  votes: 'ABABBBA'
+
+- a: 'I peel off my sodden stockings and pull on the thick dry pair from my pack.'
+  b: 'I keep my cold wet stockings on and kneel by the coals as rain pounds the roof.'
+  votes: 'AAAAAAA'
+
+- a: 'I sit with my hands around a hot crock of cider while the shutters bang.'
+  b: 'I fetch a wooden wedge and plug the whistling gap behind the hearth bench.'
+  votes: 'ABAAABB'
+
+- a: 'I pay a silver penny for a seat on the thick bearskin above the wet flagstones.'
+  b: 'I take a free place among the scullions by the red glow of the ovens.'
+  votes: 'BABABBB'
+
+- a: 'I decline the guard''s offer and drape my rain-soaked coat over my knees.'
+  b: 'I accept the guard''s offer and wrap the warm fleece smelling of sheep around my shoulders.'
+  votes: 'BBBBABB'
+
+- a: 'I carry the smoking brazier into the windowless loft as the last embers glow orange.'
+  b: 'I leave the smoking brazier outside and take the coarse wool rug into the loft.'
+  votes: 'BBBBBBB'
+
+- a: 'I send the kitchen boys for split logs while I tend the faint red coals.'
+  b: 'I take the boys through the sleet and show them how to split the frozen billets.'
+  votes: 'BABAABA'
+
+- a: 'I try the tinker''s copper hand warmer, still clicking as he closes its scorched lid.'
+  b: 'I slip two smooth stones from the warm hearth into the pockets of my cloak.'
+  votes: 'ABABBBA'
+
+- a: 'I pick the big blackberries hanging over the path, several already leaking juice down their stems.'
+  b: 'I reach through the thorny canes for smaller blackberries with taut skins and a dark gloss.'
+  votes: 'ABAAABB'
+
+- a: 'I follow the old picker across a swaying plank toward a bank of golden chanterelles.'
+  b: 'I stay on this side and clip the few firm brown boletes poking through the moss.'
+  votes: 'ABABBBA'
+
+- a: 'I leave the mushrooms with soft, worm-riddled stems and carry my half-full willow basket home.'
+  b: 'I dig through the damp leaves for more mushrooms beneath the same cluster of pitted caps.'
+  votes: 'BABAAAB'
+
+- a: 'I hand my basket of blue-black bilberries to a trader offering two bright pennies on the spot.'
+  b: 'I take the bilberries home, their juice already staining the white linen under the lid.'
+  votes: 'BBABBBA'
+
+- a: 'I ask the guard with purple fingers to show me the raspberry patch beyond the ridge.'
+  b: 'I follow the crushed red raspberries and muddy boot marks uphill on my own.'
+  votes: 'ABABBAA'
+
+- a: 'I start picking the familiar patch of apricot-scented chanterelles under the hazel bushes.'
+  b: 'I work my way along a fallen beech trunk gathering overlapping fans of pearl-grey oyster mushrooms.'
+  votes: 'BABBAAB'
+
+- a: 'I fill my basket with the firm red raspberries on the dry side of the hedge.'
+  b: 'I pick the grey-furred raspberries clinging in wet clumps to the shady side of the hedge.'
+  votes: 'AAAAAAA'
+
+- a: 'I carry on picking plump whortleberries as a low growl comes from behind the juniper.'
+  b: 'I lift my half-filled berry pail by its squeaking handle and back down the open path.'
+  votes: 'BBBBBBB'
+
+- a: 'I give my parcel to the departing boatman whose broad leather satchel still drips onto the quay.'
+  b: 'I leave the parcel overnight with the clerk who locks it in a dry oak chest.'
+  votes: 'ABAABBB'
+
+- a: 'I secure the linen parcel with plain brown twine from the spool on the counter.'
+  b: 'I pay another penny for a red silk cord and a warm wax seal bearing my crest.'
+  votes: 'BBABAAA'
+
+- a: 'I refuse the rider''s offer and keep my oak box when his saddlebag buckle falls apart.'
+  b: 'I send the oak box with the departing rider, whose torn saddlebag hangs by a thread.'
+  votes: 'AAAAAAA'
+
+- a: 'I pass the parcel through the guardhouse grille in exchange for a matching notched tally.'
+  b: 'I entrust the parcel to a smiling pedlar with a brass bell on his mule.'
+  votes: 'BABABAA'
+
+- a: 'I reopen the parcel and pad each blue glass cup with clean fleece before dispatch.'
+  b: 'I hand the parcel to the last rider as the glass cups clink under the lid.'
+  votes: 'AABAAAA'
+
+- a: 'I ask the clerk to copy the address in his even black lettering onto the parcel.'
+  b: 'I dip the split quill in the thick ink and address the parcel myself.'
+  votes: 'ABAABAA'
+
+- a: 'I send my small parcel alone on the fast grey mare with the freshly shod hooves.'
+  b: 'I split the fee with three weavers and add my parcel to their creaking cart.'
+  votes: 'BAAAABB'
+
+- a: 'I send the parcel with the singing post boy whose gilt badge still bears the smith''s chalk.'
+  b: 'I choose the silent old carrier with a worn badge and a neatly mended pack.'
+  votes: 'ABABBBB'
+
+- a: 'I ride into the lists on a black stallion tossing his head at every trumpet blast.'
+  b: 'I choose the dappled gelding whose ears barely twitch at the trumpets beside the rail.'
+  votes: 'ABAABBB'
+
+- a: 'I withdraw from the next tilt when the stirrup leather tears halfway across the buckle hole.'
+  b: 'I answer the herald''s call and ride out with the split leather creaking against my boot.'
+  votes: 'AABBAAA'
+
+- a: 'I ride the outer course, taking the broad turns marked with fluttering green cloth.'
+  b: 'I cut inside the straw bales where the hoofprints glisten with standing water.'
+  votes: 'BABBAAA'
+
+- a: 'I ride a second round for the jewelled clasp the herald holds above his head.'
+  b: 'I take my purse of ringing silver and lead my horse out through the tournament gate.'
+  votes: 'ABAABBB'
+
+- a: 'I accept a ribbon from the laughing washerwomen and tie the damp blue silk around my lance.'
+  b: 'I ride past the outstretched ribbon with my own embroidered colours streaming behind me.'
+  votes: 'ABABBBA'
+
+- a: 'I tuck my chin and ride on while the jeering crowd rattles wooden cups against the barrier.'
+  b: 'I wheel my horse before the jeering stands and tap my gauntlet against my shield.'
+  votes: 'AABBBAA'
+
+- a: 'I ride with my visor down despite a smear of grit across the narrow slit.'
+  b: 'I wipe the gritty visor with a linen rag before I lower it for the tilt.'
+  votes: 'BBBBBBB'
+
+- a: 'I take command of the left file and raise my striped lance above the dusty helmets.'
+  b: 'I fall in behind the veteran whose dented shield carries the same white stag as mine.'
+  votes: 'BABAAAB'

@@ -64,6 +64,52 @@ class SemanticIndex:
         return params
 
 
+def combine_views(
+    perception: SemanticIndex, action: SemanticIndex, perception_weight: float
+) -> SemanticIndex:
+    """Concatenate two unit vectors so each cosine is the requested convex blend.
+
+    Both inputs must describe the same keys in the same groups. The derived
+    encoder identity includes the mixing coefficient to prevent loading a
+    learned bank at a different weight. No ratings are involved.
+    """
+    w = finite_number(perception_weight, "perception_weight")
+    if not 0 <= w <= 1:
+        raise ValueError("perception_weight must be in [0,1]")
+    if (perception.model, perception.revision, perception.dimensions) != (
+        action.model,
+        action.revision,
+        action.dimensions,
+    ):
+        raise ValueError("incompatible encoders for combined views")
+    if perception.catalog.keys() != action.catalog.keys() or any(
+        items.keys() != action.catalog[group].keys()
+        for group, items in perception.catalog.items()
+    ):
+        raise ValueError("perception and action keys must agree")
+    if w == 0:
+        return action
+    if w == 1:
+        return perception
+    left, right = math.sqrt(w), math.sqrt(1 - w)
+    return SemanticIndex(
+        model=f"{perception.model}:perception+action:{w}",
+        revision=perception.revision,
+        dimensions=perception.dimensions * 2,
+        catalog={
+            group: {
+                k: f"{text} / {action.catalog[group][k]}" for k, text in items.items()
+            }
+            for group, items in perception.catalog.items()
+        },
+        vectors={
+            k: tuple(left * v for v in vector)
+            + tuple(right * v for v in action.vectors[k])
+            for k, vector in perception.vectors.items()
+        },
+    )
+
+
 def load_index(path: str | Path) -> SemanticIndex:
     raw = json.loads(Path(path).read_text(encoding="utf-8"))
     catalog = raw["catalog"]

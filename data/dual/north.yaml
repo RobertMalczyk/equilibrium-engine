@@ -1,0 +1,127 @@
+- a: 'I accept a cup of spring water with crushed mint leaves floating among chips of ice.'
+  b: 'I hold my own horn cup under the cold trickle from the limestone lip.'
+  votes: 'ABABBBA'
+
+- a: 'I fill my flask where the spring runs clear over a shelf of white quartz.'
+  b: 'I dip my flask in the deeper pool where a dead mouse floats against the reeds.'
+  votes: 'AAAAAAA'
+
+- a: 'I fill the tall glazed pitcher with the silver band and a hairline crack around one handle.'
+  b: 'I take two small jugs of spring water with rough clay sides and snug wooden plugs.'
+  votes: 'BBAABBB'
+
+- a: 'I wait beside the spring for the barley tea in the hissing iron kettle.'
+  b: 'I pay a copper for a mug of cold cherry cordial flecked with orange peel.'
+  votes: 'BABBAAB'
+
+- a: 'I line up the rattling pails at the spring and call the water carriers over in pairs.'
+  b: 'I take my pail to the thin stream splashing into a hollow log behind the queue.'
+  votes: 'BABABAB'
+
+- a: 'I turn down the cider with the musty cork and draw plain water from the spring.'
+  b: 'I take a free flask of amber cider with a musty smell around the cork.'
+  votes: 'AABAAAA'
+
+- a: 'I patch the pinhole in my waterskin with warm beeswax before filling it at the spring.'
+  b: 'I fill the spare waterskin a guard offers me, its neck still smelling of leather oil.'
+  votes: 'BABAABA'
+
+- a: 'I catch the first rusty surge from the iron spring pipe in my broad tin basin.'
+  b: 'I leave the basin empty and wait beside the pipe as the orange streaks grow thinner.'
+  votes: 'BBBBBBB'
+
+- a: 'I peel the apples with a short knife worn smooth where my thumb rests.'
+  b: 'I try the hinged apple peeler with a brass crank that clicks twice each turn.'
+  votes: 'BABBAAB'
+
+- a: 'I split kindling with the heavy hatchet whose iron head shifts when I lift it.'
+  b: 'I use the smaller hatchet with a tight oak wedge and a freshly honed edge.'
+  votes: 'BBBBBBB'
+
+- a: 'I grind the pepper in a marble mortar with a gilt rim and a shallow bowl.'
+  b: 'I take the deep stone mortar that still smells of garlic under its linen cover.'
+  votes: 'AAAABBA'
+
+- a: 'I borrow a long iron poker from the guard, its hook bent sideways at the tip.'
+  b: 'I stir the coals with my short poker, its leather grip warm through my glove.'
+  votes: 'ABABBAA'
+
+- a: 'I mend the torn sheet with a thick bone needle already threaded with coarse flax.'
+  b: 'I thread a fine steel needle whose narrow eye catches the light from the hearth.'
+  votes: 'ABABABA'
+
+- a: 'I buy the last wooden scoop from the cooper, its pale bowl still fragrant with fresh shavings.'
+  b: 'I keep the old grain scoop with its chipped lip and dark measure lines inside.'
+  votes: 'ABAABBB'
+
+- a: 'I work the stiff leather bellows with a little puff of air escaping at each fold.'
+  b: 'I fan the embers with a flat wicker tray that smells of scorched rushes.'
+  votes: 'BABABAA'
+
+- a: 'I scrub the table with the stiff new brush that leaves black bristles on my palm.'
+  b: 'I rub the boards with a square of damp linen wrapped around fine white sand.'
+  votes: 'BAAABBA'
+
+- a: 'I open the archive ledger at a leaf of toll figures underlined in fresh red ink.'
+  b: 'I unfold a loose sheet of verse with little blue ships painted down the margin.'
+  votes: 'BABBBAA'
+
+- a: 'I let the clerk lift the cracked wax seal so I can read the folded deposition.'
+  b: 'I decline the offer and open the public register with its worn leather tabs.'
+  votes: 'ABABBBB'
+
+- a: 'I copy the faded boundary names from a curling map onto a clean strip of vellum.'
+  b: 'I ask the archivist to read the brown letters aloud as he traces the river in charcoal.'
+  votes: 'BABAAAB'
+
+- a: 'I lay the damp book open on dry linen beside the cool stone window ledge.'
+  b: 'I hold the damp book close to the brazier where sparks rise through the grate.'
+  votes: 'AAAAAAA'
+
+- a: 'I follow the pencilled names of debtors in a thin account book with several pages cut away.'
+  b: 'I read the family chronicle bound in red velvet with a raised silver crest.'
+  votes: 'BBBBABA'
+
+- a: 'I ask a guard for the thick gate log with wet ink beside the latest entry.'
+  b: 'I examine the smaller watch roster left open beneath a lamp with a smoking wick.'
+  votes: 'BAABBAB'
+
+- a: 'I pay the scribe for a clear copy of the charter on smooth calfskin.'
+  b: 'I trace the cramped original myself beneath a cloudy disc of polished glass.'
+  votes: 'BAAABBB'
+
+- a: 'I try the stiff clasp on the anonymous book that rattles when I tilt it.'
+  b: 'I return the rattling volume unopened and take down a familiar atlas with frayed silk ties.'
+  votes: 'ABABBBA'
+
+- a: 'I climb the steep shortcut where fresh boot prints cut across the loose grey shale.'
+  b: 'I follow the longer pack trail with low stone walls and evenly spaced wooden markers.'
+  votes: 'ABAABBB'
+
+- a: 'I cross the pass on the rock steps where meltwater runs between patches of dry grit.'
+  b: 'I walk the snow shelf above the drop where a dark crack follows the rim.'
+  votes: 'AAAAAAA'
+
+- a: 'I pay the guide with the polished horn whistle to lead me through the misty saddle.'
+  b: 'I follow the line of rough cairns that disappear one by one into the mist.'
+  votes: 'AAABBAA'
+
+- a: 'I stop beneath a granite overhang to bind my heel with a strip of soft wool.'
+  b: 'I keep climbing toward the pass with a hot spot rubbing against my boot seam.'
+  votes: 'BAABABA'
+
+- a: 'I take the ridge path past a cluster of bronze bells ringing in the wind.'
+  b: 'I descend into the sheltered notch where smoke curls from a low hut with a turf roof.'
+  votes: 'ABAABBA'
+
+- a: 'I cross the mountain stream on a fallen pine with wet bark peeling from its trunk.'
+  b: 'I wade across the shallow gravel ford in water cold enough to sting my fingers.'
+  votes: 'ABAABBB'
+
+- a: 'I join the guards climbing toward the pass with iron spikes strapped to their boots.'
+  b: 'I take the lower trail alone through knee-deep snow marked by fresh deer tracks.'
+  votes: 'BAABBAA'
+
+- a: 'I continue across the exposed saddle as hail rattles on my pack and lightning strikes the ridge.'
+  b: 'I turn back down the marked path toward the stone refuge with light in both windows.'
+  votes: 'BBBBBBB'

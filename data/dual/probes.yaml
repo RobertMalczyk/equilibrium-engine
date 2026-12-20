@@ -1,0 +1,50 @@
+# Rows within each block: source, both similar, similar perception only,
+# similar action only, neither. No side includes the outcome.
+cellar:
+  - ["Sweet red wine smelling of musty straw", "Taste the unfamiliar drink despite its odd smell"]
+  - ["A goblet of ruby wine with a damp hay odor", "Sample an unfamiliar beverage despite its unusual scent"]
+  - ["A red wine jug that smells of wet straw", "Return the sealed container to its owner"]
+  - ["A steaming bowl of pale broth with a sour tang", "Try an unfamiliar liquid despite the strange odor"]
+  - ["New cloth shoes and a wicker basket", "Carry a parcel along a familiar street"]
+saddle:
+  - ["A saddle with a loose leather strap", "Use damaged equipment to save time before a journey"]
+  - ["A riding saddle with a torn fastening", "Start travelling with broken gear to avoid a delay"]
+  - ["A leather saddle with its buckle hanging loose", "Ask an experienced worker how to mend the fastening"]
+  - ["A wheelbarrow with a cracked handle", "Use worn equipment to leave on schedule"]
+  - ["A bright blue guest room overlooking the river", "Pay for a quiet night alone"]
+messenger:
+  - ["A wax letter with a broken red seal", "Entrust a private message to a newcomer"]
+  - ["A folded letter with a cracked seal", "Let a stranger carry confidential news"]
+  - ["A sealed paper letter with a split wax mark", "Keep a damaged item locked away until morning"]
+  - ["A traveller at the city gate in a grey coat", "Ask a stranger to pass on confidential news by word of mouth"]
+  - ["A ripe plum and a piece of white cheese", "Share a meal with old friends"]
+toll:
+  - ["Silver coins on a ferryman's bench", "Pay a stranger in advance for transport"]
+  - ["A handful of loose silver at the ferry landing", "Give an unfamiliar driver money before the trip"]
+  - ["A stack of silver coins on the ferry pier", "Count the day's takings before witnesses"]
+  - ["An empty wagon and a driver in a blue coat", "Prepay a new driver for a journey"]
+  - ["Pressed linen and a carved oak chest", "Pack spare clothes for the season"]
+stage:
+  - ["A noisy crowd around an open stage", "Perform without rehearsal before an audience"]
+  - ["A platform surrounded by a shouting crowd", "Improvise a performance for a large audience"]
+  - ["A wooden stage with a loud crowd in front", "Take a seat and listen to a public announcement"]
+  - ["A candlelit dining hall with a dozen merchants", "Recite an improvised verse in public"]
+  - ["A pile of wet firewood beside an oven", "Wait for the supplies to dry"]
+work:
+  - ["A row of unpainted barrels in a workshop", "Accept work for a share of the profits instead of wages"]
+  - ["A cooper's shed full of wooden casks", "Take a job paid by a share of future earnings"]
+  - ["A workshop filled with plain wooden barrels", "Choose a container by testing for leaks"]
+  - ["A lush green field of barley beneath dark clouds", "Agree to work for a fraction of the harvest instead of cash"]
+  - ["A dusty red banner at the gate", "Greet an old friend on their return"]
+bridge:
+  - ["A swaying rope bridge with missing planks", "Take a risky shortcut instead of waiting"]
+  - ["A narrow footbridge with broken boards", "Cross an uncertain route to save time"]
+  - ["A rope walkway with gaps between the boards", "Describe the damage to a local official"]
+  - ["A steep trail of loose shale above a ravine", "Save time by following a dangerous shortcut"]
+  - ["A clean clay bowl filled with dates", "Keep food for tomorrow's breakfast"]
+hearth:
+  - ["A smoky fire in a crowded room", "Stay in shared lodging to avoid paying extra"]
+  - ["A low smoky hearth surrounded by people", "Spend the night in common quarters to save money"]
+  - ["A smoking hearth in a busy hall", "Volunteer to clear the chimney for the household"]
+  - ["Bunk beds in a draughty loft above a barn", "Sleep with strangers rather than pay for a separate room"]
+  - ["A copper brooch displayed on a stall", "Ask a relative to negotiate a purchase"]
