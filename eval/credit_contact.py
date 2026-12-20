@@ -12,7 +12,7 @@ from engine.runtime import init_runtime
 from engine.schema import RawEvent
 from engine.simulation import tick
 from eval.credit_live import TARGETS, choice, summarize, trial
-from experiment.credit_data import load_panel
+from experiment.credit_data import FOLLOWUPS, load_panel
 from experiment.credit_fit import FIT, SCHEDULES, configure, initial
 from experiment.preference_data import HELD
 
@@ -124,7 +124,7 @@ def evaluate(name):
 
 if __name__ == "__main__":
     report = {}
-    for name in ("island", "test"):
+    for name in (*FOLLOWUPS, "test"):
         report[name] = evaluate(name)
         for mode, schedules in report[name]["scores"].items():
             for schedule, m in schedules.items():

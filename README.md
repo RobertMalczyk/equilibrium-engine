@@ -34,6 +34,13 @@ identical scenario yields a **byte-identical** result.
 
 ## Try the live affinity field
 
+The [paired decision experiment](docs/credit_pl.md) asks whether the same loss
+leads to a different choice when an NPC sees different evidence. Read the
+[behavioral targets](docs/cel_pola_pl.md), then run `python -m eval.credit_view`
+and open `build/Affinity-Field.html` to explore all 64 evaluation scenes offline.
+The experimental first-contact field is opt-in. The island missed the strong
+decision target and the orbital setting exposed unwanted transfer.
+
 Try an [ambiguous offer](docs/affinity_pl.md#podejrzany-kielich) with
 `python -m eval.affinity_demo --cup --open` or [Affinity-Kielich.cmd](Affinity-Kielich.cmd).
 Lutek must decide whether to drink before the game reveals the outcome. The same

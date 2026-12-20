@@ -28,13 +28,10 @@ class Credit:
     action: SemanticIndex
     observations: SemanticIndex
     landmarks: tuple[str, ...]
+    split: int
     threshold: float
     independent: bool
     action_w0: float
-
-    @property
-    def split(self):
-        return len(self.landmarks)
 
     def coefficient(self, i: int, weight: float, w0: float) -> float:
         """One neutral reference per view. Independent effects add before clipping."""
@@ -71,13 +68,27 @@ class Credit:
         return {name: weight / total for name, weight in weights.items()}
 
 
-def _anchors(perception, action, landmarks):
+def _anchors(perception, action, landmarks, existing=()):
+    """Keep distinct physical and behavioral cues independently, in that order."""
     zeros = (0.0,) * perception.dimensions
+    rows = []
     for side, index in enumerate((perception, action)):
-        for key in landmarks:
+        for key in _distinct(landmarks, index.vectors, existing):
             vector = index.vectors[key]
             coord = zeros + vector if side else vector + zeros
-            yield {"name": f"{side}/{key}", "coord": coord, "value": 0.0}
+            rows.append({"name": f"{side}/{key}", "coord": coord, "value": 0.0})
+        if side == 0:
+            split = len(rows)
+    return rows, split
+
+
+def _distinct(keys, vectors, existing=()):
+    """Multiple handles for the same perception must not split weak evidence."""
+    seen = {vectors[key] for key in existing}
+    for key in keys:
+        if vectors[key] not in seen:
+            seen.add(vectors[key])
+            yield key
 
 
 def with_credit(
@@ -115,6 +126,7 @@ def with_credit(
         raise ValueError("credit views and prior must describe the same world")
     if not landmarks or len(set(landmarks)) != len(landmarks) or set(landmarks) - keys:
         raise ValueError("expected distinct indexed landmarks")
+    landmarks = tuple(_distinct(landmarks, world.vectors))
     threshold = finite_number(threshold, "threshold")
     temperature = finite_number(temperature, "temperature")
     neutral_cosine = finite_number(neutral_cosine, "neutral_cosine")
@@ -137,10 +149,11 @@ def with_credit(
     action_w0 = math.exp((action_cosine - root) / temperature)
     if not w0 or not action_w0:
         raise ValueError("temperature is too small for this neutral cosine")
+    anchors, split = _anchors(perception, action, landmarks)
     field = build(
         {
             "coordinates": world.vectors,
-            "anchors": list(_anchors(perception, action, landmarks)),
+            "anchors": anchors,
             "tau": temperature / root,
             "w0": w0,
             "precompute": True,
@@ -154,6 +167,7 @@ def with_credit(
         action,
         observations,
         tuple(landmarks),
+        split,
         threshold,
         independent,
         action_w0,
@@ -174,31 +188,29 @@ def on_contact(runtime: PersonaRuntime, *items: str) -> PersonaRuntime:
     credit = field.credit
     if any(not isinstance(k, str) or k not in field.coordinates for k in items):
         raise ValueError("first contact requires indexed items")
-    new = tuple(
-        sorted(set(items) - set(credit.landmarks) - runtime.config.affinities.keys())
+    candidates = sorted(
+        set(items) - set(credit.landmarks) - runtime.config.affinities.keys()
     )
+    if not candidates:
+        return runtime
+    new = tuple(_distinct(candidates, field.coordinates, credit.landmarks))
     if not new:
         return runtime
 
-    extra = build(
-        {
-            "tau": field.tau,
-            "anchors": list(_anchors(credit.perception, credit.action, new)),
-        }
-    )
+    rows, split = _anchors(credit.perception, credit.action, new, credit.landmarks)
+    if not rows:
+        return runtime
+    extra = build({"tau": field.tau, "anchors": rows})
     assert extra is not None and field.kernel_weights is not None
 
     def merge(old, added):
-        return (
-            old[: credit.split]
-            + added[: len(new)]
-            + old[credit.split :]
-            + added[len(new) :]
-        )
+        return old[: credit.split] + added[:split] + old[credit.split :] + added[split:]
 
     extended = replace(
         field,
-        credit=replace(credit, landmarks=credit.landmarks + new),
+        credit=replace(
+            credit, landmarks=credit.landmarks + new, split=credit.split + split
+        ),
         anchors=merge(field.anchors, extra.anchors),
         kernel_weights={
             key: merge(field.kernel_weights[key], kernel(vec, extra))

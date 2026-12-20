@@ -7,6 +7,7 @@ from pathlib import Path
 from engine.runtime import init_runtime
 from eval.credit_contact import world
 from eval.credit_live import TARGETS, summarize, trial
+from experiment.credit_data import FOLLOWUPS
 from experiment.credit_fit import FIT, configure, initial
 from experiment.preference_data import HELD
 
@@ -92,7 +93,7 @@ def evaluate(name):
 
 if __name__ == "__main__":
     report = {}
-    for name in ("island", "test"):
+    for name in (*FOLLOWUPS, "test"):
         result = evaluate(name)
         report[name] = result
         print(name, result["routing"])

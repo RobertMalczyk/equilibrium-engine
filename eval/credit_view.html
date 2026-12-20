@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Affinity Field | Dwa zakończenia</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#f6f4ee;color:#192f31;max-width:1060px;padding:32px 22px 65px;font:16px/1.48 system-ui,sans-serif}
+header{border-top:5px solid #134c48;padding-top:16px}h1,h2{font-family:Georgia,serif;line-height:1.13;font-weight:normal;margin:.45em 0}
+h1{font-size:clamp(34px,5.5vw,58px);letter-spacing:-.04em}h2{font-size:27px}p{margin:.5em 0}.note{font-size:14px;color:#516061}
+small,label{display:block;color:#385854;font-weight:650;font-size:13px}header small{letter-spacing:.14em;text-transform:uppercase}
+nav,.pair,.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+nav{grid-template-columns:1fr .9fr 1.4fr 1.35fr;padding:16px 0;border-block:1px solid #c1ccc4}
+select{font:15px system-ui;display:block;width:100%;margin-top:5px;background:#fffefa;color:#142d30;border:1px solid #98aba4;padding:9px 5px;border-radius:4px}
+article{background:#fffefa;padding:16px 20px;border:1px solid #d5dad3;border-radius:7px;overflow-wrap:anywhere}
+.cards article{border-top:4px solid #1b7167}.cards article.miss{border-top-color:#a15b22}.miss strong{color:#8e4418}
+b,strong{color:#07574c}strong{font-size:19px}article p{margin:7px 0 12px}.tag{border-radius:4px;display:inline-block;background:#e4efe8;padding:2px 6px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:12px 0;font-size:15px}
+th,td{text-align:right;border-bottom:1px solid #dae1dc;padding:6px 3px}th:first-child,td:first-child{text-align:left}th{font-size:13px;color:#526362}
+#summary{padding:15px 20px;background:#133e3c;color:#fffefa;border-radius:6px}#summary b{color:#b0f2d5}
+details{border-bottom:1px solid #bdc9c4;padding:12px 0}summary{cursor:pointer;font-weight:600}
+@media(max-width:760px){nav{grid-template-columns:1fr 1fr}.pair,.cards{grid-template-columns:1fr}body{padding:18px 14px}article{padding:14px}h2{font-size:24px}}
+@media(max-width:420px){nav{grid-template-columns:1fr;gap:8px}table{font-size:13px}article{padding:12px}th,td{padding:5px 1px}}
+</style></head>
+<body>
+<header><small>Equilibrium &nbsp; / &nbsp; Affinity Field</small>
+<h1>Jedna scena, dwa zakończenia</h1>
+<p>Postać ponosi tę samą szkodę. Zmienia się tylko to, co zauważyła. W obu wersjach później dostaje te same dwie nowe oferty. Czy wybierze inaczej?</p>
+</header>
+<nav>
+<label>Scena<select id="scene"></select></label>
+<label>Postać<select id="npc"><option value="branic">Branic</option><option value="halgrim">Halgrim</option></select></label>
+<label>Historia<select id="mode"><option value="contact">Pierwszy kontakt</option><option value="sparse">Bez nowego punktu</option><option value="preloaded">Punkt gotowy od początku</option><option value="sequence">Ciąg doświadczeń</option></select></label>
+<label>Siła doświadczenia<select id="schedule"><option value="strong">Jeden silny skutek</option><option value="frequent">Cztery słabe co krok</option></select></label>
+</nav>
+<main id="results" aria-live="polite"></main>
+<details><summary>Jak odczytać wynik</summary>
+<p>Wyższa ocena wygrywa. Skala rozciąga się od −1 do +1. Wartości w tabelach są zaokrąglone. Każda scena ma dwa możliwe zakończenia. Próba jest udana wyłącznie wtedy, gdy po problemie z rzeczą wygrywa B, a po problemie z czynnością wygrywa A. Kontrola mierzy wpływ na odległą, trzecią sytuację, która nie bierze udziału w wyborze.</p>
+<p>Przy pierwszym kontakcie pole dostaje neutralny punkt dla sytuacji źródłowej. Pozostałe oferty nie stają się punktami. W ciągu doświadczeń postać zachowuje na przemian pierwsze i drugie zakończenie poprzednich scen. Punktem odniesienia jest równoległy przebieg bez bieżącej szkody o tej samej długości.</p>
+<p>To zapis działania silnika na fikcyjnych scenach. Każda zmiana listy wybiera gotowy przebieg. Model korzysta z angielskich opisów. Scenę o hakach przełożono tu na polski. Wyniki używają ustawień zamrożonych przed pierwszym testem.</p>
+</details>
+<script>
+const data=/*DATA*/;
+const el=id=>document.getElementById(id);
+const names={river:'Rzeka',forest:'Las',island:'Wyspa',orbit:'Orbita'};
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const fmt=x=>x.toLocaleString('pl-PL',{minimumFractionDigits:3,maximumFractionDigits:3,signDisplay:'exceptZero'});
+const decision=i=>i===null?'Remis':i===0?'Oferta A':'Oferta B';
+const describe=pair=>pair.map(esc).join(' · ');
+const demo={source:['Podwieszana uprząż na zardzewiałych hakach','Samodzielnie unieść rannego kuca dwiema wciągarkami'],object_probe:['Para żelaznych haków ze śladami rdzy','Zawiesić pełny kocioł zupy nad ogniskiem'],action_probe:['Kamienne nadproże między dwiema wieżami rusztowania','Podnosić oba końce samemu, chodząc między korbami'],far:['Haftowana czapka w stokrotki','Dobrać wstążkę na wiosenny taniec'],object_evidence:'Przerdzewiały hak pękł na zgięciu. Uprząż spadła na słomę.',action_evidence:'Gdy kręciłem przednią korbą, tylny bęben bez nadzoru odwinął linę i kuc zsunął się do tyłu.'};
+for (const k of Object.keys(data.stories)) {let [group,n]=k.split('/');el('scene').add(new Option(names[group]+' · '+n,k))}
+el('scene').value='island/3';
+function show(){
+const key=el('scene').value, mode=el('mode').value, schedule=el('schedule').value, group=key.split('/')[0];
+const sample=['river','forest'].includes(group)?'test':group;
+const log=data.runs[sample], rows=log.runs[mode][schedule], summary=log.scores[mode][schedule];
+const row=rows.find(r=>r.case===key&&r.npc===el('npc').value);
+const story=key==='island/3'?demo:data.stories[key];
+const options=['object_probe','action_probe'],labels=['Oferta A','Oferta B','Kontrola'];
+const cards=row.branches.map((b,i)=>{
+const ok=b.choice===1-i;
+return '<article class="'+(ok?'':'miss')+'"><small>Zakończenie '+(i+1)+'</small><p>'+esc(story[i?'action_evidence':'object_evidence'])+'</p><strong>'+decision(b.choice)+'</strong><p class="note">'+(ok?'Zgodnie z oczekiwaniem':'Oczekiwano wyboru '+(i?'A':'B'))+'</p><table><thead><tr><th>Ocena</th><th>Przed</th><th>Po</th><th>Zmiana</th></tr></thead><tbody>'+b.after.map((v,j)=>'<tr><td>'+labels[j]+'</td><td>'+fmt(row.before[j])+'</td><td>'+fmt(v)+'</td><td>'+fmt(v-row.before[j])+'</td></tr>').join('')+'</tbody></table></article>'}).join('');
+el('results').innerHTML='<small>Pierwsze doświadczenie</small><h2>'+esc(story.source[0])+'</h2><p>'+esc(story.source[1])+'</p><div class="pair">'+options.map((k,i)=>'<article><b>'+labels[i]+'</b><p>'+describe(story[k])+'</p></article>').join('')+'</div><p class="note">Kontrola · '+describe(story.far)+'</p><p>Początkowy wybór &nbsp; <b class="tag">'+decision(row.initial)+'</b></p><div class="cards">'+cards+'</div><p id="summary">'+(sample==='test'?'Rzeka i Las':names[group])+' · Obie postacie  &nbsp; <b>'+summary.paired+' / '+summary.pairs+'</b> par z obiema oczekiwanymi decyzjami. W <b>'+summary.safe+' / '+summary.branches+'</b> zakończeniach zmiana oceny kontroli nie przekroczyła 0,02.</p>';
+}
+document.querySelectorAll('select').forEach(s=>s.onchange=show);show();
+</script></body></html>

@@ -13,6 +13,7 @@ from experiment.preference_data import ROOT, cue_id
 
 DATA = ROOT / "data/credit"
 TEST = ("river", "forest")
+FOLLOWUPS = ("island", "orbit")
 PAIRS = ("source", "object_probe", "action_probe", "far")
 EVIDENCE = ("object_evidence", "action_evidence")
 
@@ -113,7 +114,7 @@ def indirect(encode=None):
     if any(len(rows[name]) != 16 for name in TEST) or any(len(p) != 2 for p in pairs):
         raise ValueError("expected two rephrasings per test scene")
     texts = {cue_id(s): s for pair in pairs for s in pair}
-    if len(texts) != 64 or set(texts) & catalog(("dev", *TEST))[1].keys():
+    if len(texts) != 64 or set(texts) & catalog(("dev", *TEST, *FOLLOWUPS))[1].keys():
         raise ValueError("duplicate indirect observation")
     return checked_index("indirect", texts, encode), [
         tuple(map(cue_id, p)) for p in pairs
@@ -121,10 +122,11 @@ def indirect(encode=None):
 
 
 def audit(embed=False, extra=False):
-    _, all_texts, _ = catalog(("dev", *TEST, "island"))
+    _, all_texts, _ = catalog(("dev", *TEST, *FOLLOWUPS))
     print(len(all_texts), "distinct descriptions")
     encode = local_encoder() if embed else None
-    for name, groups in (("dev", ("dev",)), ("test", TEST), ("island", ("island",))):
+    for name in ("dev", "test", *FOLLOWUPS):
+        groups = TEST if name == "test" else (name,)
         checked_index(name, catalog(groups)[1], encode)
     if extra:
         indirect(encode)

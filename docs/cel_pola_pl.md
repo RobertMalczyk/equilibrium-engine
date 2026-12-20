@@ -23,4 +23,6 @@ Robocze progi dla tego PoC są decyzją projektową. Nie stanowią normy psychol
 
 ## Jak wykorzystamy wynik
 
+[Wyniki, nieudane próby, integracja i następne eksperymenty](credit_pl.md)
+
 Jeśli pomyłki znikają po wskazaniu aspektu, poprawiamy odczyt obserwacji. Jeżeli mimo dobrego kierunku zachowanie stoi w miejscu, badamy zasięg, pokrycie i różnice początkowe. Przy nadmiernym wpływie na obce sytuacje zawężamy transfer. Każda zmiana wybrana po obejrzeniu testu wymaga nowych scen do potwierdzenia. Dopiero później można oceniać dłuższe historie i zgodność z ludzkimi wyborami.

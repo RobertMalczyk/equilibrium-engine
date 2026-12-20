@@ -1,0 +1,111 @@
+- source: ["vacuum freight sacks with violet zipper seals", "dispatch a pallet to the ring without booking a dock slot"]
+  object_probe: ["a violet zip seal on a vacuum storage bag", "compress spare blankets for the winter shelter"]
+  action_probe: ["a passenger shuttle with six window seats", "approach the lunar terminal without reserving a landing berth"]
+  far: ["a silver pendant shaped like a comet", "trace the tiny initials on the back"]
+  object_evidence: "Air hissed between the violet teeth and the compressed sacks puffed up against their straps."
+  action_evidence: "Dock control turned our pallet away and sent us a list of the next available reservations."
+
+- source: ["ceramic shipping pods stamped with a white sunburst", "trust the courier's directions without checking the destination on the manifest"]
+  object_probe: ["a sunburst ceramic canister with a round lid", "fill the canister with rare seeds for long storage"]
+  action_probe: ["a handwritten invitation to a diplomatic reception", "deliver it to the address a runner recites from memory"]
+  far: ["a wall of ice above the polar camp", "measure its height with a survey laser"]
+  object_evidence: "A crescent of ceramic broke away around each sunburst as I lifted the lids."
+  action_evidence: "The depot refused delivery on Callisto, the moon the courier named, and the manifest in my hand read Europa."
+
+- source: ["magnetic cargo skates with triangular steel footplates", "move a heavy crate across the hold during a course correction"]
+  object_probe: ["triangular magnetic skates for shifting machinery", "anchor a stationary printing press to the iron floor"]
+  action_probe: ["a wheeled trolley stacked with breakfast dishes", "wheel the trolley down the aisle while the ship turns"]
+  far: ["a faint pulse from a distant red star", "time the intervals against the observatory clock"]
+  object_evidence: "The steel plates peeled off the magnets and remained on the deck when I rolled the skates away."
+  action_evidence: "As the steering jets fired, the moving crate veered sideways and pinned my boot against a bulkhead."
+
+- source: ["insulated freight cases lined with amber foam", "declare medicines and machine spares under one customs code"]
+  object_probe: ["an amber foam liner for a thermal case", "keep a batch of frozen desserts cold on the beach"]
+  action_probe: ["woven scarves and silver earrings from the lunar bazaar", "enter both kinds of souvenir under a single tariff heading"]
+  far: ["a shallow crater filled with dark sand", "practice low gravity jumps along the rim"]
+  object_evidence: "The amber lining shrank into hard lumps and the temperature strips inside the cases turned red."
+  action_evidence: "The inspector held our entire consignment and circled the two separate codes in her tariff book."
+
+- source: ["a bank of mist nozzles carved from pearl shell", "run the greenhouse misters all night on the reserve battery"]
+  object_probe: ["a pearl shell nozzle on a pocket atomizer", "spray fine perfume onto a dancer's costume"]
+  action_probe: ["a portable heater beside the rover seats", "leave the heater drawing backup power until dawn"]
+  far: ["a colony of translucent snails in a lagoon", "count the spiral bands on their shells"]
+  object_evidence: "Scales of pearl lodged in the nozzle openings and the fine mist dwindled to a dribble."
+  action_evidence: "By morning the power log showed eight hours of continuous misting and no charge left for the emergency vents."
+
+- source: ["six violet grow lamps behind silver mesh guards", "plug the entire lighting rack into a single wall outlet"]
+  object_probe: ["a silver mesh guard around a violet plant lamp", "carry the lamp by its guard to the repair bench"]
+  action_probe: ["a row of induction plates in the galley", "feed every cooker from the same socket during lunch service"]
+  far: ["a rowboat carved from a hollow fungal stalk", "drift past the floating village at dusk"]
+  object_evidence: "The silver mesh unraveled at the edges and sharp strands fell into the seed trays."
+  action_evidence: "The outlet breaker tripped as I connected the sixth plug and its display flashed the combined load in red."
+
+- source: ["lettuce seedlings rooted in blue mineral wool", "let visitors gather samples from the nursery without supervision"]
+  object_probe: ["blue mineral wool cubes for growing roots", "line a propagation jar for a rare orchid"]
+  action_probe: ["a shelf of hand painted model spacecraft", "allow the tour group to pick souvenirs while I step outside"]
+  far: ["a dented horn from the first expedition", "sound the old muster call at noon"]
+  object_evidence: "The blue wool collapsed into dense knots around the stems and several seedlings had black roots."
+  action_evidence: "I returned to bare nursery shelves and saw visitors carrying off the trays marked for the seed archive."
+
+- source: ["bamboo pollen brushes with orange bristles", "pollinate two breeding lines with the same unwashed brush"]
+  object_probe: ["an orange bristled brush with a bamboo handle", "dust the mirror of a miniature telescope"]
+  action_probe: ["two vats of differently colored fabric dye", "stir both batches with one paddle without rinsing between them"]
+  far: ["a narrow escalator running up the crater wall", "ride to the platform beside the weather station"]
+  object_evidence: "Orange bristles came loose in tufts and clung to the flowers."
+  action_evidence: "Under the magnifier I could see yellow pollen from the first row among the white grains on the second."
+
+- source: ["a blue gel pillow divided into honeycomb cells", "borrow my cabinmate's pillow without asking while she stands watch"]
+  object_probe: ["a honeycomb cushion filled with blue gel", "pad a racing pilot's seat before the qualifying run"]
+  action_probe: ["a pocket camera fitted with a fisheye lens", "take my bunkmate's camera on patrol without her permission"]
+  far: ["a patch of rust on the launch gantry", "mark the affected girders with white chalk"]
+  object_evidence: "Three cells burst along their seams and cold blue gel trickled down my neck."
+  action_evidence: "My cabinmate snatched her pillow back and demanded to know when she had given me permission."
+
+- source: ["a bedside terminal with a smoked glass touchscreen", "let all my cabinmates use my personal account"]
+  object_probe: ["a smoked glass touch panel at the ticket kiosk", "select a single destination with one tap"]
+  action_probe: ["a rack of electric scooters near the docks", "let the whole crew hire rides under my membership"]
+  far: ["a long ribbon of aurora over the plains", "paint the shifting colors on a canvas sail"]
+  object_evidence: "One touch lit up four neighboring keys beneath a spreading crack in the dark glass."
+  action_evidence: "When I checked my balance, every film my roommates had rented appeared on my bill."
+
+- source: ["a folding bunk supported by hollow aluminum struts", "unfold the spare bed across our cabin's only doorway"]
+  object_probe: ["a collapsible workbench on hollow aluminum supports", "set a heavy engine casing on the bench"]
+  action_probe: ["three tall crates of geological specimens", "stack the crates in front of the laboratory's sole exit"]
+  far: ["a faded star chart sewn onto linen", "identify the constellations visible from the southern colony"]
+  object_evidence: "Both hollow struts buckled in the middle and the mattress landed on the floor."
+  action_evidence: "My roommate missed muster while we wrestled the bed out of the doorway so she could leave."
+
+- source: ["a cabin air scrubber with lavender scented carbon filters", "toss a coin to assign one roommate all the cleaning shifts"]
+  object_probe: ["a lavender scented charcoal cartridge for a respirator", "wear the mask through a long shift in the dust tunnels"]
+  action_probe: ["a bin of tangled cables from the survey drones", "flip a coin to decide who untangles the whole lot alone"]
+  far: ["a cluster of soap bubbles in free fall", "join two bubbles with a wet fingertip"]
+  object_evidence: "Each fresh filter filled the cabin with a sharp lavender smell that made our eyes water."
+  action_evidence: "The loser of the toss crossed out the duty roster and refused to do a month's work alone."
+
+- source: ["wireless stage microphones with lilac indicator rings", "give two soloists the same radio channel for their duet"]
+  object_probe: ["a handheld microphone with a lilac light ring", "record a spoken travel diary in the empty studio"]
+  action_probe: ["a pair of radio beacons on drifting ice floes", "set both transmitters to broadcast on one frequency"]
+  far: ["a miniature cherry tree in a porcelain bowl", "trim the longest branches with nail scissors"]
+  object_evidence: "The lilac rings rattled against the microphone housings and every sustained note picked up a metallic buzz."
+  action_evidence: "The receiver switched between the two voices on channel six and half the duet vanished from the mix."
+
+- source: ["a stage backdrop of silvered mirror panels", "promise each of two singers the only encore slot"]
+  object_probe: ["a set of silver backed mirror tiles", "reflect sunlight into the shadowed courtyard at midday"]
+  action_probe: ["the last window berth on an orbital sleeper", "guarantee the same berth to two different passengers"]
+  far: ["a collection of ancient ceramic chess pieces", "replay the opening moves of a famous match"]
+  object_evidence: "Silver peeled away from the backs of the mirrors in sheets, leaving clear patches across the scenery."
+  action_evidence: "Both singers walked on for the encore, waved their signed promises at each other and stormed off."
+
+- source: ["rows of folding auditorium seats with spring hinges", "sell concert tickets before securing the hall for the evening"]
+  object_probe: ["a spring hinged folding seat in the observation dome", "sit down to watch the transit of Venus"]
+  action_probe: ["entry badges for a weightless fencing tournament", "collect registration fees before reserving the sports arena"]
+  far: ["a translucent stone from the comet mine", "examine its tiny air pockets under magnification"]
+  object_evidence: "Springs popped out of the seat hinges during rehearsal and several cushions dropped straight down."
+  action_evidence: "The hall manager showed me a confirmed booking for a graduation that evening while ticket holders queued outside."
+
+- source: ["a panoramic lyric projector with a liquid lens", "display incoming audience messages live without reading them first"]
+  object_probe: ["a liquid lens projector in the navigation room", "enlarge a detailed route map for the pilots"]
+  action_probe: ["a stack of anonymous notices for the canteen board", "post every submission without checking its contents"]
+  far: ["a braided bracelet threaded with tiny moonstones", "fasten the clasp around a friend's wrist"]
+  object_evidence: "An air bubble drifted across the liquid lens and bent the projected letters into unreadable curves."
+  action_evidence: "An insult to the lead singer appeared above the stage before I could finish reading it on my console."

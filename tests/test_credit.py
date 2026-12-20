@@ -9,9 +9,9 @@ from engine.credit import on_contact
 from engine.offers import consider
 from engine.runtime import init_runtime
 from engine.simulation import tick
-from eval import credit_contact
+from eval import credit_contact, credit_limits, credit_view
 from eval.credit_live import REPORT, TARGETS, evaluate, summarize
-from experiment.credit_data import TEST, catalog, indirect, panel
+from experiment.credit_data import FOLLOWUPS, TEST, catalog, indirect, panel
 from experiment.credit_fit import FIT, configure, initial, run, select
 from experiment.dual_data import load_views
 from experiment.preference_data import KNOWN, cue_id
@@ -31,8 +31,8 @@ def test_identical_priors_and_no_exact_probe_or_recycled_description(setup):
     layered = init_runtime(configure(cfg, data, params))
     for k in data.perception.vectors:
         assert original.affinity(k) == layered.affinity(k)
-    cases, texts, _ = catalog(("dev", *TEST, "island"))
-    assert len(cases) == 64 and len(texts) == 640
+    cases, texts, _ = catalog(("dev", *TEST, *FOLLOWUPS))
+    assert len(cases) == 80 and len(texts) == 800
     anchors = {c.source for c in cases}
     assert not anchors.intersection(p for c in cases for p in c.probes)
     assert not {p for c in cases for p in c.probes}.intersection(cfg.affinities)
@@ -130,6 +130,91 @@ def test_rare_frequent_and_replay_through_bank_growth(setup):
     assert grown.affinity(a.probes[0]) < rt.affinity(a.probes[0])
 
 
+def test_identical_cues_under_different_ids_share_the_pending_trace(setup):
+    data, _, params = setup
+    case = data.cases[0]
+
+    def alias(index):
+        return replace(
+            index,
+            catalog={
+                "objects": {
+                    **index.catalog["objects"],
+                    "alias": index.catalog["objects"][case.source],
+                }
+            },
+            vectors={**index.vectors, "alias": index.vectors[case.source]},
+        )
+
+    two = replace(data, perception=alias(data.perception), action=alias(data.action))
+    cfg = initial(two, KNOWN[:1])[KNOWN[0]]
+    rt = init_runtime(configure(cfg, two, params, (case.source,)))
+    assert on_contact(rt, "alias") is rt
+    prefilled = configure(cfg, two, params, (case.source, "alias"))
+    assert prefilled.affinity_field.credit.landmarks == (case.source,)
+    for t, key in enumerate((case.source, "alias") * 2):
+        event = consider(rt, key, alternative=-1).outcome(
+            t, -1, impact=0.2, observation=case.observations[0]
+        )
+        tick(rt, t, event)
+    assert (
+        rt.affinity_values
+        == run(rt.config, case.source, case.observations[0], "frequent").affinity_values
+    )
+    assert any(rt.affinity_values.values())
+
+
+def test_same_terms_across_four_different_goods_share_one_trace(setup):
+    data, _, params = setup
+    case = data.cases[0]
+    goods = tuple(c.source for c in data.cases[:4])
+    # Keep four physical descriptions. Use the same verbal purchase agreement
+    # and later overcharge for each. The new timber negotiation is only a query.
+    action = data.action
+    shared = replace(
+        action,
+        catalog={
+            "objects": {
+                **action.catalog["objects"],
+                **dict.fromkeys(goods, action.catalog["objects"][case.source]),
+            }
+        },
+        vectors={**action.vectors, **dict.fromkeys(goods, action.vectors[case.source])},
+    )
+    market = replace(data, action=shared)
+    cfg = initial(market, KNOWN[:1])[KNOWN[0]]
+    first = configure(cfg, market, params, (goods[0],))
+    for preloaded in (False, True):
+        state = init_runtime(
+            configure(cfg, market, params, goods) if preloaded else first
+        )
+        query = case.probes[1]
+        before = state.affinity(query)
+        for t, key in enumerate(goods):
+            previous = state.affinity(query)
+            state = on_contact(state, key)
+            assert state.affinity(query) == previous
+            result = consider(state, key, alternative=-1).outcome(
+                t, -1, impact=0.2, observation=case.observations[1]
+            )
+            tick(state, t, result)
+            if t < 2:
+                assert state.affinity(query) == before
+            else:
+                assert state.affinity(query) < before - 0.02
+        assert len(state.affinity_values) == 5
+        assert state.affinity(query) == pytest.approx(
+            run(first, goods[0], case.observations[1], "frequent").affinity(query)
+        )
+        assert (
+            abs(
+                state.affinity(case.probes[2])
+                - init_runtime(first).affinity(case.probes[2])
+            )
+            < 0.02
+        )
+
+
 def test_pins_cannot_be_learned_and_invalid_views_rejected(setup):
     data, cfg, params = setup
     a, b = data.cases[:2]
@@ -157,6 +242,15 @@ def test_frozen_goals_and_negative_controls():
                 assert stats["paired"] == 0
 
 
+def test_offline_view_contains_every_new_scene_and_no_external_dependency(tmp_path):
+    dest = tmp_path / "view.html"
+    credit_view.build(dest)
+    html = dest.read_text(encoding="utf-8")
+    assert "/*DATA*/" not in html and "https://" not in html
+    for group in (*TEST, *FOLLOWUPS):
+        assert all(f'"{group}/{i}"' in html for i in range(1, 17))
+
+
 @pytest.mark.slow
 def test_reproducible_fit_and_full_replay():
     assert select() == json.loads(FIT.read_text())
@@ -166,5 +260,7 @@ def test_reproducible_fit_and_full_replay():
 @pytest.mark.slow
 def test_replay_first_contact_and_sequence():
     frozen = json.loads(credit_contact.REPORT.read_text())
-    for name in ("island", "test"):
+    limits = json.loads(credit_limits.REPORT.read_text())
+    for name in (*FOLLOWUPS, "test"):
         assert credit_contact.evaluate(name) == frozen[name]
+        assert credit_limits.evaluate(name) == limits[name]
