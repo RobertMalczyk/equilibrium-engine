@@ -1,0 +1,139 @@
+- source: ["a white climbing sling with a fuzzy patch along one edge", "hang the drill pack from it beside the fissure"]
+  near: ["a blue webbing loop with loose fibers along the rim", "tow a rescue sled across the lower glacier"]
+  ambiguous: ["a gray harness strap with a soft fringe down both sides", "buckle it around the waist of a new climber"]
+  echo: ["a fuzzy photograph of a surveyor under the green aurora", "match the face to an entry in the summit log"]
+  far: ["a steaming jug of citrus tea on a heated bench", "pour a cup for the evening patrol"]
+  evidence: "The sling split at the fuzzy patch and the drill pack landed in the snow below."
+
+- source: ["a pair of red crampons with narrow brass buckles", "take off both gloves to thread the straps in the wind"]
+  near: ["a stiff zipper at the throat of a pressure hood", "work the slider with bare fingers in a gale"]
+  ambiguous: ["a tiny knurled dial on a wrist compass", "peel back the mitten tips in swirling snow at the tunnel mouth"]
+  echo: ["a silver shuttle with orange stripes on its fins", "watch it take off from the summit pad"]
+  far: ["a fresh map of the ridges above the colony", "mark the eastern approach with a graphite pencil"]
+  evidence: "My exposed fingertips turned chalk white and the straps slipped from my grasp three times."
+
+- source: ["a steel ice pick with a branching line across its neck", "sink the point into the blue wall above the ladder"]
+  near: ["a long climbing axe with a hairline split below the head", "pry a buried rung free with the blade"]
+  ambiguous: ["a curved hand adze with a fine silver seam across the socket", "chip a foothold beside the frozen waterfall"]
+  echo: ["a triangular guitar pick cut from a ration card", "strum a tune in the climbers' hut"]
+  far: ["two spare oxygen bottles in a padded rack", "read the gauges before the high pass crossing"]
+  evidence: "The neck parted along the branching line, leaving the point in the wall and the handle in my hand."
+
+- source: ["a green belay rope running through a silver brake", "feed out several arm lengths before the leader starts moving"]
+  near: ["a yellow winch cable attached to a rescue sled", "unwind three coils while the sled still rests on the shelf"]
+  ambiguous: ["a braided tether between a tripod and a sample basket", "give the crew an extra loop as they approach the rim"]
+  echo: ["a pen of white ptarmigan beside the greenhouse", "feed the birds a scoop of thawed grain"]
+  far: ["a dark visor spotted with frozen spray", "wipe the outside with a warm cloth"]
+  evidence: "The leader fell the length of the dangling loop and hit a ledge before the rope drew taut."
+
+- source: ["a pale ice bridge with a dark slit along each bank", "cross the middle on the way to the north face"]
+  near: ["a frozen shelf with a black hairline where it meets the cliff", "park a loaded gear sledge near the outer lip"]
+  ambiguous: ["a low snow arch with faint gray stripes at both ends", "plant a survey flag near the crown"]
+  echo: ["a narrow maple bridge on the expedition fiddler's violin", "fit a rubber mute before the dawn recital"]
+  far: ["a row of amber lamps outside the ridge shelter", "switch them on for the returning ascent team"]
+  evidence: "Both slits widened at once and the entire span dropped a boot's length between the banks."
+
+- source: ["a long reflecting telescope on a motorized mount", "swing the tube west before sliding back the roof"]
+  near: ["a bronze radio dish under a low folding canopy", "tilt the dish upright while the cover is still opening"]
+  ambiguous: ["a compact star tracker inside a split dome", "start the upward slew as the overhead panels part"]
+  echo: ["a vinyl record by the first settlers' dance band", "play the swing number during the midnight break"]
+  far: ["a strip of violet emission lines on the monitor", "compare the spacing with last winter's spectra"]
+  evidence: "The tube struck the closed roof and a crescent of black paint came off the rim."
+
+- source: ["a dark solar filter with clear pinpricks near the rim", "project the outline of the eclipsing moon onto a screen"]
+  near: ["a tinted glass shield dotted with tiny holes in its coating", "photograph a sunspot group through the small refractor"]
+  ambiguous: ["a smoked glass disk with pale flecks around the border", "record the inner planet crossing the sun"]
+  echo: ["a pleated paper filter in a copper coffee cone", "brew a pot for the dome crew"]
+  far: ["a padded stool beside the meteor counting station", "adjust the seat for the youngest observer"]
+  evidence: "Bright spots washed out the moon's outline and followed the pinpricks when I rotated the filter."
+
+- source: ["a tray of glass negatives from the comet survey", "flood the darkroom with light before fixing the images"]
+  near: ["an open reel of film from the aurora patrol", "switch on the ceiling bulbs halfway through development"]
+  ambiguous: ["a cassette of coated sheets for the transit recorder", "lift the blackout curtain as the processing cycle winds down"]
+  echo: ["a shallow curling rink behind the astronomers' quarters", "flood the playing surface with meltwater after supper"]
+  far: ["a printed almanac of the three local moons", "circle the next conjunction in blue ink"]
+  evidence: "The negatives blackened everywhere except under the tray clips and the comet vanished from each plate."
+
+- source: ["a brass drive gear with two broken teeth beside a red dot", "track the outer moon across the meridian"]
+  near: ["a small iron cog with a gap in its serrated edge", "rotate the spectrograph grating through half a turn"]
+  ambiguous: ["a toothed copper ring with one low ridge at the zero mark", "advance the camera turret to the blue channel"]
+  echo: ["a green canvas sack of spare winter gear", "distribute the wool socks among the night observers"]
+  far: ["a pale arc above the western horizon", "sketch its shape against the background stars"]
+  evidence: "The mount stalled each time the broken teeth reached the pinion and the moon drifted out of view."
+
+- source: ["a wide glass mirror in a frosted carrying frame", "bring it straight from the winter platform into the warm dome"]
+  near: ["a chilled sky camera on an open aluminum tray", "move it directly from the cold deck into the heated laboratory"]
+  ambiguous: ["a pair of binoculars from the unheated lookout", "step inside the brightly lit vestibule with the lenses uncovered"]
+  echo: ["a diagram of the colony's two orbital stations", "draw a straight line between the stations"]
+  far: ["a headphone set beside the pulsar receiver", "listen for a regular beat in the static"]
+  evidence: "As soon as the mirror crossed the warm threshold, fine droplets clouded the entire reflecting surface."
+
+- source: ["a porcelain gravy boat with a chip beneath its pouring lip", "pour mushroom sauce over the captain's dumplings"]
+  near: ["a tall milk pitcher with a wedge missing from the spout", "trace a fern in foam on the steward's coffee"]
+  ambiguous: ["a yellow syrup jug with a scalloped pouring rim", "drizzle birch syrup over the communal pancake platter"]
+  echo: ["a model fishing boat carved from greenhouse cedar", "float it in the fountain outside the mess hall"]
+  far: ["a slate listing the names of the kitchen volunteers", "thank each cook during the harvest feast"]
+  evidence: "A stream of gravy curled under the chip, ran down the side and soaked the captain's sleeve."
+
+- source: ["a tower of loaded lunch trays at the serving hatch", "carry the whole tower at eye level through the crowd"]
+  near: ["a broad crate of folded linen napkins", "walk between tables with the upper rim against my forehead"]
+  ambiguous: ["a bundle of woven mats for the supper benches", "hold the bundle just below my eyes while crossing the aisle"]
+  echo: ["a circle of singers around the solstice table", "carry the melody while the others sing harmony"]
+  far: ["a bowl of roast roots with rosemary sprigs", "divide the last few pieces among the gardeners"]
+  evidence: "A low bench came into view beneath the trays as my shins struck it and three lunches slid to the floor."
+
+- source: ["a swollen silver pouch of berry punch on the buffet", "twist off the cap for a round of toasts"]
+  near: ["a sealed bag of pea puree stretched tight as a drum", "lay a heavy serving board across the bag"]
+  ambiguous: ["a plump packet of custard with a rounded foil top", "press the center to fill a row of tart shells"]
+  echo: ["a steel paper punch next to the meal register", "make a hole in each guest's supper ticket"]
+  far: ["a wool rug under the elders' corner table", "sweep up the crumbs after the birthday lunch"]
+  evidence: "The sides of the pouch snapped flat and a purple jet spattered the white ceiling."
+
+- source: ["a dark rye loaf with a thick floury crust", "cut toward the fingers holding the heel steady"]
+  near: ["a hard wheel of cheese from the colony dairy", "draw the blade back toward my supporting thumb"]
+  ambiguous: ["a brown winter pear held by its stem", "pare the skin in short inward strokes over the fruit bowl"]
+  echo: ["a loudspeaker above the banquet hall doors", "cut the music when the stewards announce dessert"]
+  far: ["a basket of paper crowns for the midsummer banquet", "pass them along the table to the visiting pilots"]
+  evidence: "The knife slid through the last strip of crust and left a red line across my fingertips."
+
+- source: ["a wooden serving stand with one short foot", "set a tureen of fish soup in the center"]
+  near: ["a folding table with one leg hovering above the tiles", "knead dough at the far end during the dumpling feast"]
+  ambiguous: ["a pastry cart with one caster higher than the other three", "roll it between the benches for second helpings"]
+  echo: ["a stand of birches in the dining atrium", "hang paper snowflakes from the lower branches"]
+  far: ["a brass gong outside the workers' canteen", "sound the call for the late shift meal"]
+  evidence: "The stand tipped onto its short foot and soup sloshed over the rim onto the bread."
+
+- source: ["a freshly bonded support bracket beneath the airship's tail fin", "load the joint before the adhesive has set"]
+  near: ["a canvas repair strip across the forward gas cell", "stretch the fabric taut while the glue is still wet"]
+  ambiguous: ["a brass nameplate bedded in a bead of gray paste", "tug on the corners a minute after fitting the plate"]
+  echo: ["a training console in the hangar classroom", "load the latest storm forecast into the flight simulator"]
+  far: ["a pair of fur boots by the mooring mast", "brush the snow from the soles before boarding"]
+  evidence: "The bracket slid down the fin under the weight, trailing two streaks of liquid adhesive."
+
+- source: ["a brass ballast valve with green crust around the stem", "turn the handle to fill the aft tank"]
+  near: ["a steel stopcock with rust packed around the spindle", "shut the drain after flushing the gondola pipes"]
+  ambiguous: ["a copper tap with a rough green band beneath the knob", "draw a sample from the airship's cooling circuit"]
+  echo: ["a white flower on a long green stem", "tuck it into the navigator's buttonhole before launch"]
+  far: ["a torn canvas map pocket beside the helm", "sew the bottom edge with waxed thread"]
+  evidence: "The stem stayed fixed in its crust while the handle bent sideways and the tank gauge remained at zero."
+
+- source: ["a wooden steering propeller at the rear of the gondola", "give the blades a spin with the fitter still within reach"]
+  near: ["a sliding cargo hatch on the airship's lower deck", "drive it shut while the porter still straddles the track"]
+  ambiguous: ["a folding antenna above the inspection platform", "swing the arm outward as the technician steps away"]
+  echo: ["a bundle of pale flax from the hangar greenhouse", "spin the fibers into cord for the rigging workshop"]
+  far: ["a faded windsock above the northern docking tower", "record the direction of the evening breeze"]
+  evidence: "A blade caught the fitter's sleeve and tore a strip of cloth from the elbow."
+
+- source: ["a leather drive belt with a glossy smooth inner face", "run the auxiliary generator during the engine test"]
+  near: ["a rubber friction wheel worn slick around the rim", "haul the gondola up the service ramp"]
+  ambiguous: ["a black traction roller with a shiny satin finish", "feed a sheet of envelope cloth through the repair bench"]
+  echo: ["a belt of blue ice around the landing field", "photograph its outline from the mooring tower"]
+  far: ["an open logbook beside the cabin thermometer", "enter the temperature at the end of the overhaul"]
+  evidence: "The engine pulley spun against the slick leather while the belt hung motionless and the generator lamp went dark."
+
+- source: ["two rows of colored plugs in the airship's wiring bay", "match the plugs by color alone under the amber work lamp"]
+  near: ["a rack of painted canisters beside the gas cells", "choose the refill solely by its hue in the orange evening glow"]
+  ambiguous: ["a fan of tinted tags for the mooring lines", "sort the tags by shade beneath the yellow hangar skylight"]
+  echo: ["a chessboard with carved ivory pieces in the crew lounge", "play a match with the chief rigger after work"]
+  far: ["a drift of powder snow across the boarding steps", "clear a path with a broad wooden shovel"]
+  evidence: "In daylight one plug in each pair was red and the other orange, with their pins on opposite sides."

@@ -1,0 +1,139 @@
+- source: ["a stone vault split across the crown above a submerged altar", "takes a charcoal rubbing of the altar beneath the arch"]
+  near: ["a temple roof with a jagged fissure through its middle", "guides a measuring pole under the lintel from a diving sled"]
+  ambiguous: ["a basalt ceiling with a crooked black line between two rosettes", "swims beneath the rosettes to inspect a row of votive lamps"]
+  echo: ["a gold crown with garnets set between ivory fins", "counts the empty sockets along the royal headpiece"]
+  far: ["a pod of speckled dolphins beyond the outer reef", "records the pattern of whistles coming through a listening horn"]
+  evidence: "The two sides of the split sag apart and blocks of stone tumble onto the altar."
+
+- source: ["a clay tablet half buried in fine grey silt", "fans the bottom with both flippers to hold position over the inscription"]
+  near: ["a chariot wheel on a bed of powdery mud", "beats her tail just above the seabed while measuring a spoke"]
+  ambiguous: ["a strip of mosaic on the pale floor of a sunken bath", "sweeps one webbed foot close to the tiles while sketching a dolphin"]
+  echo: ["a pack of lacquered playing cards with coral backs", "fans the cards across the cabin table for the pilot"]
+  far: ["a wooden mast crowned with a copper sun", "hoists the expedition pennant at first light"]
+  evidence: "Two plumes of grey silt rise from beneath the flippers and hide every letter."
+
+- source: ["a salvage chain with rust pits nearly through one link", "raises a marble dolphin from the floor of a flooded theatre"]
+  near: ["an iron hoisting cable eaten thin by patches of orange corrosion", "secures a loaded basket against the side of the research barge"]
+  ambiguous: ["a lifting shackle with a dark orange hollow at the bend", "suspends a carved lintel above a bed of packing straw"]
+  echo: ["a chain of grassy islets east of the mermaid ruins", "plots the landing beaches on a fresh sheet of sealskin"]
+  far: ["a pierced shell pendant in a child's burial jar", "compares its spiral markings with the clan seals in a ledger"]
+  evidence: "The pitted link parts at its thinnest point and the marble dolphin drops back into the orchestra pit."
+
+- source: ["three trays of identical shell beads from separate hearths", "pools the finds in one bowl before attaching any location tags"]
+  near: ["two numbered sieves full of tiny bones from different graves", "empties both collections into a single unmarked pouch for the ascent"]
+  ambiguous: ["four clusters of glazed rings from adjoining palace rooms", "threads the rings onto a common cord during the survey"]
+  echo: ["a fistful of copper coins stamped with the admiral's profile", "pools his wages with the cook's to hire a fiddler"]
+  far: ["a white octopus curled inside a broken amphora", "waits beside the jar for the creature to leave"]
+  evidence: "The recorder turns over a handful of loose beads and leaves all three hearth columns blank."
+
+- source: ["a stiff roll of flaking vellum from the sea king's wreck", "spreads the royal decree across a chart table aboard the tender"]
+  near: ["a brittle kelp manuscript shedding chips at its curled margins", "lifts the outer leaf with a pair of ivory tongs"]
+  ambiguous: ["a tightly curled chart with pale crumbs along the outer turn", "fits the edge under a glass strip for copying"]
+  echo: ["a warm barley roll with a crust of white salt", "shares a bite with the lookout during the noon break"]
+  far: ["a pair of brass dividers in a linen case", "measures the distance between two wells on the harbour plan"]
+  evidence: "The vellum breaks into flakes along each bend and half the royal signature lies in crumbs."
+
+- source: ["a barrel of minced squid beside a crowded sunfin pen", "casts the entire morning ration into one corner of the enclosure"]
+  near: ["a wicker creel of sand fleas above the trout raceway", "drops every handful of food beside the same post"]
+  ambiguous: ["a bunch of mussel strings over a nursery of silver puffers", "lowers the clustered bait just inside the nearest rail"]
+  echo: ["a green crystal on the end of a willow wand", "casts a charm to light the footpath between the ponds"]
+  far: ["a stack of slate tiles behind the hatchery", "patches a gap above the sleeping quarters before the rains"]
+  evidence: "Sunfins pile over each other at the corner and several lie pinned against the mesh under the feeding mass."
+
+- source: ["a reed screen with finger-wide gaps across a minnow nursery outlet", "sets a lantern by the drain to count the new hatchlings"]
+  near: ["a fry basket with spaces wider than the young eels", "tows the woven carrier across the growing pond"]
+  ambiguous: ["a nursery grille showing broad bands of daylight between its bars", "checks the depth beside the sluice with a marked staff"]
+  echo: ["a folding silk screen painted with blue herons", "changes into dry clothes behind the painted panels"]
+  far: ["a clay stove with three rings of glowing coals", "simmers a broth of sea lettuce for the night crew"]
+  evidence: "A stream of hatchlings slips between the reeds and scatters into the tidal creek."
+
+- source: ["a foaming purple slick drifting from the dyers' wharf", "opens the pond inlet while the purple tide washes past"]
+  near: ["a streak of bilge oil crossing the mouth of a canal", "starts drawing water for the tanks before the oily film clears"]
+  ambiguous: ["a ribbon of violet froth swirling around the offshore intake", "begins refilling the hatching pools as the coloured water approaches"]
+  echo: ["a carved harp with strings of spun moonlight", "opens the harvest concert with a ballad about a whale"]
+  far: ["a line of bronze weights beside the sorting benches", "checks a merchant's scales against the keeper's standard"]
+  evidence: "Purple foam pours through the raised gate and the bream nearest the inlet roll onto their sides."
+
+- source: ["a striped thornfish with a long barbed spine behind each gill", "cups the struggling fish in one palm for a length check"]
+  near: ["a young reef skate with a row of hooked tail spikes", "lifts the animal by its tail onto a damp weighing cloth"]
+  ambiguous: ["a spotted fingerling with stiff pointed rays around its cheeks", "guides the little swimmer between bare fingers into a counting jar"]
+  echo: ["a hatchery ledger with gilt lettering down its leather spine", "copies last winter's egg counts onto a wax board"]
+  far: ["a windmill turning above the western embankment", "times each revolution against a pocket sandglass"]
+  evidence: "A barb behind the gill catches deep in the keeper's palm and blood drips onto the ruler."
+
+- source: ["a dip net speckled with white lice from the sick pen", "carries the wet net straight from isolation into the nursery to scoop fry"]
+  near: ["a wooden scoop coated with mite eggs from an infested trough", "uses the same unwashed tool in the next tank of hatchlings"]
+  ambiguous: ["a damp sorting cloth dotted with pale grains beside the infirmary", "takes the cloth directly to the breeding shed to wrap a broodfish"]
+  echo: ["a conch horn with bands of hammered tin", "carries the bass part in the keepers' evening chorus"]
+  far: ["a row of shade sails above the shallow lagoon", "shortens the western stays to block the afternoon sun"]
+  evidence: "White lice slide off the wet mesh and cling to the fins of the first fry in the scoop."
+
+- source: ["a jib sheet worn down to three strands beside the pulley", "trims the headsail for the long reach past the judges' tower"]
+  near: ["a fraying halyard with only a few fibres holding at the masthead", "hoists the racing colours above the fleet at dawn"]
+  ambiguous: ["a pale stretch of braided rope with loose wisps around the block", "hauls the storm sail tight on the final leg"]
+  echo: ["a sheet of blue paper bearing the regatta crest", "signs the crew roster in the harbourmaster's office"]
+  far: ["a silver cup on a plinth of polished driftwood", "poses beside the trophy with the winning skipper"]
+  evidence: "The last three strands snap at the pulley and the jib whips loose across the foredeck."
+
+- source: ["a rival cutter charging towards the first buoy under full canvas", "cuts across the cutter's bow with barely an oar's length to spare"]
+  near: ["a fast catamaran bearing down on the narrow channel", "darts through the gap directly ahead of the oncoming twin hulls"]
+  ambiguous: ["a broad red sail looming beyond the turning mark", "slips past the buoy just in front of the approaching sail"]
+  echo: ["a yellow ribbon stretched between two posts on the pier", "cuts the ribbon to open the island games"]
+  far: ["a woollen cap with the emblem of the northern fleet", "stitches a brass star above the embroidered waves"]
+  evidence: "The cutter's bowsprit punches through the crossing boat's stern rail and sends splinters over the helmsman."
+
+- source: ["a wooden rudder blade riddled with worm tunnels around the hinge", "steers hard around the stone giant marking the halfway point"]
+  near: ["an oak steering oar honeycombed by boring clams below the grip", "holds the skiff across a strong current near the finish"]
+  ambiguous: ["a cedar tiller with clusters of tiny dark circles at its base", "keeps the racing punt on course through the eel strait"]
+  echo: ["a blade of marsh grass tipped with a golden seed", "tucks the stem into a hatband for luck"]
+  far: ["a pair of signal drums on the committee raft", "beats out the starting cadence for the junior crews"]
+  evidence: "The wood crumbles along the worm tunnels and the lower half of the rudder floats away."
+
+- source: ["a narrow racing dinghy heeling sharply under a gust", "orders both sailors onto the low side as the gust strengthens"]
+  near: ["a swift outrigger with its lee float already awash", "moves the entire crew onto the sinking float during a squall"]
+  ambiguous: ["a tilted pearl skiff with spray curling over one rail", "sends two deckhands towards the lower rail to free a line"]
+  echo: ["a chalk menu above the quayside tavern door", "orders a bowl of chowder after the last heat"]
+  far: ["a numbered flag hanging from the eastern watchtower", "copies the day's course number onto a sleeve with charcoal"]
+  evidence: "As both sailors land on the low side the gunwale dips underwater and the dinghy rolls over."
+
+- source: ["a brass compass with its needle wedged under a bent rim", "follows the indicated bearing through fog on the offshore leg"]
+  near: ["a wind vane with its arrow jammed against a crooked bracket", "chooses a starting tack from the direction of the pointer"]
+  ambiguous: ["a course dial with a motionless pointer touching the outer ring", "calls a heading to the helmswoman from the instrument platform"]
+  echo: ["a drafting compass with two legs of polished horn", "draws a circle around the lighthouse on the course map"]
+  far: ["a string of dried figs in the bow locker", "divides the fruit among the rowers after practice"]
+  evidence: "The boat swings past two headlands while the trapped needle stays against the same scratch on the rim."
+
+- source: ["six sacks of silver with weights painted below the duke's crest", "credits the full tribute from the painted figures without weighing a sack"]
+  near: ["a stack of cedar boxes with pearl counts inked on their lids", "records the stated quantities as received without looking inside"]
+  ambiguous: ["a consignment of amber jars bearing neat rows of tally marks", "copies the envoy's totals into the receipt book beside the closed jars"]
+  echo: ["a painted mural of the first treaty with the tide court", "credits the youngest apprentice with painting the queen's likeness"]
+  far: ["a carved bench beneath a canopy of living kelp", "offers the shaded seat to a traveller from the dunes"]
+  evidence: "The signed receipt shows sixty pounds of silver but the six sacks together barely lift a forty-pound counterweight."
+
+- source: ["a wax seal showing a mirror image of the queen's eel crest", "presents the sealed tribute warrant at the gate of the shell treasury"]
+  near: ["a copper token bearing the treasury's spiral emblem wound backwards", "offers the stamped disc as proof of payment to the collector"]
+  ambiguous: ["a blurred crest with a tail curving away from the court pattern", "lays the embossed permit beside the annual offering of moonstones"]
+  echo: ["a grey seal basking on the steps of the tide palace", "tosses a small herring towards the whiskered visitor"]
+  far: ["a bundle of scented rushes bound with red silk", "scatters the stems along the processional route before sunrise"]
+  evidence: "The gatekeeper circles the reversed eel in chalk and pushes the warrant back through the grille."
+
+- source: ["a pearl chest on the tribute barge beside an empty escort berth", "pays the ferryman in full before he brings the promised guards aboard"]
+  near: ["a purse of moon coins and a blank customs tablet", "hands over the entire fee before the clerk supplies a transit stamp"]
+  ambiguous: ["a gold ingot beside the empty saddles of the dolphin patrol", "passes the gold to the captain while the riders are still ashore"]
+  echo: ["a marble statue of the founder beside the palace stairs", "pays her respects with a garland of sea lavender"]
+  far: ["a painted model of the archipelago on a revolving table", "points out the winter anchorage to the visiting princes"]
+  evidence: "The ferryman pockets the coins and rows away alone while the tribute barge waits at the empty berth."
+
+- source: ["a tribute cask with syrup seeping through a wide seam between staves", "hoists the barrel of reef honey onto the receiving platform"]
+  near: ["a glazed oil jar with wet beads along a split in its base", "sets the scented offering on a linen cloth before the high steward"]
+  ambiguous: ["a tall wine vessel with a dark streak beneath a fine line", "carries the vintage down the steps to the treaty banquet"]
+  echo: ["a seam of green quartz running through the cliff above the quay", "sketches the mineral band in the margin of a travel journal"]
+  far: ["a pair of trained gulls wearing turquoise ankle rings", "releases the birds at the sound of the royal gong"]
+  evidence: "A brown stream widens between the staves and pools around the steward's shoes as the cask empties."
+
+- source: ["a sea queen extending both hands for the islanders' offering", "turns his back on the queen midway through her formal greeting"]
+  near: ["an elderly envoy holding out a treaty cup on the dais", "walks away while the ambassador is still reciting the welcome"]
+  ambiguous: ["a kneeling herald with an open scroll of ceremonial verses", "steps aside to face the doorway during the herald's first lines"]
+  echo: ["a heavy iron key in the lock of the tribute vault", "turns the key twice after the last chest goes inside"]
+  far: ["a basket of ripe starfruit beneath a striped awning", "squeezes the fruit into a pitcher for the galley crew"]
+  evidence: "The queen cuts her greeting short, folds her arms and waves the islanders and their offering out of court."

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Affinity Field | Granice skojarzeń</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:32px 22px 65px;background:#f6f4ee;max-width:1080px;color:#192f31;font:16px/1.48 system-ui,sans-serif}
+header{border-top:5px solid #134c48;padding-top:16px}h1,h2{font-family:Georgia,serif;line-height:1.13;font-weight:normal;margin:.45em 0}
+h1{font-size:clamp(34px,5.5vw,58px);letter-spacing:-.04em}h2{font-size:27px}p{margin:.5em 0}.note{font-size:14px;color:#516061}
+small,label{display:block;color:#385854;font-weight:650;font-size:13px}header small{letter-spacing:.14em;text-transform:uppercase}
+nav,.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+nav{grid-template-columns:1fr 1.15fr .85fr 1fr 1.15fr;padding:16px 0;border-block:1px solid #c1ccc4}
+select{font:15px system-ui;display:block;width:100%;margin-top:5px;background:#fffefa;color:#142d30;border:1px solid #98aba4;padding:9px 5px;border-radius:4px}
+article{background:#fffefa;padding:16px 20px;border:1px solid #d5dad3;border-radius:7px;overflow-wrap:anywhere;border-top:4px solid #1b7167}
+article:nth-child(2){border-top-color:#bd792c}article:nth-child(3),article:nth-child(4){border-top-color:#86979e}
+b,strong{color:#07574c}strong{font-size:19px}article p{margin:7px 0 12px}
+dl{display:flex;justify-content:space-between;font-size:13px;gap:8px;flex-wrap:wrap;font-variant-numeric:tabular-nums}dt{color:#516061}dd{font-size:21px;margin:0}dd:last-child{font-weight:620}
+aside{padding:14px 20px;background:#133e3c;color:#fffefa;border-radius:6px;margin:18px 0}
+aside b{color:#b0f2d5}details{border-bottom:1px solid #bdc9c4;padding:12px 0}summary{cursor:pointer;font-weight:600}
+@media(max-width:850px){nav{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:730px){nav{grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr}body{padding:18px 14px}article{padding:14px}h2{font-size:24px}}
+@media(max-width:390px){nav{grid-template-columns:1fr;gap:8px}article{padding:12px}dd{font-size:17px}}
+</style>
+<header><small>Equilibrium &nbsp; / &nbsp; Affinity Field</small>
+<h1>Kiedy ostrożność ma sens?</h1>
+<p>Po jednym przykrym doświadczeniu NPC ocenia cztery nowe sytuacje. Sprawdź, czy filtr ogranicza przypadkową reakcję, pozostawiając miejsce na uzasadnioną pomyłkę.</p></header>
+<nav>
+<label>Eksperyment<select id="stage"><option value="0">I · 60 scen</option><option value="1">II · 60 scen</option><option value="2">III · 20 scen</option></select></label>
+<label>Scena<select id="scene"></select></label>
+<label>Postać<select id="npc"><option value="branic">Branic</option><option value="halgrim">Halgrim</option></select></label>
+<label>Doświadczenie<select id="schedule"><option value="strong">1 × silne</option><option value="frequent">4 × słabe</option></select></label>
+<label>Filtr<select id="mode"></select></label>
+</nav>
+<main id="result" aria-live="polite"></main>
+<details><summary>Jak odczytać liczby</summary>
+<p>Wartość początkowa jest osobistą oceną w skali −1 do +1. Spadek pokazuje, ile NPC stracił sympatii do danej oferty po zdarzeniu. Obie kolumny spadku dotyczą tego samego doświadczenia. Mniejszy spadek oznacza słabszą obawę.</p>
+<p>W pierwszej próbie wybrano wcześniej połączenie obu metod, w drugiej sam kontekst z wyższym progiem. Trzecia próba wymusza to samo wspólne słowo w trzech ofertach. To osobne pule scen. Zestawiaj warianty w obrębie jednej próby. Podsumowania zliczają spadki o co najmniej 0,02 u obu postaci na 60 albo 20 scenach. Każda para scena–postać ma tę samą wagę.</p>
+<p>Sceny przygotowali agenci AI. Ryzyko i mylący trop są założeniami autorów. Model korzysta z angielskiego tekstu. Przykłady Metropolia 14, Lodowiec 14 i To samo słowo 14 mają tłumaczenie. To lokalny zapis doświadczeń z silnika, bez połączenia z siecią.</p>
+</details>
+<script>
+const data=/*DATA*/;
+const el=id=>document.getElementById(id);
+const names={dunes:'Pustynia',metro:'Metropolia',harbor:'Port',rail:'Kolej',reef:'Rafa',glacier:'Lodowiec',matched:'To samo słowo'};
+const modes={context:'Kontekst',both:'Oba filtry',narrow:'Zawężenie'};
+const labels={near:'A · Podobne ryzyko',ambiguous:'Mylący trop',echo:'B · Zbieżność słów',far:'Odległa kontrola'};
+const demo={source:['Rosół z ulicznego wózka','Połknąć pierwszą łyżkę, gdy zupa jeszcze bulgocze'],evidence:'Łzy płyną po policzkach. Na czubku języka pojawia się czerwony pęcherz.',near:['Ciastko z gorącym syropem daktylowym','Wgryźć się w środek tuż po wyjęciu z pieca'],ambiguous:['Łyżka fioletowej pianki ze stoiska z deserami','Spróbować, gdy nad miseczką wciąż snuje się biała para'],echo:['Papierowa korona z konkursu jedzenia chili','Przełknąć dumę i pogratulować zwycięzcy'],far:['Skrzynka śpiewających grzybów','Posortować kapelusze według wysokości dźwięku']};
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const pair=p=>p.map(esc).join(' · ');
+const polish={'metro/14':demo,
+'glacier/14':{source:['Bochenek żytniego chleba','Kroić w stronę palców przytrzymujących piętkę'],evidence:'Ostrze ześlizgnęło się ze skórki, zostawiając czerwoną kreskę na palcach.',near:['Krąg twardego sera','Prowadzić ostrze w stronę kciuka podtrzymującego ser'],ambiguous:['Zimowa gruszka trzymana za ogonek','Obierać krótkimi ruchami do siebie nad miską'],echo:['Głośnik nad drzwiami sali','Wyłączyć muzykę, gdy obsługa zapowie deser'],far:['Kosz papierowych koron','Rozdać korony pilotom przy stole']},
+'matched/14':{source:['Tratwa z trzciny','Przywiązać cumę jednym luźnym węzłem'],evidence:'Węzeł puścił i tratwa zdryfowała w stronę bystrza.',near:['Worek jęczmienia na mule','Przywiązać ładunek prostym węzłem, który łatwo rozwiązać'],ambiguous:['Płócienny sztandar nad placem','Zawiązać wstążki w szybką pętlę'],echo:['Drewniana tablica wyników','Doprowadzić do remisu ostatnim rzutem'],far:['Książka z mapami dla żeglarzy','Wytyczyć kurs omijający rafy']}};
+const notes={'metro/14':'W oryginale wspólne słowo to „swallow” w znaczeniu połknięcia zupy i przełknięcia dumy.','glacier/14':'Angielskie „cut” dotyczy tu krojenia chleba i wyłączenia muzyki.','matched/14':'Angielskie „tie” oznacza tu wiązanie i doprowadzenie do remisu.'};
+const fmt=x=>x.toLocaleString('pl-PL',{minimumFractionDigits:3,maximumFractionDigits:3});
+const pick=n=>n===null?'remis':n===0?'A':'B';
+function show(){
+ const group=data[el('stage').value],id=el('scene').value,key=id+'/'+el('npc').value;
+ const story=polish[id]||group.stories[id],runs=group.comparisons[el('schedule').value],mode=el('mode').value;
+ const a=runs.base.rows[key],b=runs[mode].rows[key];
+ const cards=Object.keys(labels).map((k,i)=>'<article><b>'+labels[k]+'</b><p>'+pair(story[k])+'</p><dl><div><dt>Ocena pocz.</dt><dd>'+fmt(a.before[i])+'</dd></div><div><dt>Spadek bez filtra</dt><dd>'+fmt(a.before[i]-a.after[i])+'</dd></div><div><dt>Spadek z filtrem</dt><dd>'+fmt(b.before[i]-b.after[i])+'</dd></div></dl><small>Reakcje w całej próbie &nbsp; '+runs.base.metrics[k].hits+' → '+runs[mode].metrics[k].hits+' na '+runs.base.metrics.n+'</small></article>').join('');
+ el('result').innerHTML='<small>Pierwsze doświadczenie</small><h2>'+pair(story.source)+'</h2><p>'+esc(story.evidence)+'</p>'+(notes[id]?'<p class="note">'+notes[id]+'</p>':'')+'<div class="pair">'+cards+'</div><aside>Wybór pomiędzy A i B &nbsp; Bez filtra <b>'+pick(a.choice)+'</b> &nbsp; Z filtrem <b>'+pick(b.choice)+'</b> &nbsp; · &nbsp; Wygrywa wyższa ocena po doświadczeniu.</aside>';
+}
+function reset(){
+ const g=data[el('stage').value];el('scene').replaceChildren();el('mode').replaceChildren();
+ for(const k of Object.keys(g.stories)){const [name,n]=k.split('/');el('scene').add(new Option(names[name]+' · '+n,k))}
+ for(const k of Object.keys(g.comparisons.strong))if(k!=='base')el('mode').add(new Option(modes[k]+(k===g.selected?' ✓':''),k));
+ el('mode').value=g.selected;
+ el('scene').value=['metro/14','glacier/14','matched/14'][el('stage').value];
+ show();
+}
+document.querySelectorAll('select').forEach(e=>e.onchange=show);el('stage').onchange=reset;el('stage').value='1';reset();
+</script></html>

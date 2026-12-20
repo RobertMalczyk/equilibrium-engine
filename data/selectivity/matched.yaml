@@ -1,0 +1,139 @@
+- source: ["a yew bow with a hairline split at the grip","test the draw beside the fletcher's bench"]
+  near: ["a hunting bow with a cracked handle","aim at a hare in the clearing"]
+  ambiguous: ["a maple bow bearing a fine dark line near the palm","practice shooting straw figures behind the barn"]
+  echo: ["the gilded bow of a river barge","paint the figurehead before the regatta"]
+  far: ["a basket of pale yellow pears","bake the fruit in a stone oven"]
+  evidence: "The wood opened at the split and a sliver pierced my thumb."
+
+- source: ["a folded contract from the miller","sign the lease without reading its smallest clauses"]
+  near: ["a printed form for the foundry","sign the agreement before checking the fine print"]
+  ambiguous: ["a parchment from the village elders","sign a short petition after skimming the heading"]
+  echo: ["a lantern in a mountain refuge","sign a silent greeting to the deaf visitor"]
+  far: ["a turquoise bead on braided silk","thread the pendant onto a necklace"]
+  evidence: "The miller showed me a line at the bottom charging double rent in winter."
+
+- source: ["a chipped brass key with a bent tooth","unlock the baker's old cellar door"]
+  near: ["an iron key missing part of a notch","open a strongbox in the counting room"]
+  ambiguous: ["a recently cut key with an uneven edge","turn the lock on the stable gate"]
+  echo: ["a low ivory key on the organ","play a deep note for the congregation"]
+  far: ["a rough woolen sock with patches","dry the laundry beside the stove"]
+  evidence: "The bent tooth broke off and jammed the lock."
+
+- source: ["a sealed purse of copper coins","trust an unknown porter to guard my savings"]
+  near: ["a crate of rare glass lenses","trust a stranger with valuable cargo overnight"]
+  ambiguous: ["a travel bag tied with linen","trust the newly hired attendant with our luggage"]
+  echo: ["a stone platform overlooking the sea","trust my balance while turning on the narrow ledge"]
+  far: ["a bundle of freshly picked herbs","hang them by the kitchen window"]
+  evidence: "I found the porter at the gaming table spending coins from my purse."
+
+- source: ["a copper pipe showing green corrosion at the joint","fill the courtyard fountain before sunset"]
+  near: ["a water pipe with rust around a coupling","irrigate the greenhouse beds on a timer"]
+  ambiguous: ["a narrow pipe edged with turquoise stains","feed the bathhouse from a hillside spring"]
+  echo: ["a curved tobacco pipe carved from cherrywood","light the fragrant leaves after supper"]
+  far: ["a woven banner with three gold stars","wave the flag at the runners"]
+  evidence: "The green joint split and sprayed a thin stream across the hall."
+
+- source: ["a handcart loaded with round cheeses","cross a flooded ford below the warning marker"]
+  near: ["a sturdy coach carrying several musicians","cross a swollen stream against posted advice"]
+  ambiguous: ["a low bridge between two fields","cross the shallows beside a faded red flag"]
+  echo: ["a white sheet of accounting paper","cross the cancelled items off the list"]
+  far: ["an unopened box of small bells","decorate the door for the winter feast"]
+  evidence: "The current lifted the wheels and swept the cart downstream."
+
+- source: ["a rusty spring inside a mechanical latch","release the bolt to free the hatch"]
+  near: ["a coiled spring pitted by moisture","reset a folding trap in the marsh"]
+  ambiguous: ["a tiny spring with a brown mottled surface","rewind an antique clock before bed"]
+  echo: ["a clear spring at the foot of the ridge","draw drinking water for the climbers"]
+  far: ["a printed booklet of unfamiliar songs","learn a tune for the audition"]
+  evidence: "Rust flakes flew as the coil snapped against my wrist."
+
+- source: ["a canvas tent beside the reservoir","pitch the shelter beneath a visibly dead limb"]
+  near: ["a bedroll on a forest clearing","pitch a camp under rotting branches"]
+  ambiguous: ["a striped awning rolled into a bundle","pitch the canopy beside a leafless oak"]
+  echo: ["a leather ball with faded seams","pitch a slow curve to the batter"]
+  far: ["a pot of rich lentil stew","serve lunch to the village council"]
+  evidence: "A rotten branch fell through the roof during the night."
+
+- source: ["a long iron chain with a cracked link","lower an anchor into the bay"]
+  near: ["a lifting chain with a fractured loop","hoist sandstone onto the tower scaffold"]
+  ambiguous: ["a heavy chain with a black seam across one ring","secure a load of timber to the wagon"]
+  echo: ["a distant chain of snow capped peaks","sketch the skyline from the terrace"]
+  far: ["a silver coin bearing an owl","pay a ferryman for the crossing"]
+  evidence: "The cracked link snapped and the anchor sank beyond reach."
+
+- source: ["a note describing the captain's illness","share a confidence in a crowded tavern"]
+  near: ["a sealed map of the hideout","share a secret among unfamiliar listeners"]
+  ambiguous: ["a list of names in code","share sensitive news near the open shutters"]
+  echo: ["a platter of sweet almond cakes","share the pastries equally among the children"]
+  far: ["an empty wicker basket beside the well","patch the torn base with willow strips"]
+  evidence: "A stranger at the next table repeated the private news to the harbor guard."
+
+- source: ["a wax seal with a chipped outer ring","deliver the royal dispatch past the sentries"]
+  near: ["a broken seal on an official envelope","present proof of identity at a hearing"]
+  ambiguous: ["a slightly uneven seal on a travel permit","request entry into the walled town"]
+  echo: ["a spotted seal on a floating iceberg","count marine mammals from the research vessel"]
+  far: ["a copper kettle on a kitchen shelf","boil tea for the new apprentice"]
+  evidence: "The guards rejected the letter when they noticed the missing piece of wax."
+
+- source: ["a leather harness carrying bags of salt","load all the weight on the donkey's left side"]
+  near: ["a flatboat filled with clay jars","load the entire cargo toward a single rail"]
+  ambiguous: ["a small pack on a bicycle","load a heavy parcel into the right pannier"]
+  echo: ["a stack of punched cards in a cabinet","load a program into the counting machine"]
+  far: ["a pair of black dancing shoes","polish the heels before the performance"]
+  evidence: "The donkey rolled sideways under the uneven burden and scattered the salt."
+
+- source: ["a glass lens with a star shaped crack","study the moon through a telescope"]
+  near: ["a camera lens with a spreading fracture","photograph the nesting falcons from afar"]
+  ambiguous: ["a polished lens showing thin radial lines","examine a specimen on the laboratory slide"]
+  echo: ["a curved lens of sand beneath clay","map the layers in the excavated bank"]
+  far: ["a fleece blanket trimmed with satin","wrap the sleeping child before departure"]
+  evidence: "Several shards came loose from the star shaped crack and cut my brow."
+
+- source: ["a raft built from hollow reeds","tie the mooring rope with a single loose knot"]
+  near: ["a sack of barley on a mule","tie the fastening cord in a simple slipknot"]
+  ambiguous: ["a canvas banner above the square","tie the supporting ribbons in a quick loop"]
+  echo: ["a wooden scoreboard beside the court","tie the game with a final shot"]
+  far: ["a bowl of porridge with walnuts","add cinnamon to the morning meal"]
+  evidence: "The knot slipped free and the raft drifted into the rapids."
+
+- source: ["a weathered bat with a splintered handle","hit the practice ball against the wall"]
+  near: ["a cricket bat with rough wooden shards","demonstrate a defensive stroke to beginners"]
+  ambiguous: ["a new bat with raised grain on the grip","swing at the first pitch of the season"]
+  echo: ["a sleeping bat with folded leathery wings","count the animals hanging in the tunnel"]
+  far: ["a spool of green embroidery thread","stitch a leaf onto the apron"]
+  evidence: "A long splinter from the handle lodged in my palm."
+
+- source: ["a letter announcing a surprise celebration","post the invitation where the guest of honor can see it"]
+  near: ["a sheet detailing a secret rehearsal","post confidential plans in a public hallway"]
+  ambiguous: ["a notice listing private appointments","post the schedule beneath a transparent cover"]
+  echo: ["a narrow gate in a stone wall","post a sentry beside the entrance at dusk"]
+  far: ["a bundle of oats wrapped in paper","feed the ponies after the morning ride"]
+  evidence: "The intended guest read the announcement on the public board and the surprise was ruined."
+
+- source: ["a cracked screen with jagged glass edges","swipe through photographs on a handheld tablet"]
+  near: ["a shattered screen with sharp fragments","type a message on the ticket terminal"]
+  ambiguous: ["a glossy screen with a spiderweb marking","trace a route on an electronic map"]
+  echo: ["a woven screen dividing the banquet room","hide the musicians before the ceremony"]
+  far: ["a fresh bundle of white asparagus","grill the vegetables over hot coals"]
+  evidence: "A loose sliver from the glass cut the tip of my finger."
+
+- source: ["a barrel marked with the brewery crest","tap the contents before releasing the built up pressure"]
+  near: ["a metal tank full of sparkling cider","tap the supply without venting excess gas"]
+  ambiguous: ["a tall cask bulging at the ends","tap the vessel after opening a tiny valve"]
+  echo: ["a polished drum beside the conductor","tap the rhythm of a marching tune"]
+  far: ["a stack of lost property receipts","sort the slips in alphabetical order"]
+  evidence: "The bung flew across the room and foam covered my face."
+
+- source: ["a stone arch with a crumbling keystone","walk beneath the entrance to the fortress"]
+  near: ["a brick arch shedding chunks of mortar","set up a fruit stall underneath the bridge"]
+  ambiguous: ["a plaster arch showing powdery white streaks","hang a garland across the ballroom doorway"]
+  echo: ["the high arch of a leather sandal","measure the fit for a new customer"]
+  far: ["a narrow book of navigational charts","plot a course past the reefs"]
+  evidence: "The keystone came loose and a block fell onto my shoulder."
+
+- source: ["a velvet bag of silver counters","leave the valuables unattended in a busy plaza"]
+  near: ["a tray of jeweled silver brooches","leave precious goods unguarded at the fair"]
+  ambiguous: ["a satchel of stamped copper tokens","leave the pouch beside a dozing friend"]
+  echo: ["a painted ferry at the quay","leave the harbor on the evening tide"]
+  far: ["a tray of seedlings beside a window","mist the soil after the sun sets"]
+  evidence: "I turned back to find the bag open and the counters gone."

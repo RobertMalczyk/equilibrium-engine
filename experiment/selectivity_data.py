@@ -17,6 +17,8 @@ from experiment.preference_data import ROOT, cue_id
 DATA = ROOT / "data/selectivity"
 DEV = "valley"
 FRESH = ("dunes", "metro", "harbor")
+REPLICATION = ("rail", "reef", "glacier")
+MATCHED = ("matched",)
 OLD = ("test", *FOLLOWUPS)
 ROLES = ("near", "ambiguous", "echo", "far")
 FIT = ROOT / "experiment/selectivity_fit.json"
@@ -143,6 +145,8 @@ def audit(names, encode=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--embed", action="store_true")
-    parser.add_argument("--worlds", nargs="+", default=(*OLD, DEV, *FRESH))
+    parser.add_argument(
+        "--worlds", nargs="+", default=(*OLD, DEV, *FRESH, *REPLICATION, *MATCHED)
+    )
     args = parser.parse_args()
     audit(args.worlds, local_encoder() if args.embed else None)

@@ -1,0 +1,139 @@
+- source: ["a hoisting chain with daylight through the weld of one link", "lift a driving wheel clear of the pit rails"]
+  near: ["a sling of iron loops with a gap at one joint", "drag a cold boiler shell along greased skids"]
+  ambiguous: ["a tackle chain with a dark line across one link", "suspend an axle above the fitting bench"]
+  echo: ["a chain of blue lakes on the surveyor's map", "trace the proposed branch line along the shore"]
+  far: ["two paper packets of powdered rouge", "polish the brass numerals on a new engine"]
+  evidence: "An iron link lay open like a horseshoe beside the wheel buried in the pit boards."
+
+- source: ["the long brass lever of the steam hammer", "drop the hammer at a wave from the next bay"]
+  near: ["a coupling pin through the drawbar of a loaded wagon", "uncouple the wagon at a shout from the adjoining track"]
+  ambiguous: ["the black crank of a travelling crane", "begin winding at a nod from across two benches"]
+  echo: ["a narrow zinc trough full of water", "make a wave with one stroke of a model paddle"]
+  far: ["a bundle of short chalk sticks in brown paper", "mark out the holes for a row of rivets"]
+  evidence: "The hammer flattened the smith's tongs as the waving man pointed past me to the crane driver."
+
+- source: ["a pine ladder with worm tracks under the flaking varnish", "climb to the top of a cold boiler"]
+  near: ["an oak trestle shedding fine dust from tiny burrows", "lay a set of iron brake shoes across its top"]
+  ambiguous: ["a scaffold plank dotted with neat pinholes along one edge", "walk across the gap between two engine frames"]
+  echo: ["a polished steel worm on the lathe's feed shaft", "turn the handle for the watching apprentices"]
+  far: ["a stoneware jar of thick yellow grease", "coat the inside of a spare axle box"]
+  evidence: "The snapped rung showed little tunnels all the way through its powdery core."
+
+- source: ["a threaded brass plug for the boiler drain", "drive it in with a wrench after it catches crooked"]
+  near: ["an iron cap for the tender outlet", "force another turn with tongs despite the slant of the cap"]
+  ambiguous: ["a new steel nut on a carriage bolt", "keep turning through a faint drag on the first turn"]
+  echo: ["a pair of chestnut horses in the works yard", "drive them round to the goods gate"]
+  far: ["a square card punched with three sizes of hole", "sort the loose washers into shallow trays"]
+  evidence: "A bright curl of brass hung from the flattened threads of the tilted plug."
+
+- source: ["a tin of lamp oil with a wet seam down one side", "carry it from the stores to the night watchman's hut"]
+  near: ["a copper fuel can beaded with liquid along its soldered joint", "set it on the shelf above the waste cotton"]
+  ambiguous: ["a small oil drum with a dark streak under the bottom hoop", "roll it across the freshly swept boards"]
+  echo: ["a lump of coal with a thin seam of shale", "show the new stoker how to sort his fuel"]
+  far: ["a pair of round spectacles in a lined case", "read the maker's stamp on a valve"]
+  evidence: "A trail of oily drops crossed the yard and a fresh bead swelled halfway down the seam."
+
+- source: ["two canvas bundles of striped tent cloth", "trust a stranger with both bundles on the strength of his gold braid"]
+  near: ["a wicker hamper of spangled riding coats", "hand it to an unknown man because he wears a porter's coat"]
+  ambiguous: ["the band's travelling trunk of brass horns", "release it to a liveried boy carrying the bandmaster's cane"]
+  echo: ["a white pony with a long flaxen mane", "braid the mane with ribbons for the procession"]
+  far: ["a dozen short pegs carved from ash", "pace out the ring on the fairground grass"]
+  evidence: "The tent master arrived with his empty cart as the stranger tossed off the braided coat and boarded a departing train with both bundles."
+
+- source: ["a trapeze bar with one long splinter standing proud", "catch it barehanded at the end of a swing"]
+  near: ["an oak balancing pole with a raised sliver along its shaft", "slide a palm down the wood to find the middle"]
+  ambiguous: ["a polished ash hoop with a narrow ridge in the grain", "spin it between the fingers during the parade"]
+  echo: ["a bar of yellow soap beside the horse trough", "wash the clown's stockings in a pail"]
+  far: ["a printed timetable folded into quarters", "choose the morning train for the advance party"]
+  evidence: "A thin strip of wood stuck out of the acrobat's bleeding palm."
+
+- source: ["a dappled ring horse in a blue headstall", "creep up directly behind it and slap its rump without warning"]
+  near: ["a grey cart mule between the wagon shafts", "come silently to its heels and lift the strap beneath its tail"]
+  ambiguous: ["a piebald mare facing the stable tent", "reach from behind for her tail as she turns to look"]
+  echo: ["a stack of cream handbills on the printer's table", "slap fresh paste on the back of each bill"]
+  far: ["a velvet bag of numbered bone counters", "draw lots for the order of the acts"]
+  evidence: "Both hind feet flew up and a muddy hoofprint appeared on the groom's torn sleeve."
+
+- source: ["a scarlet sash with red dust on its tissue wrapping", "tie it over the white satin of a riding dress"]
+  near: ["a blue velvet cape with indigo smudges on its packing paper", "pack it against cream tights in the wardrobe trunk"]
+  ambiguous: ["a green plume with a faint tint on its paper sleeve", "tuck it into the ivory folds of the conjurer's turban"]
+  echo: ["a sticking sash in the station waiting room", "prop it open while the elephants pass"]
+  far: ["a row of small bells on a wooden frame", "play the opening notes of the march"]
+  evidence: "A band of red crossed the white bodice exactly where the sash had lain."
+
+- source: ["a fresh poster for the first night in town", "bill the opening show before the railway agent confirms our arrival"]
+  near: ["a crate of folding seats hired from the town hall", "promise their return by noon while freight arrangements remain unsettled"]
+  ambiguous: ["a stack of blank tickets for the animal parade", "print the hour from a pencilled timetable bearing the station stamp"]
+  echo: ["a wagonload of straw for the elephant's bedding", "bill the menagerie keeper for the last three bales"]
+  far: ["a bright tin mirror on a folding stand", "paint a pair of tall eyebrows above the clown's own"]
+  evidence: "At the advertised hour the crowd faced an empty field and the cage wagons stood three towns away."
+
+- source: ["a white soup plate with a sharp chip in the rim", "pass it to the passenger beside the window"]
+  near: ["a cut glass tumbler with a jagged notch at the lip", "take a sip of water between courses"]
+  ambiguous: ["a porcelain teacup with a little crescent missing from the gilt edge", "drink the last of the tea before the junction"]
+  echo: ["a copper plate engraved with the dining saloon's crest", "print a dozen menu cards for the evening train"]
+  far: ["a sprig of mint in a damp napkin", "garnish the lamb on the carving trolley"]
+  evidence: "A fine cut opened across the passenger's thumb where it had met the broken glaze."
+
+- source: ["a tall silver pot of fresh coffee", "fill the cups to the brim just before a sharp bend"]
+  near: ["a blue tureen of clear beef broth", "ladle soup right to the lip as the coach enters a curve"]
+  ambiguous: ["a little jug of cream from the station dairy", "fill it nearly to the top as the track seems to bend"]
+  echo: ["a felt hat left on the corner seat", "brush the brim with a soft clothes brush"]
+  far: ["three boiled eggs in a folded cloth", "count out one for each child at breakfast"]
+  evidence: "As the carriage leaned into the bend, brown crescents spread across the cloth beside every saucer."
+
+- source: ["a vinegar bottle with a loose silver spout in its neck", "tip a few drops over the captain's salad"]
+  near: ["a pepper shaker with its cap hanging by one thread", "give it a brisk shake over the poached eggs"]
+  ambiguous: ["a tin sugar dredger with a slightly tilted top", "dust the fritters on the pastry tray"]
+  echo: ["a silk scarf round the steward's neck", "fasten it with a plain silver pin"]
+  far: ["a railway guide with a green cloth cover", "look up the fare to the seaside terminus"]
+  evidence: "The silver spout lay in the lettuce beneath a pool of vinegar."
+
+- source: ["a handwritten supper bill for Mr Brown", "charge the meal to the first Brown on the passenger list"]
+  near: ["a sealed note for a traveller named Harris", "give it to the first diner answering to that surname"]
+  ambiguous: ["a leather purse stamped with a family name", "return it to the first matching diner after he describes the clasp"]
+  echo: ["a little coal stove beneath the warming shelf", "charge the grate with a scoop of coke"]
+  far: ["a wheel of pale cheese on a wooden board", "slice thin wedges for the bread basket"]
+  evidence: "A second Mr Brown held up the matching supper ticket while the first pushed the bill away."
+
+- source: ["a tall wineglass with a foot that rocks on the table", "set it beside the window for the next course"]
+  near: ["a slender flower vase with an uneven base", "arrange three long roses in it during the journey"]
+  ambiguous: ["a silver candlestick with a faint slant to its pedestal", "light the taper as the train leaves the platform"]
+  echo: ["a little black spaniel at the foot of the table", "offer it a scrap of cold roast beef"]
+  far: ["a brass punch on the steward's watch cord", "cancel the luncheon vouchers after the pudding"]
+  evidence: "At the first jolt the glass tipped onto its side while its neighbours stood upright."
+
+- source: ["a black iron grate in the hotel parlour", "shut the damper while red coals still glow"]
+  near: ["a kitchen range behind the breakfast room", "close the flue before the embers have died"]
+  ambiguous: ["a brick oven in the hotel bakehouse", "slide the vent nearly closed just after the last flame disappears"]
+  echo: ["a square piano with yellowed ivory keys", "lift a sticking damper to tune a bass note"]
+  far: ["two linen towels embroidered with the hotel crest", "lay them beside the basin for an overnight guest"]
+  evidence: "Grey smoke rolled out above the grate and spread along the parlour ceiling."
+
+- source: ["a guest register with a loose leaf at the binding", "enter the names of the late train passengers"]
+  near: ["a stitched receipt book with one page hanging by a thread", "copy the week's carriage charges onto that sheet"]
+  ambiguous: ["a reservation ledger with a slight gap at the spine", "pencil in three rooms for the survey party"]
+  echo: ["a glossy bay leaf beside the kitchen scales", "drop it into the stock for tomorrow's soup"]
+  far: ["a long brass telescope on the hotel terrace", "watch the mail train cross the distant viaduct"]
+  evidence: "The sheet bearing the new names lay under the desk between two muddy bootprints."
+
+- source: ["a heavy flatiron fresh from the laundry stove", "press one spot on the tablecloth throughout the porter's long story"]
+  near: ["a brass bed warmer full of hot coals", "keep it against one fold of sheet while fetching the pillows"]
+  ambiguous: ["a little iron for the chambermaids' linen caps", "pause on one pleat for a count of three"]
+  echo: ["a station clerk taking breakfast by the bay window", "press him for news of the delayed express"]
+  far: ["a stone jar of pickled onions", "serve a spoonful with the cold ham"]
+  evidence: "A brown triangle the size of the iron marked the middle of the cloth."
+
+- source: ["a hallway rug with two corners curling upwards", "cross it with a guest's trunk in both hands"]
+  near: ["a strip of matting with one end buckled high", "wheel a loaded tea trolley over it"]
+  ambiguous: ["a braided runner showing a shallow ripple at the edge", "walk along it in the dim light before dawn"]
+  echo: ["a pair of curling tongs on the dressing table", "shape a guest's ringlets for the winter ball"]
+  far: ["a wax seal on a letter from the stationmaster", "open the envelope beside the reading room fire"]
+  evidence: "The porter's toe caught under the raised corner and the trunk landed on the hall tiles."
+
+- source: ["a shallow washbasin full of grey water", "throw the contents from an upper window without looking below"]
+  near: ["a rolled length of worn bedroom carpet", "let it fall from the laundry balcony without checking the yard"]
+  ambiguous: ["a pillowcase stuffed with soiled towels", "drop it down the linen chute after a quick glance inside"]
+  echo: ["a heavy oak door between the pantry and the hall", "throw the bolt before leaving for the night"]
+  far: ["a bowl of damsons from the kitchen garden", "count out six for each little fruit tart"]
+  evidence: "A traveller on the steps stood dripping beside a sodden copy of the railway news."

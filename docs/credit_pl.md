@@ -96,6 +96,8 @@ Przy kilku zdarzeniach zbierz źródła w jednym wywołaniu `on_contact` i przek
 
 ## Następny eksperyment
 
+[Wyniki kolejnych prób selektywności](selektywnosc_pl.md) obejmują 160 nowych scen z rozdzieleniem wiarygodnych pomyłek i przypadkowych zbieżności słów.
+
 1. **Najpierw ograniczyć fałszywe skojarzenia czynności.** Zestawić podobną czynność w innych słowach i czynność różną, ale podobnie opisaną. Dodać ocenę drugiej oferty do warunków wyboru modelu. Sprawdzić, czy po zawężeniu wpływu nadal przechodzą progi wyboru na nowym zbiorze. Na orbicie poprawna przyczyna sama nie wystarczyła.
 2. **Sprawdzić różne opisy tej samej rutyny.** Zestawić cztery zakupy na tych samych warunkach z czterema parafrazami warunków na różnych przedmiotach. Dodać przykłady podobne tylko powierzchownie. Mierzyć pierwszy impuls oraz zmianę wyboru wobec piątej, wcześniej niespotkanej sytuacji.
 3. **Zebrać niezależne wybory ludzi.** Pokazać każdej osobie wyłącznie jedną wersję historii, bez oznaczeń oczekiwanego wyboru. Porównać zmiany preferencji w rozkładzie odpowiedzi oraz trwałość między sesjami. Obecne testy mierzą zgodność z projektem gry, a związek tej miary z ludzkim zachowaniem pozostaje otwarty.

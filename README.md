@@ -34,6 +34,11 @@ identical scenario yields a **byte-identical** result.
 
 ## Try the live affinity field
 
+The [selectivity study](docs/selektywnosc_pl.md) examines whether the NPC
+can ignore an accidental word match and still make plausible mistakes. Run
+`python -m eval.selectivity_view` and open `build/Selektywnosc.html` to compare
+the recorded decisions. The new read filter is optional.
+
 The [paired decision experiment](docs/credit_pl.md) asks whether the same loss
 leads to a different choice when an NPC sees different evidence. Read the
 [behavioral targets](docs/cel_pola_pl.md), then run `python -m eval.credit_view`

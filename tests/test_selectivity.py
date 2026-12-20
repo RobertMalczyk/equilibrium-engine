@@ -11,11 +11,24 @@ from engine.runtime import init_runtime
 from engine.selectivity import ReadFilter, context_support, omissions, overlaps
 from engine.semantic import SemanticIndex
 from engine.simulation import tick
+from eval import selectivity_replication, selectivity_view
 from eval.selectivity import REPORT, evaluate
 from experiment.credit_fit import FIT as PREVIOUS
 from experiment.credit_fit import configure, initial
 from experiment.preference_data import HELD
-from experiment.selectivity_data import DEV, FIT, FRESH, OLD, audit, masked, world
+from experiment.selectivity_data import (
+    DEV,
+    FIT,
+    FRESH,
+    MATCHED,
+    OLD,
+    REPLICATION,
+    ROLES,
+    audit,
+    masked,
+    records,
+    world,
+)
 from experiment.selectivity_fit import select
 
 
@@ -69,13 +82,16 @@ def test_distant_weak_reads_shrink_but_a_credible_mistake_can_survive():
     assert f.apply("other", "0/a", 0.05) < 0.05
 
 
-def test_same_first_contact_real_tick_and_read_only_replay():
+@pytest.mark.parametrize("replicate", [False, True])
+def test_same_first_contact_real_tick_and_read_only_replay(replicate):
     data, landmarks = world(DEV)
     support = context_support(data.perception, data.action, masked(DEV, data))
     base = initial(data, HELD[:1])[HELD[0]]
     params = json.loads(PREVIOUS.read_text())["selected"]
     fit = json.loads(FIT.read_text())
-    mode = fit["modes"][fit["selected"]]
+    mode = (
+        selectivity_replication.CONTEXT if replicate else fit["modes"][fit["selected"]]
+    )
     tuned = ReadFilter(support, **mode)
     plain = configure(base, data, params, landmarks)
     active = configure(base, data, {**params, "read_filter": tuned}, landmarks)
@@ -103,7 +119,7 @@ def test_same_first_contact_real_tick_and_read_only_replay():
 
 
 def test_data_boundaries_and_original_baselines():
-    audit((*OLD, DEV, *FRESH))
+    audit((*OLD, DEV, *FRESH, *REPLICATION, *MATCHED))
     result = json.loads(REPORT.read_text())
     assert result["rare_checks"] == 120
     for schedule, runs in result["results"].items():
@@ -125,3 +141,46 @@ def test_data_boundaries_and_original_baselines():
 def test_refit_and_frozen_evaluation():
     assert select() == json.loads(FIT.read_text())
     assert evaluate() == json.loads(REPORT.read_text())
+    assert selectivity_replication.evaluate() == json.loads(
+        selectivity_replication.REPORT.read_text()
+    )
+    assert selectivity_replication.evaluate(MATCHED) == json.loads(
+        selectivity_replication.STRESS.read_text()
+    )
+
+
+def test_stress_panel_same_word_for_all_three_cues():
+    for i, scene in enumerate(records("matched")):
+        words = {k: set(dict(omissions(scene[k][i % 2]))) for k in ("source", *ROLES)}
+        near, decoy, echo, far = (words["source"] & words[k] for k in ROLES)
+        assert near == decoy == echo and len(near) == 1 and not far
+    stress = json.loads(selectivity_replication.STRESS.read_text())
+    assert stress["rare_checks"] == 40
+    for modes in stress["results"].values():
+        assert [modes["context"]["changes"][r]["eligible"] for r in ROLES] == [
+            40,
+            40,
+            40,
+            0,
+        ]
+
+
+def test_replication_counts_and_view(tmp_path):
+    results = json.loads(selectivity_replication.REPORT.read_text())
+    assert results["rare_checks"] == 120
+    for role, counts in selectivity_replication.reviewers().items():
+        assert sum(counts.values()) == 60
+    for runs in results["results"].values():
+        for role, counts in runs["context"]["changes"].items():
+            assert counts["eligible_hits"] <= counts["eligible"] <= 120
+            assert (
+                runs["context"]["metrics"][role]["hits"]
+                - runs["base"]["metrics"][role]["hits"]
+                == counts["gained"] - counts["lost"]
+            )
+    out = tmp_path / "view.html"
+    selectivity_view.build(out)
+    html = out.read_text(encoding="utf-8")
+    assert "/*DATA*/" not in html and "https://" not in html
+    for name in (*FRESH, *REPLICATION, *MATCHED):
+        assert all(f'"{name}/{i}"' in html for i in range(1, 21))
