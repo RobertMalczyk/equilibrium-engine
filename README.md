@@ -34,6 +34,11 @@ identical scenario yields a **byte-identical** result.
 
 ## Try the live affinity field
 
+The [initial field study](docs/pole_poczatkowe_pl.md) learns preferences from
+two human surveys and sensory interactions from a separate synthetic panel.
+Run `python -m eval.population_view` and open `build/Pole-poczatkowe.html`.
+The viewer includes a live one-rating predictor and recorded choices at the inn.
+
 The [personality experiment](docs/osobowosc_pola_pl.md) replays the same losses
 for seven NPCs. Existing traits can optionally change how far a learned
 aversion spreads. Run `python -m eval.breadth_view` and open

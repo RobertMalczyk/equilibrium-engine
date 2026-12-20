@@ -19,7 +19,7 @@ from engine.selectivity import ReadFilter
 from engine.semantic import SemanticIndex, combine_views
 
 if TYPE_CHECKING:
-    from engine.schema import PersonaRuntime
+    from engine.schema import PersonaConfig, PersonaRuntime
 
 
 @dataclass(frozen=True)
@@ -191,6 +191,28 @@ def with_credit(
         read_filter,
     )
     return replace(field, baseline=base, learning=prior.learning, credit=credit)
+
+
+def prefill(config: PersonaConfig, scores: dict[str, float]) -> PersonaConfig:
+    """Install a compiled initial surface before init_runtime without exact overrides.
+
+    Live residuals start at zero. Geometry, update rules and read filters stay
+    on the original credit field. Copy the scores so that NPCs remain independent.
+    """
+    field = config.affinity_field
+    if not field or not field.credit or not field.credit.independent:
+        raise ValueError("prefill requires independent credit")
+    if scores.keys() != field.coordinates.keys():
+        raise ValueError("initial scores must cover exactly the indexed world")
+    base = {k: finite_number(v, "initial score") for k, v in scores.items()}
+    if any(abs(v) > 1 for v in base.values()):
+        raise ValueError("initial scores must be in [-1,1]")
+    return replace(
+        config,
+        affinity_field=replace(
+            field, baseline=base, credit=replace(field.credit, prior=base)
+        ),
+    )
 
 
 def on_contact(runtime: PersonaRuntime, *items: str) -> PersonaRuntime:

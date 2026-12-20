@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pole początkowe · Equilibrium</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f2e9;color:#183d39;font:16px/1.5 system-ui,sans-serif;margin:0}
+main{width:min(980px,94%);margin:32px auto}h1,h2{font:500 clamp(31px,5vw,51px)/1.14 Georgia,serif;letter-spacing:-.03em;margin:10px 0}
+h2{font-size:clamp(25px,3.8vw,33px)}p{margin:8px 0 15px}small,.over,label{font-size:12px;font-weight:650;letter-spacing:.06em;text-transform:uppercase}
+.over{color:#2e7163}section{border-radius:15px;background:#fffefa;padding:23px;border:1px solid #d6ddd4;margin:20px auto}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0;align-items:end}label{flex:1;min-width:min(210px,100%);color:#345e59}
+select,button{padding:10px;background:white;border-radius:7px;border:1px solid #b6c8be;color:#183d39;font:500 15px system-ui;cursor:pointer}
+select,input{display:block;width:100%;margin-top:5px;accent-color:#147365}button:hover,select:hover{border-color:#146956}button{padding:7px 12px;border-radius:24px;background:#edf3ee}
+.dark{color:#fffdf6;background:#173f40;border-radius:10px;padding:14px 18px;font-size:15px}.dark b{color:#f1ce81}
+.note{font-size:14px;color:#49625f;margin:10px 0 0}.list{margin-top:14px;font-variant-numeric:tabular-nums}.entry{display:grid;grid-template-columns:34% 1fr 64px 65px;align-items:center;font-size:15px;gap:10px;min-height:37px;padding:5px 0;border-bottom:1px solid #e4e6df}
+.entry span+span{text-align:right}.head{font-size:12px;color:#506967}.axis{position:relative;background:#edf0ea;height:13px;border-radius:4px}
+.axis:after{content:'';position:absolute;left:50%;top:-3px;height:19px;border-left:1px solid #718787}
+.axis i{position:absolute;height:100%;border-radius:3px}.neg{color:#ac4528}.pos{color:#126454}.entry b{text-align:right;font-size:14px}
+#ratings{max-height:510px;overflow:auto}#ratings .head{position:sticky;top:0;background:#fffefa;z-index:2}output{color:#116251}
+@media(max-width:600px){main{margin:16px auto}section{padding:13px}body{font-size:15px}.entry{grid-template-columns:1fr 54px 60px;font-size:14px;gap:5px}.axis{grid-row:2;grid-column:1/4;height:8px;margin:5px 0}.axis:after{height:14px}.head span:nth-child(2){display:none}.row{gap:7px}select{font-size:14px}}
+</style>
+<main>
+<div class="over">Equilibrium &nbsp; / &nbsp; Affinity Field</div>
+<h1>Co czuje postać przy pierwszym spotkaniu?</h1>
+<p>Wartość od −1 do +1 opisuje niechęć lub sympatię. Powyżej zera postać przyjmuje ofertę, jeśli odmowa ma wartość zero.</p>
+<section>
+<div class="over">01 &nbsp; / &nbsp; Eksperyment w gospodzie</div>
+<h2>Ten sam zapach, różne potrawy</h2>
+<p>Wybierz obserwację. Każda pozycja w tabeli otrzymuje dokładnie ten sam opis zmysłowy. Kolumna „Zwykła” pokazuje ocenę bez tej wskazówki w tej samej historii.</p>
+<div class="row"><button id="sour">Kwaśny zapach</button><button id="black">Czarny kolor</button><button id="both">Czerń i odór siarki</button><button id="spill">Po wypiciu wina</button></div>
+<div class="row">
+<label>Obserwacja<select id="cue"></select></label>
+<label>Profil smakowy<select id="who"><option>Średnia grupy</option><option>Uwielbia stek</option><option>Nie znosi steku</option></select></label>
+<label>Historia<select id="history"><option value="before">Przed doświadczeniem</option><option value="effect">Po szkodzie · napój</option><option value="specific">Po szkodzie · wino</option></select></label>
+</div>
+<div class="dark" id="observation" aria-live="polite"></div>
+<div class="list" id="scores"></div>
+<p class="note" id="lesson"></p>
+<p class="note">Oceny zwykłych produktów pochodzą z interpolacji ankiety. Wpływ zapachu i wyglądu wyuczono na przykładach przygotowanych na potrzeby gry. Wyniki po szkodzie zarejestrowano w silniku. To nie jest ocena bezpieczeństwa żywności.</p>
+</section>
+<section>
+<div class="over">02 &nbsp; / &nbsp; Model z ankiet</div>
+<h2>Co można przewidzieć z jednej odpowiedzi?</h2>
+<p>Zmień jedną preferencję. Pozostałe oceny oblicza wyuczona macierz zależności. Kolejność odpowiedzi pozostaje stała, żeby ułatwić porównanie.</p>
+<div class="row">
+<label>Badanie<select id="domain"><option value="interests">Zainteresowania</option><option value="food">Jedzenie</option></select></label>
+<label>Znana preferencja<select id="hint"></select></label>
+<label>Ocena &nbsp; <output id="value"></output><input type="range" min="-1" max="1" step=".05" value="1" id="slider"></label>
+</div>
+<div class="dark" id="explain"></div>
+<div class="list" id="ratings"></div>
+<p class="note">„Grupa” oznacza średnią treningową. „Osoba” to prognoza dla jednej podanej oceny. Oba badania obejmują inne osoby. Ta część działa niezależnie od historii w gospodzie.</p>
+</section>
+<p class="note">Źródła danych · <a href="https://www.kaggle.com/datasets/miroslavsabo/young-people-survey">Young People Survey</a> · <a href="https://doi.org/10.17632/t62phbt8gf.1">Xu, Tieland i Liem, Mendeley Data</a>. Podgląd działa lokalnie i nie wysyła wyborów.</p>
+</main>
+<script>
+'use strict';
+const data=/*DATA*/;
+const $=id=>document.getElementById(id);
+const foods='Wino karczmarza|Kapusta w solance|Świeża kapusta|Cielęcina|Owcze mleko|Szampan|Woda ze studni|Trufle|Wędzona szynka|Pieczony dorsz|Buraki w solance|Czarne oliwki|Truskawki'.split('|');
+const senses='Ostry zapach octu|Czerń jak atrament|Zapach dymu z ogniska|Zapach wilgotnej ziemi|Drobne bąbelki|Szary włóknisty nalot|Zapach miodu i cukru|Odór zjełczałego tłuszczu|Czerń i odór siarki|Mlecznobiała mgiełka'.split('|');
+const translations={
+food:'Stek wołowy|Pieczona jagnięcina|Szynka i boczek|Pieczony kurczak|Kaczka|Indyk|Ryby i owoce morza|Jajka|Fasola i soczewica|Soja i tofu|Orzechy i nasiona|Napój roślinny|Pomidor|Warzywa liściaste|Brokuł|Marchew|Słodka papryka|Kapusta|Brukselka|Grzyby|Ziemniaki|Chleb|Krakersy i herbatniki|Płatki śniadaniowe|Ryż|Makaron'.split('|'),
+interests:'Słuchanie muzyki|Dance, disco i funk|Folk|Country|Muzyka klasyczna|Musicale|Pop|Rock|Metal|Punk|Hip-hop i rap|Reggae i ska|Swing i jazz|Rock and roll|Muzyka alternatywna|Muzyka latynoska|Techno i trance|Opera|Oglądanie filmów|Horrory|Thrillery|Komedie|Filmy romantyczne|Science fiction|Filmy wojenne|Baśnie|Kreskówki|Dokumenty|Westerny|Filmy akcji|Historia|Psychologia|Polityka|Matematyka|Fizyka|Internet|Komputery|Ekonomia i zarządzanie|Biologia|Chemia|Czytanie poezji|Geografia|Języki obce|Medycyna|Prawo|Samochody|Wystawy sztuki|Religia|Zajęcia w plenerze|Taniec|Gra na instrumentach|Pisanie poezji|Sport rekreacyjny|Sport wyczynowy|Ogrodnictwo|Życie celebrytów|Zakupy|Nauka i technika|Teatr|Spotkania z przyjaciółmi|Sporty ekstremalne|Zwierzęta domowe'.split('|')};
+function fmt(v){return (v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(2).replace('.',',')}
+function header(a,b){return '<div class="entry head"><span>Przedmiot oceny</span><span>−1　 　0　 　+1</span><span>'+a+'</span><span>'+b+'</span></div>'}
+function row(name,x,y){
+ const sign=y<0?'neg':'pos',color=y<0?'#c3613b':'#238776';
+ return '<div class="entry"><span>'+name+'</span><div class="axis"><i style="background:'+color+';left:'+(50+Math.min(y,0)*50)+'%;width:'+Math.abs(y)*50+'%"></i></div><span>'+fmt(x)+'</span><b class="'+sign+'">'+fmt(y)+'</b></div>';
+}
+senses.forEach(s=>$('cue').add(new Option(s)));
+function show(){
+ const mode=$('history').value,ix=$('cue').selectedIndex,results=data.inn.rows[$('who').selectedIndex][mode];
+ const lesson={before:'Nie ma jeszcze śladu doświadczenia.',effect:'Po wypiciu zwykłego wina postać czuje gorycz i skurcz żołądka. Obserwacja mówi o napoju. Silnik wiąże szkodę z czynnością, więc silnie reaguje także na inne oferty.',specific:'Ten sam skutek, ale w obserwacji pojawia się czerwone wino karczmarza. Silnik wiąże szkodę z przedmiotem. Porównaj zmianę przy kapuście.'};
+ $('lesson').textContent=lesson[mode];
+ $('observation').innerHTML='<b>'+senses[ix]+'</b> · '+data.inn.cues[ix];
+ $('scores').innerHTML=header('Zwykła','Z cechą')+foods.map((n,i)=>row(n,results[i*11],results[i*11+ix+1])).join('');
+}
+for(const k of ['cue','who','history'])$(k).onchange=show;
+for(const [id,n] of [['sour',0],['black',1],['both',8],['spill',0]])$(id).onclick=()=>{$('cue').selectedIndex=n;$('history').selectedIndex=id==='spill'?1:0;show()};
+function infer(){
+ const d=$('domain').value,bank=data.banks[d],h=$('hint').selectedIndex,v=Number($('slider').value);
+ const mu=bank.mean,c=bank.covariance,labels=translations[d];
+ const y=mu.map((m,i)=>Math.min(1,Math.max(-1,m+c[i][h]*(v-mu[h])/(bank.ridge+c[h][h]))));
+ const list=labels.map((_,i)=>i).filter(i=>i!==h);
+ const direction=list.reduce((a,b)=>Math.abs(y[a]-mu[a])>Math.abs(y[b]-mu[b])?a:b);
+ $('value').textContent=fmt(v);
+ $('explain').innerHTML='Największa zmiana prognozy · <b>'+labels[direction]+'</b> &nbsp; '+fmt(mu[direction])+' → '+fmt(y[direction]);
+ $('ratings').innerHTML=header('Grupa','Osoba')+list.map(i=>row(labels[i],mu[i],y[i])).join('');
+}
+function domain(){
+ const d=$('domain').value,sel=$('hint');sel.replaceChildren();
+ translations[d].forEach(s=>sel.add(new Option(s)));
+ sel.selectedIndex=d==='food'?0:49;$('ratings').scrollTop=0;infer();
+}
+$('domain').onchange=domain;$('hint').onchange=infer;$('slider').oninput=infer;
+domain();show();
+</script></html>
