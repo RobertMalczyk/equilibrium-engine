@@ -34,6 +34,12 @@ identical scenario yields a **byte-identical** result.
 
 ## Try the live affinity field
 
+The [personality experiment](docs/osobowosc_pola_pl.md) replays the same losses
+for seven NPCs. Existing traits can optionally change how far a learned
+aversion spreads. Run `python -m eval.breadth_view` and open
+`build/Osobowosc-Pola.html` to compare decisions with or without personal
+starting preferences.
+
 The [selectivity study](docs/selektywnosc_pl.md) examines whether the NPC
 can ignore an accidental word match and still make plausible mistakes. Run
 `python -m eval.selectivity_view` and open `build/Selektywnosc.html` to compare

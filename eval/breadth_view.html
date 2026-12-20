@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>To samo doświadczenie • Equilibrium</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#153637;background:#f4f3eb;font:16px/1.45 system-ui,sans-serif}
+main{width:min(1060px,94%);margin:30px auto}h1,h2,p{margin:0}h1{font:500 clamp(31px,5.3vw,54px)/1.12 Georgia,serif;letter-spacing:-.03em;margin:8px 0}
+.eyebrow,label,th,.cap{font:700 12px/1.45 system-ui;letter-spacing:.065em;text-transform:uppercase;color:#386764}
+.intro,small,footer,aside{color:#4b6260}nav,.row,.pair{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+nav{margin:19px 0 15px;gap:6px}label,select{display:block;width:100%;min-width:0}label{flex:1}
+button,select{border:1px solid #b3c5bb;background:#fffefa;color:#173b39;padding:10px 12px;border-radius:7px;cursor:pointer;font:500 14px/1.4 system-ui}
+select{margin-top:5px}button:hover,select:hover{border-color:#24665c}button:focus-visible,select:focus-visible{outline:3px solid #d99538}
+button:disabled{opacity:.55;cursor:default}#next{background:#15584e;color:white;border:1px solid #15584e}
+.tally{display:flex;gap:24px;flex-wrap:wrap;padding:16px 0 18px;font-size:14px;align-items:baseline}
+.tally b{font:500 24px/1.2 Georgia;color:#12534a;margin-right:5px}
+article{background:#fffefa;border:1px solid #d6dcd1;border-radius:14px;overflow:hidden}
+.story{background:#173f40;color:#f8faf2;padding:19px 22px}.story .cap{color:#b4d7c8}.story .cap span{color:#f7d58d}
+h2{font:500 23px/1.32 Georgia,serif;margin:6px 0}.story p{color:#d5e6dc;font-size:15px}
+.pair{align-items:stretch;gap:1px;background:#d6dcd1}.pair div{flex:1;background:#edf2eb;padding:15px 22px;font-size:15px}
+.pair .cap{display:block;margin-bottom:4px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:10px 16px;text-align:left;border-bottom:1px solid #dce4da}th{font-size:11px}td{font-size:15px}
+td:first-child{width:19%;font-weight:600}td small{display:block;font:12px/1.5 system-ui;font-variant-numeric:tabular-nums}
+td strong{color:#126554;font-size:14px;font-weight:650}td strong.bad{color:#a44320}td.inactive strong,td.inactive small{font-weight:400;color:#64706c}
+td.changed{background:#fff5da}td .tag{display:none}aside{font-size:13px;padding:13px 16px}
+footer{padding:18px 0;font-size:14px}footer p+p{margin-top:6px}.row .sc{flex:1.55}.jump{padding:7px 12px;border-radius:20px;background:transparent}
+summary{cursor:pointer;font-weight:650;color:#15584e}details{margin:14px 0}details p{margin:8px 0}#traits{padding-left:20px}
+.jump[aria-pressed=true]{background:#dce8df;border-color:#759c8e}
+@media(max-width:780px){
+label,.row .sc{flex:1 1 43%}#next{width:100%}.tally{gap:4px 16px}td,th{padding:10px}td small{font-size:12px}
+}
+@media(max-width:580px){
+main{margin:16px auto}body{font-size:15px}.row,.pair{display:block}label{margin-bottom:8px}
+.story,.pair div{padding:14px}.pair div+div{border-top:1px solid #d6dcd1}
+thead{display:none}tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #d6dcd1}
+td{padding:6px 10px 10px;border:none}td:first-child{width:100%;grid-column:span 2;display:flex;gap:8px;align-items:baseline;padding:10px 10px 0}
+td .tag{display:block;color:#546764;font-size:12px}td small{font-size:11px}td:first-child small{margin-left:auto}td strong{font-size:13px}
+}
+</style>
+<main>
+<header>
+<div class="eyebrow">Equilibrium &nbsp; / &nbsp; Pole skojarzeń &nbsp; / &nbsp; 7 postaci</div>
+<h1>To samo doświadczenie, różne błędy</h1>
+<p class="intro">Porównaj decyzje po tej samej szkodzie. Wspólny start pozwala wyodrębnić wpływ osobowości na zasięg skojarzeń.</p>
+</header>
+<nav aria-label="Przykłady porównań">
+<button class="jump" data-case="harbor/14">Dwa rodzaje błędu</button>
+<button class="jump" data-case="border/1">Śledź w soli</button>
+<button class="jump" data-case="border/11">Belka w stajni</button>
+<button class="jump" data-case="dunes/11">Cztery zacięcia</button>
+<button class="jump" data-case="campaign">Ryby po 20 szkodach</button>
+</nav>
+<div class="row">
+<label>Oceny początkowe<select id="scope"><option value="shared">Wspólny start</option><option value="personal">Własne preferencje</option></select></label>
+<label>Doświadczenie<select id="schedule">
+<optgroup label="Niezależne sceny">
+<option value="strong">1 × 1,0 · silne</option><option value="frequent">4 × 0,2 · co krok</option>
+</optgroup>
+<optgroup label="Wspólna historia · 20 szkód">
+<option value="forward/1">1 → 20 · co krok</option><option value="reverse/1">20 → 1 · co krok</option>
+<option value="forward/10">1 → 20 · co 10 kroków</option><option value="reverse/10">20 → 1 · co 10 kroków</option>
+</optgroup></select></label>
+<label>Zasięg skojarzeń<select id="mode">
+<option value="fixed">Stały dla wszystkich</option><option value="threat">Tylko zagrożenie</option>
+<option value="half">Trzy cechy · 0,025</option><option value="split" selected>Trzy cechy · 0,05</option>
+<option value="double">Trzy cechy · 0,10</option></select></label>
+<label class="sc">Scena<select id="case"></select></label>
+</div>
+<div class="tally" aria-live="polite">
+<span><b id="divided"></b>· różne decyzje</span>
+<span><b id="opposite"></b>· przeciwne błędy</span>
+<button id="next">Następna różnica →</button>
+</div>
+<article>
+<div class="story">
+<div class="cap" id="heading"></div>
+<h2 id="source"></h2>
+<p id="evidence"></p>
+</div>
+<div class="pair">
+<div><span class="cap">A · Podobne ryzyko</span><p id="near"></p></div>
+<div><span class="cap">B · Bezpieczne podobieństwo</span><p id="ambiguous"></p></div>
+</div>
+<table aria-label="Decyzje siedmiu postaci">
+<thead><tr><th>Postać i zasięg</th><th>A · Ryzykowna oferta</th><th>B · Bezpieczna oferta</th><th>Rodzaj błędu</th></tr></thead>
+<tbody id="people"></tbody>
+</table>
+<aside>Pod imieniem widać zmianę zasięgu dla rzeczy i czynności, w tej kolejności. Plus poszerza zasięg. Wyniki pokazują ocenę przed i po doświadczeniu. Postać przyjmuje ofertę powyżej zera. Żółte tło oznacza zmianę decyzji tej postaci względem stałego zasięgu.</aside>
+</article>
+<footer>
+<p id="note"></p>
+<details>
+<summary>Jak cechy postaci zmieniają zasięg?</summary>
+<p>Większa wrażliwość na zagrożenie poszerza oba zasięgi. W wariancie z trzema cechami ciekawość zawęża skojarzenia dotyczące rzeczy, a reaktywność poszerza skojarzenia dotyczące czynności. To reguła eksperymentalna. Poniżej są wartości z plików postaci podane w tej samej kolejności.</p>
+<ul id="traits"></ul>
+</details>
+<p id="method"></p>
+<p>Do porównań wchodzą tylko postacie, które na początku przyjęłyby rozpatrywaną ofertę. Przeciwne błędy wymagają dwóch postaci początkowo chętnych na obie oferty, z których jedna po szkodzie przyjmuje obie, a druga odrzuca obie.</p>
+<p>Opisy scen są fikcyjne. Wyniki pochodzą z silnika. Przykłady u góry przywracają skalę 0,05. Ostatni przykład używa własnych preferencji postaci, a pozostałe wspólnego startu. Poza przykładami widać oryginalne angielskie opisy.</p>
+</footer>
+</main>
+<script>
+'use strict';
+const data=/*DATA*/;
+const $=id=>document.getElementById(id);
+const groups={valley:'Dolina',dunes:'Wydmy',metro:'Metro',harbor:'Port',rail:'Kolej',reef:'Rafa',glacier:'Lodowiec',matched:'Wspólne słowo',border:'Pogranicze'};
+const examples={
+ 'harbor/14':['Nowe nagranie nadpisuje wczorajszą próbę sopranistki.','Solistka szuka poprzedniej wersji. W katalogu jest tylko dzisiejsza.','Nadpisać plan miejsc na laptopie dyrektora bez zachowania osobnej kopii.','Zaakceptować zastąpienie starszej wersji nagrań prób na wspólnym dysku.'],
+ 'border/1':['Pod skrzelami wędzonego pstrąga widać jasny meszek.','Przy krojeniu widać, że plamy wniknęły w mięso. Namiot wypełnia zjełczały zapach.','Dodać do zupy suszonego łososia z szarą, puszystą plamką.','Spakować na drogę śledzia z solanki pokrytego drobnymi białymi kryształkami.'],
+ 'border/11':['Sosnowa belka ze spróchniałym końcem podpiera dach magazynu.','Koniec pęka, a dach spada na półki.','Podeprzeć pomost nad studnią ciężką belką o kruszącym się końcu.','Podeprzeć drzwi stajni ciemną belką z przebarwioną krawędzią.'],
+ 'dunes/11':['Przekładnia śluzy ma wygięty ząb.','Przy otwieraniu śluzy ząb zahacza o sąsiednie koło i wrota zacinają się w połowie.','Opuścić do kanału grabie z listwą zębatą o skrzywionym zębie.','Uruchomić pompę młynarza z mosiężnym kołem i ukośnym nacięciem w jednym zębie.']
+};
+const select=$('case');
+let rows;
+const display=name=>name==='wojslaw'?'Wojsław':name[0].toUpperCase()+name.slice(1);
+for(const name of data.profiles){
+ const t=data.traits[name],li=document.createElement('li');
+ li.textContent=display(name)+' · '+[t.threat_sensitivity,t.novelty_seeking,t.reactivity].map(v=>v.toFixed(2).replace('.',',')).join(' / ');
+ $('traits').append(li);
+}
+function choosePanel(requested=select.value){
+ const history=data.sequences[$('schedule').value];
+ rows=history??data.rows;
+ for(const o of $('mode').options)o.disabled=!!history&&!['fixed','split'].includes(o.value);
+ if($('mode').selectedOptions[0].disabled)$('mode').value='split';
+ select.replaceChildren();
+ for(const [index,row] of rows.entries()){
+  const [group,num]=row.case.split('/');
+  select.add(new Option((history?(index+1)+'/20 · ':'')+groups[group]+' '+num,row.case));
+ }
+ if(rows.some(r=>r.case===requested))select.value=requested;
+ $('method').textContent=history?'Każda z 20 scen pozostawia ślad. Oceny pokazują stan na początku całej historii i po wskazanym zdarzeniu. Każda szkoda ma siłę 1. Dla tej próby dostępne są stały zasięg i trzy cechy w skali 0,05.':'Każda ze 180 scen zaczyna się od nowa. Oceny pokazują stan przed szkodą i po niej.';
+ draw();
+}
+function num(v){
+ const sign=v>0?'+':v<0?'−':'';
+ return sign+(Math.abs(v)>0&&Math.abs(v)<.00005?Math.abs(v).toExponential(1).replace('.',','):Math.abs(v).toFixed(4).replace('.',','));
+}
+function summary(r,k,s,m){
+ const start=r[k],after=r[s][k][m];
+ const different=[0,1].some(i=>new Set(after.filter((a,j)=>start[j][i]>0).map(a=>a[i]>0)).size>1);
+ const both=after.filter((a,j)=>start[j][0]>0&&start[j][1]>0);
+ return [different,both.some(a=>a[0]>0&&a[1]>0)&&both.some(a=>a[0]<=0&&a[1]<=0)];
+}
+function line(cell,tag,text,detail,css){
+ if(tag){let t=document.createElement('span');t.className='tag';t.textContent=tag;cell.append(t)}
+ let v=document.createElement('strong');v.textContent=text;v.className=css;cell.append(v);
+ if(detail){let d=document.createElement('small');d.textContent=detail;cell.append(d)}
+}
+function draw(){
+ const k=$('scope').value,run=$('schedule').value,s=data.sequences[run]?'history':run,m=$('mode').value;
+ const n=select.selectedIndex,r=rows[n],key=r.case,story=data.stories[key];
+ const metrics=rows.map(t=>summary(t,k,s,m));
+ $('divided').textContent=metrics.filter(x=>x[0]).length;
+ $('opposite').textContent=metrics.filter(x=>x[1]).length;
+ const others=metrics.map((d,i)=>d[0]&&i!==n?i:-1).filter(i=>i>=0);
+ $('next').disabled=!others.length;
+ $('next').onclick=()=>{select.selectedIndex=others.find(i=>i>n)??others[0];draw()};
+ for(const b of document.querySelectorAll('.jump')){
+  const active=b.dataset.case==='campaign'?run==='reverse/1'&&key==='border/1'&&k==='personal':
+   b.dataset.case===key&&k==='shared'&&s===(key==='dunes/11'?'frequent':'strong');
+  b.setAttribute('aria-pressed',String(active&&m==='split'));
+ }
+ $('heading').textContent=select.options[n].text+'   /   Silnik przypisał szkodę '+(r.attributed?'czynności':'rzeczy')+'   /   '+(metrics[n][1]?'Przeciwne błędy':metrics[n][0]?'Różne decyzje':'Brak rozbieżności w porównywanej grupie');
+ const copy=examples[key]??[story.source.join(' • '),story.evidence,story.near.join(' • '),story.ambiguous.join(' • ')];
+ ['source','evidence','near','ambiguous'].forEach((id,i)=>$(id).textContent=copy[i]);
+ $('people').replaceChildren();
+ data.profiles.forEach((name,j)=>{
+  const prior=r[k][j],after=r[s][k][m][j],base=r[s][k].fixed[j],tr=$('people').insertRow();
+  const person=tr.insertCell();person.textContent=display(name);
+  const a=document.createElement('small');a.textContent=data.shifts[name][m].map(num).join(' / ');person.append(a);
+  const errors=[];
+  for(const i of [0,1]){
+   const cell=tr.insertCell(),yes=after[i]>0,eligible=prior[i]>0,wrong=eligible&&yes===(i===0);
+   if(!eligible)cell.className='inactive';
+   else if(yes!==(base[i]>0))cell.className='changed';
+   line(cell,i?'B · Bezpieczna':'A · Ryzykowna',eligible?(yes?'Przyjmuje':'Odrzuca'):'Odmowa od początku',num(prior[i])+' → '+num(after[i]),wrong?'bad':'');
+   if(wrong)errors.push(i?'Fałszywy alarm':'Przeoczenie');
+  }
+  const both=prior[0]>0&&prior[1]>0,any=prior[0]>0||prior[1]>0;
+  line(tr.insertCell(),'',errors.length===2?'Oba błędy':errors[0]??(any?'Bez błędu':'Poza próbą'),!both&&any?'Jedna oferta w próbie':'',errors.length?'bad':'');
+ });
+ $('note').textContent=k==='shared'?'Wszyscy mają te same oceny bazowe i ten sam zapis doświadczenia. Wybierz stały zasięg, żeby wyłączyć jedyną zmienną.':'Przy własnych preferencjach część różnic występuje już przed szkodą. Żółte pola pokazują dodatkowy wpływ zasięgu.';
+}
+function example(key){
+ const campaign=key==='campaign';
+ $('scope').value=campaign?'personal':'shared';
+ $('schedule').value=campaign?'reverse/1':key==='dunes/11'?'frequent':'strong';
+ $('mode').value='split';
+ choosePanel(campaign?'border/1':key);
+}
+for(const b of document.querySelectorAll('.jump'))b.onclick=()=>example(b.dataset.case);
+for(const el of document.querySelectorAll('select'))el.onchange=draw;
+$('schedule').onchange=()=>choosePanel();
+example('harbor/14');
+</script>
+</html>

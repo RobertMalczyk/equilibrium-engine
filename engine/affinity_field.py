@@ -277,7 +277,7 @@ def resolve(
     if field.credit and field.credit.independent:
         # A landmark with zero learned effect should not dilute another one.
         delta = math.fsum(
-            field.credit.coefficient(i, w, field.w0, entity, name) * v
+            field.credit.coefficient(i, w, field.w0, entity, name, v) * v
             for i, (name, w, v) in enumerate(contributions)
         )
         return clamp_signed(field.credit.prior[entity] + delta)
@@ -290,12 +290,14 @@ def resolve(
     return clamp_signed(blended)
 
 
-def read_weights(entity: str, field: AffinityField) -> dict[str, float]:
+def read_weights(
+    entity: str, field: AffinityField, values: Mapping[str, float] | None = None
+) -> dict[str, float]:
     """Coefficients of the pre-clamp score, separate from normalized write shares."""
     if field.credit and field.credit.independent:
         return {
-            k: field.credit.coefficient(i, w, field.w0, entity, k)
-            for i, (k, w, _) in enumerate(explain(entity, field))
+            k: field.credit.coefficient(i, w, field.w0, entity, k, v)
+            for i, (k, w, v) in enumerate(explain(entity, field, values))
         }
     return shares(entity, field)
 

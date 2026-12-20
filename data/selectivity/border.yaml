@@ -1,0 +1,139 @@
+- source: ["a smoked trout with pale fuzz under the gills","cut the catch into strips beside the river"]
+  near: ["a dried salmon with a downy grey patch","add the flakes to a pot of chowder"]
+  ambiguous: ["a brined herring coated in fine white crystals","pack the fillets into a lunch basket"]
+  echo: ["a felt cap with soft fuzz along the brim","wear the hat during the dawn patrol"]
+  far: ["a clay tablet engraved with runes","trace the letters by candlelight"]
+  evidence: "The fuzzy patches spread into the flesh and the whole tent filled with a rancid smell."
+
+- source: ["a mule loaded with salt bricks","follow an unfamiliar guide who refuses to show a map"]
+  near: ["a handcart of newly dyed wool","take directions from a stranger who hides his route"]
+  ambiguous: ["a wooden sled bearing three passengers","follow a new scout carrying a rolled chart"]
+  echo: ["a piper in a red tunic","follow the beat with light heel taps"]
+  far: ["an apron dusted with rye flour","shake out the cloth over a fence"]
+  evidence: "The guide vanished at the fork and I found myself miles inside the wrong valley."
+
+- source: ["a waterskin with damp stitching around the neck","carry fresh water on a long mountain march"]
+  near: ["a leather flask with wet thread at its mouth","fill the vessel with oil for the lamps"]
+  ambiguous: ["a canvas pouch with darkened seams near the top","store a handful of precious dyes inside"]
+  echo: ["a parade coat with gold stitching at the collar","fasten the buttons before the audience"]
+  far: ["a wooden spinning wheel near the door","prepare the wool for weaving tonight"]
+  evidence: "Droplets gathered on the seam and the skin was empty before we reached the pass."
+
+- source: ["a parcel of letters from the garrison","hand the bundle to a messenger without checking his badge"]
+  near: ["a jewelled collar in a velvet bag","give the jewels to an unverified courier"]
+  ambiguous: ["a wax tablet bearing a royal decree","hand it to a rider whose crest is partly hidden"]
+  echo: ["a brass compass with a stiff needle","hand polish its casing with a rag"]
+  far: ["a strip of freshly felled birch bark","make a whistle for the children"]
+  evidence: "The real messenger arrived at dusk and showed me the seal the first rider lacked."
+
+- source: ["a torch with a loose band around the pitch","light the tunnel for the outgoing caravan"]
+  near: ["a burning brand with a slipping metal ring","signal to a ship beyond the rocks"]
+  ambiguous: ["a pitch torch with a slightly crooked collar","start the bonfire outside the fort"]
+  echo: ["a painted torch on the guild banner","rehearse the procession down the avenue"]
+  far: ["a basket holding six plump figs","make a sweet filling for pies"]
+  evidence: "The band slipped off and burning cloth fell onto my sleeve."
+
+- source: ["a load of coal packed into a wagon","drive down the grade without testing the brakes"]
+  near: ["a wooden sledge piled with sacks","descend a steep slope before checking the stopping mechanism"]
+  ambiguous: ["a light carriage with a quiet driver","drive downhill after a hurried inspection of the wheels"]
+  echo: ["a long nail with a broad head","drive the fastener through an oak beam"]
+  far: ["a shallow marble basin in the garden","float rose petals across the surface"]
+  evidence: "At the bend the pedal sank to the floor and the cart crashed into the bank."
+
+- source: ["a jar of pickled onions with a raised lid","open the provisions for the night watch"]
+  near: ["a sealed crock of plums with a bulging cover","serve preserves at the harvest supper"]
+  ambiguous: ["a glass jar with a gently domed cap","take a spoonful for the cook"]
+  echo: ["a hanging lantern with a pierced lid","hang a light beside the cellar steps"]
+  far: ["a silk scarf embroidered with small anchors","choose a matching brooch for the fair"]
+  evidence: "The cap flew off under pressure and foul foam sprayed across the table."
+
+- source: ["a sealed letter of credit for the crossing","pay the whole fare before seeing the boat"]
+  near: ["an ivory token for a mountain inn","settle the full lodging charge before inspecting the room"]
+  ambiguous: ["a purse of mixed silver pennies","pay a large deposit on a promised cart"]
+  echo: ["a stone memorial to the lost battalion","pay respects to the families at sunset"]
+  far: ["a long strip of unbleached linen","fold the cloth into neat squares"]
+  evidence: "The ferryman took the money and walked away leaving us on an empty bank."
+
+- source: ["a rough whetstone with a crooked grain","sharpen the butcher's favorite carving blade"]
+  near: ["a coarse honing block with deep diagonal ridges","restore the edge on a pruning knife"]
+  ambiguous: ["a smooth whetstone with a pale stripe across it","hone the fine point of a chisel"]
+  echo: ["a heavy sack of grain stamped with ink","measure the ration for the horses"]
+  far: ["a bunch of dried lavender flowers","tie the stems with a piece of ribbon"]
+  evidence: "A hard ridge caught the blade and left two deep chips in the edge."
+
+- source: ["a tent of thin linen in the meadow","camp in a dry stream bed beneath dark clouds"]
+  near: ["a load of blankets beside the trail","sleep in a shallow gully as rain approaches"]
+  ambiguous: ["a small tent among tall grasses","camp on a low terrace by a trickling brook"]
+  echo: ["a line of soldiers outside the citadel","camp outside the ticket office for festival seats"]
+  far: ["a packet of pepper from the southern islands","grind the spice for the stew"]
+  evidence: "A rush of muddy water swept through the sleeping area in the middle of the night."
+
+- source: ["a rough pine beam with a rotten end","brace the storehouse roof during repairs"]
+  near: ["a heavy timber with a soft crumbling tip","support a platform above the well"]
+  ambiguous: ["a dark wooden beam with a discolored edge","prop up the door to a stable"]
+  echo: ["a beam of sunlight through the shutters","read a poem in the morning light"]
+  far: ["a necklace of polished river stones","thread a replacement bead onto the string"]
+  evidence: "The decayed end gave way and the roof dropped onto the shelves."
+
+- source: ["a leather folder of border passes","copy names from a list while half asleep"]
+  near: ["a box of colored beads for the traders","sort tiny pieces after staying awake all night"]
+  ambiguous: ["a set of unfamiliar road signs","copy the symbols late in the evening"]
+  echo: ["a silver flute beside the conductor","copy the bird's call during rehearsal"]
+  far: ["a pot of steaming chestnuts by the window","offer a warm snack to the family"]
+  evidence: "I woke with my head on the page and found three travelers missing from my register."
+
+- source: ["a pack saddle with exposed nails underneath","fit the tack to the chestnut mare"]
+  near: ["a harness with sharp metal points under the padding","strap the team to a loaded coach"]
+  ambiguous: ["a saddle with raised studs along the lining","ride across the plains at noon"]
+  echo: ["a rocky saddle between two mountains","survey the northern approach through a telescope"]
+  far: ["a jar of fresh cream from the farm","whip a topping for the berry cake"]
+  evidence: "The points tore straight through the blanket and scratched the mare's back."
+
+- source: ["a heap of wool awaiting division","split the goods by eye instead of weighing them"]
+  near: ["a tray of copper dust and nuggets","divide the shares by appearance alone"]
+  ambiguous: ["a bundle of richly colored skins","split the furs into two similar looking piles"]
+  echo: ["a straight log on a chopping block","split the wood for the fireplace"]
+  far: ["a bag of small square tiles","arrange a border around the mosaic"]
+  evidence: "The scale showed that the taller heap contained barely half the wool of the smaller one."
+
+- source: ["a leather boot with smooth worn soles","walk down the wet steps to the quay"]
+  near: ["a pair of shoes with a polished flat underside","run across the damp tiles of the courtyard"]
+  ambiguous: ["a new boot with shallow grooves in the heel","step onto the bridge after a shower"]
+  echo: ["a shuttered carriage with a spacious boot","stow a travel chest behind the seats"]
+  far: ["an iron pan and a wooden spoon","roast sunflower seeds over the fire"]
+  evidence: "My soles slid on the first step and I landed in the mud."
+
+- source: ["a shipment of bottles packed in straw","stack the crates high on uneven ground"]
+  near: ["a rack of heavy clay jugs","pile several layers on a sloping floor"]
+  ambiguous: ["a collection of small barrels on a pallet","stack a few rows beside a tilted wall"]
+  echo: ["a deck of beautifully painted playing cards","stack the deck for a conjuring trick"]
+  far: ["a pair of pigeons in a cage","release the birds at the crossroads"]
+  evidence: "The bottom box tilted and the top three rows crashed onto the stones."
+
+- source: ["a round shield with a cracked central boss","stand guard beside the old fortress gate"]
+  near: ["a buckler with a fracture around its middle plate","block the blows of a practice sword"]
+  ambiguous: ["a shield with a narrow scratch around the center","join the mock battle at the fair"]
+  echo: ["the boss of the local quarry crew","ask for a day's paid employment"]
+  far: ["a pile of loose parchment sheets","bind the pages into a journal"]
+  evidence: "The center plate split on the first blow and my fingers went numb."
+
+- source: ["a brass horn at the watchtower","sound the alarm on a single unconfirmed report"]
+  near: ["a written warning about a bridge closure","send a public alert after hearing one rumor"]
+  ambiguous: ["a letter from an outlying farm","sound a warning based on a distant silhouette"]
+  echo: ["a deep pool beside the old pier","sound the depth with a weighted line"]
+  far: ["a large basket of fresh apples","peel the fruit for a pie"]
+  evidence: "The patrol found no raiders and the evacuated villagers demanded compensation for the lost day."
+
+- source: ["a wool coat with red dye rubbing off","sit on a pale bench at the council"]
+  near: ["a damp crimson cloak that stains the fingers","lay the garment on a linen bedspread"]
+  ambiguous: ["a scarlet coat with a dusty finish","wear the uniform to a banquet"]
+  echo: ["a fresh coat of clear varnish on wood","inspect the new finish in daylight"]
+  far: ["a bowl of steamed rice with herbs","pack lunch for a long journey"]
+  evidence: "When I stood up my undershirt and the pale wood were both bright red."
+
+- source: ["a sealed jar of imported blue pigment","mix the batch without trying a small sample first"]
+  near: ["a barrel of expensive leather dressing","treat the entire order before a trial patch"]
+  ambiguous: ["a vial of unfamiliar scented oil","mix a large quantity after one quick check"]
+  echo: ["a crowd of foreign delegates at a ball","mix with the visitors over supper"]
+  far: ["a small wooden horse with brass wheels","repair the axle before the holidays"]
+  evidence: "All twelve jars turned muddy brown when the new pigment met the old binder."

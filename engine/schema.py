@@ -522,7 +522,7 @@ class PersonaRuntime:
         if (
             entity is None
             or field is None
-            or not (weights := read_weights(entity, field))
+            or not (weights := read_weights(entity, field, self.affinity_values))
         ):
             return {"source": "neutral", "value": value}
         return {

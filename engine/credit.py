@@ -34,15 +34,20 @@ class Credit:
     independent: bool
     action_w0: float
     read_filter: ReadFilter | None = None
+    negative_w0: tuple[float, float] | None = None
 
     def coefficient(
-        self, i: int, weight: float, w0: float, query: str, anchor: str
+        self, i: int, weight: float, w0: float, query: str, anchor: str, value: float
     ) -> float:
         """One neutral reference per view. Independent effects add before clipping."""
-        value = weight / (weight + (w0 if i < self.split else self.action_w0))
+        physical = i < self.split
+        neutral = w0 if physical else self.action_w0
+        if value < 0 and self.negative_w0 is not None:
+            neutral = self.negative_w0[0 if physical else 1]
+        coefficient = weight / (weight + neutral)
         if self.read_filter is not None:
-            return self.read_filter.apply(query, anchor, value)
-        return value
+            return self.read_filter.apply(query, anchor, coefficient)
+        return coefficient
 
     def contrast(self, item: str, observation: str) -> float:
         """Positive when the observation is closer to the thing than the act."""

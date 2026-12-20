@@ -4,6 +4,8 @@
 
 [Protokół i kolejność decyzji](../data/selectivity/README.md) · [Implementacja](../engine/selectivity.py) · [Wcześniejszy cel](cel_pola_pl.md)
 
+Kolejny eksperyment sprawdza, [jak osobowość wpływa na zasięg skojarzeń i rodzaj błędu](osobowosc_pola_pl.md). We wszystkich porównaniach utrzymuje ten sam filtr kontekstu.
+
 ## Co powinno pozostać możliwe
 
 Chleb, ser i gruszka z próby **Lodowiec 14**. NPC rozciął palec podczas krojenia chleba w stronę dłoni. W następnej sytuacji ostrożnie podchodzi do krojenia sera w kierunku kciuka. Może też niesłusznie obawiać się obierania gruszki. Przerwanie muzyki na przyjęciu łączy z krojeniem angielskie słowo „cut”.
