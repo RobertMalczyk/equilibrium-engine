@@ -10,7 +10,9 @@ this memory. A static field and an absent field keep their previous read paths.
 1. The world reports what happened. The optional `learning.outcomes` table maps event types
    to signed outcomes in [−1, 1]. An explicit `RawEvent.context["affinity_experience"]`
    overrides that table for one event, even when zero.
-   Multiply it by raw event intensity in [0, 1] to get signal s. Omit the outcome for an offer,
+   Multiply it by raw event intensity and optional `context.affinity_impact` (both
+   in [0, 1], default 1) to get signal s. Impact scales only object learning.
+   Omit the outcome for an offer,
    an observation or a neutral meal. Use `item` for the entity, or `context.object_id` for a
    specific activity object. The latter takes precedence for credit. Send outcomes only for events
    that happened. The engine cannot infer a poisoned meal from its nutritional value.
@@ -41,6 +43,35 @@ Half-life uses the same base seconds and `tick.time_scale` as the other half-liv
 the engine's tick duration unchanged. `rate` in [0, 1] is the maximum share of one anchor
 replaced by experiences in a tick. The geometry, temperature and neutral mass stay fixed.
 
+## Optional gate for the object field
+
+Set `affinity_field.learning.impact` to a mapping with `threshold` in (0, 1]
+and a positive `half_life` in the same time units as the existing field.
+Without that block, the original continuous update above applies. The gate
+is for the object field only. See the [interactive example and tuning notes](impact_pl.md).
+
+Strong signals with `abs(s) >= threshold` take the immediate path. Weaker
+ones contribute signed semantic shares to a separate pending value per anchor.
+Each step, including an idle step, first decays that value by
+`2 ** (-dt / impact.half_life)` and adds the sum of weak contributions for
+the current tick. Once its absolute value reaches the threshold, that anchor
+emits the accumulated signed pulse clipped to [-1, 1] and resets to zero.
+Other anchors retain their own traces. Direct signals bypass this accumulator.
+
+On an anchor with a release, include its pulse once alongside the weighted
+direct impulses in the update above. The denominator becomes
+`max(1, sum(abs(direct signals)) + abs(local pulse))`. Pending evidence
+alone never changes the normalizer. Existing preferences still decay on
+every step. For gated updates outside the simulation use `advance_impact`
+with both state maps. Its outputs are values, pending and released pulses.
+
+For exact memory continuation pass both unrounded maps as overrides to
+`init_runtime` using keys `affinity_values` and `affinity_pending`. Missing
+pending data starts at zero. The optional trace `affinity.impact` contains
+the pending maps before and after the step, the threshold, the decay,
+the indices of direct experiences and a sparse map of released pulses.
+The debug trace is rounded and should not be used as save data.
+
 ## An offer before its outcome
 
 The optional [offer API](../engine/offers.py) is a read-only decision at the
@@ -68,7 +99,7 @@ else:
 ```
 
 `offer.evidence` preserves signed contributions at the time of the decision.
-`offer.outcome` credits the original perception even if the feedback arrives
+`offer.outcome(t, signal, impact=0.2)` credits the original perception even if the feedback arrives
 later. A refusal has no experienced outcome and the method rejects feedback
 for it. The game owns scheduling and should deliver an outcome once. Hand-authored
 entries in `affinities` still override the field and receive no field updates.

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Impact · Kiedy doświadczenie zmienia preferencję?</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--green:#145948;--rust:#a64427;--ink:#172f33;--muted:#465e62;--grid:#dbdfd8}
+body{margin:0;background:#f6f5ee;color:var(--ink);font:16px/1.5 "Segoe UI",sans-serif}
+header{padding:14px 5%;font-size:14px;background:#173f39;color:#fff4d9;letter-spacing:.06em}
+main{width:min(94%,990px);margin:30px auto 60px}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;font-weight:normal;margin:0 0 12px}
+h1{font-size:clamp(34px,5vw,47px)}h2{font-size:27px}
+p{margin:8px 0 15px}
+.muted,.small{color:var(--muted);font-size:14px}
+.small{margin:10px 0}
+section{padding:21px;border-radius:12px;background:white;border:1px solid var(--grid);margin:17px 0}
+.presets,.params,.scores{display:flex;flex-wrap:wrap;gap:12px}
+.presets{margin:18px 0}
+button,select{font:inherit;min-height:40px;padding:7px 12px;color:var(--green);background:#fff;border:1px solid #aebfb7;border-radius:7px;cursor:pointer}
+button:hover,select:hover{background:#e8f4ee}button[aria-pressed=true]{color:white;background:var(--green)}
+label{font-size:14px;color:var(--muted);flex:1 1 124px;min-width:0}
+label.wide{flex-grow:1.4}
+input,select{display:block;width:100%;margin:5px 0 0;accent-color:var(--green)}
+input{min-height:36px;cursor:pointer}
+output{float:right;font-weight:600;color:var(--ink)}
+.scores{margin:18px 0 12px}
+.scores div{flex:1 1 140px;background:#edf3ee;border-radius:8px;padding:11px 15px;font-size:14px;color:#245747}
+.scores b{display:block;font:normal 28px/1.25 Georgia,serif;font-variant-numeric:tabular-nums}
+#note{margin:14px 0 0;font-weight:500}
+.chart{margin:12px 0 18px;font-size:14px}
+.charthead{display:flex;justify-content:space-between;font-size:14px;align-items:center;padding:0 0 5px}
+.charthead b{font-weight:600}
+.plot{position:relative;background:repeating-linear-gradient(0deg,#edf0ec 0,#edf0ec 1px,transparent 1px,transparent 25%);border-bottom:1px solid #97ada5;height:128px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;padding:0 3px}
+.plot .col{position:relative;display:flex;justify-content:center;align-items:flex-end}
+.bar{position:absolute;background:var(--green);width:68%;border-radius:4px 4px 0 0}
+.neg{background:var(--rust)}.soft{background:#7a998e}
+.col span{position:absolute;bottom:-24px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.line{height:0;border-bottom:1.7px dashed #384943;position:absolute;left:0;right:0;pointer-events:none}
+#trace .released{background:repeating-linear-gradient(45deg,#9f492f 0,#9f492f 4px,#c6724f 4px,#c6724f 9px)}
+#trace .direct{background:#654990}
+.axis{margin-top:24px;text-align:center;color:var(--muted);font-size:13px}
+#trace{margin-bottom:0}
+.wrap{overflow:auto}table{width:100%;border-spacing:0;font-size:15px;font-variant-numeric:tabular-nums}
+td,th{padding:9px 7px;border-bottom:1px solid var(--grid);text-align:right}
+th{font-weight:600;background:#eff3ef}
+td:first-child, th:first-child{text-align:left}
+details{margin-top:16px}summary{cursor:pointer;color:var(--green);font-weight:600;margin-bottom:12px}
+a{color:var(--green)}
+@media(max-width:600px){main{margin-top:22px}section{padding:14px}.params{gap:9px}label{flex-basis:100px}
+.scores div{flex-basis:105px;padding:9px}.scores b{font-size:23px}
+button{font-size:14px;padding:7px}.plot{height:110px;gap:2px}td,th{font-size:13px;padding:7px 4px}
+#transfer table{table-layout:fixed}#transfer th:first-child{width:34%}.charthead{flex-wrap:wrap;gap:5px}.presets{gap:6px}}
+</style>
+<header>Equilibrium &nbsp; / &nbsp; Affinity Field &nbsp; / &nbsp; Impact</header>
+<main>
+<h1>Kiedy doświadczenie zmienia preferencję?</h1>
+<p>Postać próbuje czerwonego wina o zapachu wilgotnej słomy. W trzech przykładach suma sił zdarzeń wynosi 0,8. Zmieniaj odstępy i sprawdź, kiedy kolejne doświadczenie wpłynie na ocenę.</p>
+<div class="presets" id="presets">
+<button data-preset="8,1,1">Jeden silny impuls</button>
+<button data-preset="2,1,4">Cztery w serii</button>
+<button data-preset="2,10,4">Cztery z przerwami</button>
+</div>
+<section>
+<div class="params">
+<label>Postać<select id="name"><option value="branic">Branic</option><option value="halgrim">Halgrim</option></select></label>
+<label>Skutek<select id="sign"><option value="-1">Przykry</option><option value="1">Przyjemny</option></select></label>
+<label class="wide">Siła wpływu <output id="power" for="level"></output><input type="range" id="level" min="0" max="10" value="2"></label>
+<label>Odstęp<select id="gap"></select></label>
+<label class="wide">Powtórzenia <output id="times" for="count"></output><input type="range" id="count" min="1" max="12" value="4"></label>
+</div>
+<div aria-live="polite">
+<div class="scores">
+<div>Ocena początkowa<b id="start"></b></div>
+<div>Po ostatniej próbie<b id="end"></b></div>
+<div>Pierwszy zapis<b id="first"></b></div>
+<div>Czas serii<b id="duration"></b></div>
+</div>
+<p id="note"></p>
+</div>
+</section>
+<section>
+<h2>Od krótkiego śladu do zmiany oceny</h2>
+<div class="chart">
+<div class="charthead"><b>Siła przy najsilniejszym skojarzeniu</b><span id="threshold"></span></div>
+<div class="plot" id="trace" role="img"></div>
+<div class="axis">Numer doświadczenia</div>
+<p class="small">Zielonoszary słupek pokazuje ślad po słabym zdarzeniu. Kreskowany oznacza nagromadzony impuls w chwili zapisu, po którym ślad zeruje się. Fioletowy pokazuje siłę bezpośredniego impulsu przed podziałem między skojarzenia. Wysokość oznacza wartość bezwzględną.</p>
+</div>
+<div class="chart">
+<div class="charthead"><b>Ocena wina po kolejnych próbach</b><span>od −1 do +1 · linia oznacza 0</span></div>
+<div class="plot" id="field" role="img"></div>
+<div class="axis">Numer doświadczenia</div>
+</div>
+<p class="small" id="explain"></p>
+<details><summary>Przebieg krok po kroku</summary>
+<div class="wrap"><table><thead><tr><th>Próba</th><th>Czas</th><th>Ślad po</th><th>Zapis</th><th>Ocena wina</th></tr></thead><tbody id="steps"></tbody></table></div></details>
+</section>
+<section id="transfer">
+<h2>Co zmieniło się poza kielichem?</h2>
+<p class="small">Tylko pierwsza sytuacja wystąpiła w grze. Reszta to pytania o ocenę bez dalszych doświadczeń.</p>
+<table><thead><tr><th>Sytuacja</th><th>Przed</th><th>Po</th><th>Zmiana</th></tr></thead><tbody id="other"></tbody></table>
+</section>
+<p class="small">To kontrolowane doświadczenia podane przez świat gry. Postać ma z góry ustaloną liczbę prób. Każda kombinacja parametrów odtwarza kroki silnika na wyuczonym polu obu opisów. Czas na osi dotyczy demonstracji. Parametry progu i zaniku śladu dobrano do próby.</p>
+<p><a href="../docs/impact_pl.md">Opis mechanizmu i integracja</a></p>
+</main>
+<script>
+const data=__REPLAYS__;
+const el=id=>document.getElementById(id);
+const fmt=(v,n=3)=>v.toFixed(n).replace('.',',').replace('-','−');
+const signed=(v,n=3)=>(v>0?'+':'')+fmt(v,n);
+const cell=(tr,v)=>{tr.insertCell().textContent=v};
+const examples=['To samo wino','Podobne wino o zapachu siana','Oddanie dzbana z podobnym winem','Próba obcego wywaru o kwaśnym zapachu','Zaniesienie paczki znajomą ulicą'];
+const gaps=[1,2,4,10];
+for(const n of gaps)el('gap').add(new Option(n*data.initial.branic.dt+' s',n));
+function bars(id,rows,level,line){
+ const parent=el(id), trace=id==='trace', text=[];
+ parent.replaceChildren();
+ for(const [i,r] of rows.entries()){
+   const col=document.createElement('div'),bar=document.createElement('div'),num=document.createElement('span');
+   col.className='col';
+   const v=trace?(r[3]?level/10:Math.abs(r[1]||r[0])):r[4];
+   bar.className='bar '+(trace?(r[3]?'direct':r[1]?'released':'soft'):v<0?'neg':'');
+   bar.style.height=Math.abs(v)*(trace?100:50)+'%';
+   bar.style.bottom=(trace?0:50+50*Math.min(0,v))+'%';
+   if(v<0)bar.style.borderRadius='0 0 4px 4px';
+   num.textContent=i+1;
+   col.title='Próba '+(i+1)+' · '+fmt(v);
+   text.push(col.title);
+   col.append(bar,num);
+   parent.append(col);
+ }
+ const limit=document.createElement('div');limit.className='line';limit.style.bottom=line*100+'%';parent.append(limit);
+ parent.setAttribute('aria-label',text.join(', '));
+}
+function update(){
+ const person=el('name').value,sign=el('sign').value,level=+el('level').value,gap=+el('gap').value,count=+el('count').value;
+ const init=data.initial[person], t=init.dt*gap;
+ const rows=data.series[[person,sign,level,gap].join('/')].slice(0,count);
+ const end=rows[count-1], trigger=rows.findIndex(r=>r[2]||r[3]);
+ for(const b of document.querySelectorAll('button[data-preset]'))b.setAttribute('aria-pressed',String(b.dataset.preset===[level,gap,count].join(',')));
+ el('power').textContent=fmt(level/10,1);
+ el('times').textContent=count;
+ el('start').textContent=signed(init.start[0]);el('end').textContent=signed(end[4]);
+ el('first').textContent=trigger<0?'Brak':'Próba '+(trigger+1);
+ el('duration').textContent=fmt(t*(count-1),0)+' s';
+ el('threshold').textContent='Próg '+fmt(init.threshold,2)+' · skala 0–1';
+ el('note').textContent=!level?'Zerowa siła nie zostawia śladu.':trigger<0?'Próg nie został osiągnięty. Ocena pozostaje bez zmian.':rows[trigger][3]?'Silny impuls wpływa na pamięć od razu.':'Dopiero przy próbie '+(trigger+1)+' słabe doświadczenia razem osiągnęły próg.';
+ const life=-init.dt/Math.log2(init.decay);
+ el('explain').textContent='Najsilniejsze skojarzenie ma wagę '+fmt(init.weight*100,1)+'% w ocenie wina. Ślad słabnie o połowę co '+fmt(life,0)+' s. Przy dłuższych odstępach silnik wykonuje także puste kroki. Wcześniej zmienione preferencje stopniowo wracają do punktu wyjścia.';
+ bars('trace',rows,level,init.threshold);bars('field',rows,level,.5);
+ el('steps').replaceChildren();el('other').replaceChildren();
+ for(const [i,r] of rows.entries()){
+   const tr=el('steps').insertRow();
+   for(const v of [i+1,(i*t)+' s',signed(r[0]),r[3]?'Od razu':r[1]?signed(r[1]):r[2]?'Inne skojarzenie':'—',signed(r[4])])cell(tr,v);
+ }
+ for(const [i,label] of examples.entries()){
+   const tr=el('other').insertRow(),v=init.start[i],delta=end[4+i]-v;
+   for(const val of [label,signed(v),signed(end[4+i]),Math.abs(delta)<1e-7?'0':Math.abs(delta)<.0001?'≈ 0':signed(delta,4)])cell(tr,val);
+ }
+}
+for(const b of document.querySelectorAll('button[data-preset]'))b.onclick=()=>{
+ [el('level').value,el('gap').value,el('count').value]=b.dataset.preset.split(',');update()
+};
+for(const input of document.querySelectorAll('input,select'))input.oninput=update;
+update();
+</script>
+</html>

@@ -78,6 +78,9 @@ def init_runtime(
         affinity_values=affinity_field.initial_values(
             config.affinity_field, overrides.get("affinity_values")
         ),
+        affinity_pending=affinity_field.initial_pending(
+            config.affinity_field, overrides.get("affinity_pending")
+        ),
         people_values=people_field.initial_values(
             config.people_field, overrides.get("people_values")
         ),

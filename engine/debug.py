@@ -30,7 +30,7 @@ import json
 from dataclasses import dataclass, field
 from typing import Optional
 
-from engine.affinity_field import Experience
+from engine.affinity_field import Experience, ImpactGate
 from engine.people_field import Step
 from engine.schema import (
     GLOBAL_STATES,
@@ -227,6 +227,7 @@ class TickTrace:
     burst_latched: bool = False
     affinity_experiences: list[Experience] = field(default_factory=list)
     people_step: Step | None = None
+    affinity_impact: tuple[ImpactGate, dict[str, float]] | None = None
 
     def to_dict(self) -> dict:
         d = self._to_dict_base()
@@ -245,6 +246,25 @@ class TickTrace:
                 "after": {
                     k: _round(v)
                     for k, v in self.state_after_commit.affinity_values.items()
+                },
+            }
+        if self.affinity_impact is not None:
+            gate, released = self.affinity_impact
+            d["affinity"]["impact"] = {
+                "threshold": _round(gate.threshold),
+                "decay": _round(gate.decay),
+                "before": {
+                    k: _round(v) for k, v in self.snapshot.affinity_pending.items()
+                },
+                "direct": [
+                    i
+                    for i, x in enumerate(self.affinity_experiences)
+                    if abs(x.signal) >= gate.threshold
+                ],
+                "released": {k: _round(v) for k, v in released.items()},
+                "after": {
+                    k: _round(v)
+                    for k, v in self.state_after_commit.affinity_pending.items()
                 },
             }
         if self.people_step is not None:

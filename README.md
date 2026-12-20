@@ -82,6 +82,10 @@ action on 96 new scenes and probes what one experience changes. Run
 `python -m eval.dual_pilot` for the main test, `python -m eval.dual_live` for
 the game replay and `python -m eval.dual_trace 74` to inspect a mistaken analogy.
 
+Try [impact and repetition](docs/impact_pl.md) with `python -m eval.impact_demo --html`
+and open `build/Impact.html`. The optional impact gate lets strong outcomes act
+immediately while small, related outcomes must accumulate before preferences change.
+
 ## What this engine is (and is not)
 
 - **Behaviour from dynamics, not scripts.** No event-to-action table anywhere in the tick path.

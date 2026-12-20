@@ -61,6 +61,10 @@ def build(raw, ctx="people_field", *, dt=1.0) -> PeopleField | None:
         if not isinstance(raw["learning"], dict):
             raise ValueError(f"{ctx}.learning: expected a mapping")
         learn = dict(raw["learning"])
+        if "impact" in learn:
+            raise ValueError(
+                f"{ctx}.learning.impact is only available for affinity_field"
+            )
         events = learn.pop("outcomes", {})
         if not isinstance(events, dict) or not events:
             raise ValueError(f"{ctx}.learning.outcomes: expected event mappings")

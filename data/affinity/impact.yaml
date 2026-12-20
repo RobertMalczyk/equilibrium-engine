@@ -1,0 +1,4 @@
+# Optional block for affinity_field.learning. Base seconds follow tick.time_scale.
+impact:
+  threshold: 0.50
+  half_life: 12.0

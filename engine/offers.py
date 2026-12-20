@@ -35,17 +35,23 @@ class Offer:
     def accepted(self) -> bool:
         return self.score > self.alternative
 
-    def outcome(self, t: int, signal: float) -> RawEvent:
+    def outcome(self, t: int, signal: float, *, impact: float = 1.0) -> RawEvent:
         """Credit the perception that led to the choice, even for delayed effects."""
         if not self.accepted:
             raise ValueError("a declined offer has no experienced outcome")
         if abs(finite_number(signal, "signal")) > 1:
             raise ValueError("signal must be in [-1, 1]")
+        impact = finite_number(impact, "impact")
+        if not 0 <= impact <= 1:
+            raise ValueError("impact must be in [0, 1]")
+        context = {"affinity_experience": signal}
+        if impact != 1.0:
+            context["affinity_impact"] = impact
         return RawEvent(
             type="offer_result",
             t=t,
             item=self.item,
-            context={"affinity_experience": signal},
+            context=context,
         )
 
 

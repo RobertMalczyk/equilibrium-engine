@@ -370,6 +370,7 @@ class Snapshot:
     )  # M-J.4: deep-copied; empty for legacy
     affinity_values: AffinityMap | None = None
     people_values: Values | None = None
+    affinity_pending: AffinityMap | None = None
 
 
 # --- Config & scenario (pure data) -------------------------------------------------
@@ -497,6 +498,7 @@ class PersonaRuntime:
     )  # M-J.4: secrets + lies; empty (omitted) for legacy
     affinity_values: AffinityMap | None = None
     people_values: Values | None = None
+    affinity_pending: AffinityMap | None = None
 
     def first_impression(self, source: str) -> RelationState:
         """Current category prior. The actual history with this person is in relations."""
@@ -544,6 +546,9 @@ class PersonaRuntime:
             affinity_values=None
             if self.affinity_values is None
             else self.affinity_values.copy(),
+            affinity_pending=None
+            if self.affinity_pending is None
+            else self.affinity_pending.copy(),
             people_values=None
             if self.people_values is None
             else {k: v.copy() for k, v in self.people_values.items()},

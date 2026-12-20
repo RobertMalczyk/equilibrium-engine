@@ -599,7 +599,17 @@ def tick(
                 config.people_field, snapshot.people_values, people
             )
     _commit(runtime, delta)
-    if field is not None and snapshot.affinity_values is not None:
+    impact_step = None
+    if field is not None and snapshot.affinity_pending is not None:
+        assert snapshot.affinity_values is not None
+        assert field.learning is not None and field.learning.impact is not None
+        runtime.affinity_values, runtime.affinity_pending, released = (
+            affinity_field.advance_impact(
+                field, snapshot.affinity_values, snapshot.affinity_pending, experiences
+            )
+        )
+        impact_step = (field.learning.impact, released)
+    elif field is not None and snapshot.affinity_values is not None:
         runtime.affinity_values = affinity_field.advance(
             field, snapshot.affinity_values, experiences
         )
@@ -777,6 +787,7 @@ def tick(
         state_after_post=state_after_post,
         burst_latched=runtime.burst_latched,
         affinity_experiences=experiences,
+        affinity_impact=impact_step,
         people_step=people,
     )
 
