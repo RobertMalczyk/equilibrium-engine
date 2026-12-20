@@ -1,0 +1,114 @@
+name: Frances Burney
+source: https://www.gutenberg.org/cache/epub/5826/pg5826-images.html
+scope: Selected first-person appraisals and decisions during the first months of court service, volume 1, sections 7–9. Dates follow the printed diary headings.
+entries:
+  - date: '1786-07-20'
+    cue: Going for a walk as a form of exercise
+    sign: 1
+    evidence: She confirmed that she enjoyed walking.
+    kind: appraisal
+  - date: '1786-07-23'
+    cue: Listening to organ pieces after a church service
+    sign: 1
+    evidence: The performance captivated her until she was late.
+    kind: appraisal
+  - date: '1786-07-24'
+    cue: Having breakfast alone with a book in her room
+    sign: 1
+    evidence: She ranked this hour above all others.
+    kind: appraisal
+  - date: '1786-07-25'
+    cue: Getting acquainted with a young child before dinner
+    sign: 1
+    evidence: She enjoyed getting to know the little girl.
+    kind: appraisal
+  - date: '1786-07-27'
+    cue: Having the option to receive friends in her rooms on court days
+    sign: 1
+    evidence: She welcomed the privilege and wanted to use it regularly.
+    kind: appraisal
+  - date: '1786-07-28'
+    cue: Asking the queen for permission to go out for the evening
+    sign: -1
+    evidence: Making the request felt intensely awkward to her.
+    kind: appraisal
+  - date: '1786-07-31'
+    cue: Receiving a morning visitor before getting dressed for court
+    sign: 1
+    evidence: She enjoyed the visit despite the delay it caused.
+    kind: appraisal
+  - date: '1786-08-03'
+    cue: Two women offer to visit her for tea in her room
+    sign: 1
+    evidence: She accepted eagerly for the precedent it set.
+    kind: choice
+  - date: '1786-08-06'
+    cue: Listening to a mother read a religious book to her daughters
+    sign: 1
+    evidence: She lingered to enjoy the expressive reading.
+    kind: appraisal
+  - date: '1786-08-07'
+    cue: Talking with the gentleman seated beside her at tea
+    sign: 1
+    evidence: She enjoyed his courteous conversation.
+    kind: appraisal
+  - date: '1786-08-08'
+    cue: A colleague mentions personal finances while conveying an offer of a gown
+    sign: -1
+    evidence: The way the messenger presented the gift offended her.
+    kind: appraisal
+  - date: '1786-08-12'
+    cue: A companion proposes returning to the other guests in the house
+    sign: -1
+    evidence: She refused to rejoin a gathering where she felt slighted.
+    kind: choice
+  - date: '1786-08-13'
+    cue: Browsing books on the shelves during a library visit
+    sign: 1
+    evidence: She enjoyed browsing and could have continued for hours.
+    kind: appraisal
+  - date: '1786-08-14'
+    cue: Walking through an estate with a flower garden and viewing paintings indoors
+    sign: 1
+    evidence: She enjoyed the day exploring the estate.
+    kind: appraisal
+  - date: '1786-08-16'
+    cue: Meeting an acquaintance on a walk along a terrace
+    sign: 1
+    evidence: The encounter pleasantly surprised her.
+    kind: appraisal
+  - date: '1786-08-17'
+    cue: Reading an essay aloud to the queen while she works
+    sign: -1
+    evidence: She dreaded performing under scrutiny and struggled to speak.
+    kind: appraisal
+  - date: '1786-09-17'
+    cue: A woman proposes bringing an acquaintance to pay a return visit
+    sign: -1
+    evidence: The proposal dismayed her and she felt unable to decline.
+    kind: appraisal
+  - date: '1786-09-25'
+    cue: Hosting two gentlemen without another woman present
+    sign: -1
+    evidence: She disliked the prospect and sought a cohost.
+    kind: appraisal
+  - date: '1786-10-02'
+    cue: An offer of space for books and letters in a travelling jewel case
+    sign: 1
+    evidence: She gratefully accepted and valued the secure storage.
+    kind: choice
+  - date: '1786-11-03'
+    cue: Talking with the queen about clothes and ornaments
+    sign: 1
+    evidence: She singled out this conversation for exceptional enjoyment.
+    kind: appraisal
+  - date: '1786-11-06'
+    cue: An invitation to tour a second garden after a morning walk
+    sign: 1
+    evidence: She gladly agreed and set off with her guide.
+    kind: choice
+  - date: '1786-11-08'
+    cue: Giving a workbox as a birthday present to a princess
+    sign: 1
+    evidence: She decided to send it despite doubts about etiquette.
+    kind: choice

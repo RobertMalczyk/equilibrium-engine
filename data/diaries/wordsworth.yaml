@@ -1,0 +1,94 @@
+name: Dorothy Wordsworth
+source: https://www.gutenberg.org/files/42856/42856-h/42856-h.htm
+scope: Selected first-person reactions in Grasmere journal V, January to June 1802. Includes shared judgments. March dates follow note 53 and consecutive weekdays.
+entries:
+  - date: '1802-01-23'
+    cue: Sitting fireside after changing wet clothes
+    sign: 1
+    evidence: She relished the comfort.
+    kind: appraisal
+  - date: '1802-01-27'
+    cue: Reading a letter outdoors with her brother
+    sign: 1
+    evidence: Sara's account fascinated her.
+    kind: appraisal
+  - date: '1802-01-31'
+    cue: Pulling a strawberry plant from rock
+    sign: -1
+    evidence: She regretted uprooting it.
+    kind: appraisal
+  - date: '1802-02-10'
+    cue: Reading a poem's opening section together
+    sign: 1
+    evidence: Both readers were delighted.
+    kind: appraisal
+  - date: '1802-02-11'
+    cue: Reading the first selection aloud after dinner
+    sign: -1
+    evidence: Fletcher bored her.
+    kind: appraisal
+  - date: '1802-02-16'
+    cue: Spending an evening with her returning brother
+    sign: 1
+    evidence: She described it fondly.
+    kind: appraisal
+  - date: '1802-02-23'
+    cue: Hearing birds sing in the orchard
+    sign: 1
+    evidence: She cherished the thrush's song.
+    kind: appraisal
+  - date: '1802-03-02'
+    cue: Walking on a hillside in rain
+    sign: 1
+    evidence: She enjoyed the walk.
+    kind: appraisal
+  - date: '1802-03-03'
+    cue: Suggesting another revision of a poem
+    sign: -1
+    evidence: She regretted her suggestion.
+    kind: appraisal
+  - date: '1802-03-04'
+    cue: Reading a narrative ballad after tea
+    sign: 1
+    evidence: The poem captivated her.
+    kind: appraisal
+  - date: '1802-04-12'
+    cue: Hearing a companion's questions while walking
+    sign: -1
+    evidence: The questioning distressed her.
+    kind: appraisal
+  - date: '1802-04-15'
+    cue: Spending an evening with books and drinks
+    sign: 1
+    evidence: Both enjoyed themselves.
+    kind: appraisal
+  - date: '1802-04-16'
+    cue: Walking through woods beside a lake
+    sign: 1
+    evidence: The scenery delighted her.
+    kind: appraisal
+  - date: '1802-05-01'
+    cue: Sitting in an orchard in sunshine
+    sign: -1
+    evidence: Both found the heat excessive.
+    kind: appraisal
+  - date: '1802-05-04'
+    cue: Visiting a waterfall beneath a crag
+    sign: 1
+    evidence: She praised its solitude.
+    kind: appraisal
+  - date: '1802-05-14'
+    cue: Continuing a lakeside walk during showers
+    sign: -1
+    evidence: They turned back without enjoyment.
+    kind: choice
+  - date: '1802-06-08'
+    cue: Viewing an island garden after landscaping
+    sign: -1
+    evidence: She deplored the changes.
+    kind: appraisal
+  - date: '1802-06-24'
+    cue: Talking with her brother until dawn
+    sign: 1
+    evidence: She recalled their happiness.
+    kind: appraisal

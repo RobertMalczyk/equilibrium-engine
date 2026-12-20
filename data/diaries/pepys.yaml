@@ -1,0 +1,135 @@
+name: Samuel Pepys
+source: https://www.gutenberg.org/cache/epub/4131/pg4131-images.html
+scope: Selected first-person appraisals of everyday occasions, one per date at most. Entry days and months follow the diary, with the year beginning in January.
+entries:
+  - date: '1661-01-01'
+    cue: "Dining on meat at a cousin's house"
+    sign: -1
+    evidence: "He judged the meal inadequate."
+    kind: appraisal
+  - date: '1661-01-03'
+    cue: "Watching a play with women on stage"
+    sign: 1
+    evidence: "He praised the performance."
+    kind: appraisal
+  - date: '1661-01-07'
+    cue: "Sharing a festive cake after supper"
+    sign: 1
+    evidence: "He singled out the cake for praise."
+    kind: appraisal
+  - date: '1661-01-17'
+    cue: "Revisiting a ship from his early career"
+    sign: 1
+    evidence: "Seeing it again delighted him."
+    kind: appraisal
+  - date: '1661-01-18'
+    cue: "Collecting a newly bound volume of fables"
+    sign: 1
+    evidence: "The book delighted him."
+    kind: appraisal
+  - date: '1661-01-19'
+    cue: "Attending a play alone after dinner"
+    sign: -1
+    evidence: "He enjoyed the play very little."
+    kind: appraisal
+  - date: '1661-01-23'
+    cue: "Settling small bills for wine and pictures"
+    sign: 1
+    evidence: "Paying them gave him satisfaction."
+    kind: appraisal
+  - date: '1661-01-27'
+    cue: "Hearing an unfamiliar preacher at morning service"
+    sign: -1
+    evidence: "He found the sermon boring."
+    kind: appraisal
+  - date: '1661-01-29'
+    cue: "Watching a play with two companions"
+    sign: 1
+    evidence: "He enjoyed the three acts he saw."
+    kind: appraisal
+  - date: '1661-01-30'
+    cue: "Hearing a sermon about sins of previous generations"
+    sign: 1
+    evidence: "He admired the preacher's argument."
+    kind: appraisal
+  - date: '1661-02-02'
+    cue: "Hosting relatives and a clergyman for dinner"
+    sign: 1
+    evidence: "He enjoyed his guests' company."
+    kind: appraisal
+  - date: '1661-02-03'
+    cue: "Listening to drums following a trumpet performance"
+    sign: -1
+    evidence: "He found the music tiresome and coarse."
+    kind: appraisal
+  - date: '1661-02-05'
+    cue: "Meeting a group of men including someone who knew his mother"
+    sign: -1
+    evidence: "He tired of the swearing and left."
+    kind: appraisal
+  - date: '1661-02-10'
+    cue: "Discussing a possible summer trip with his wife"
+    sign: 1
+    evidence: "They enjoyed planning the journey."
+    kind: appraisal
+    source: https://www.gutenberg.org/cache/epub/4126/pg4126-images.html
+  - date: '1661-02-17'
+    cue: "Listening to a sermon on warfare"
+    sign: -1
+    evidence: "He found it tedious and offensive."
+    kind: appraisal
+    source: https://www.gutenberg.org/cache/epub/4126/pg4126-images.html
+  - date: '1661-02-24'
+    cue: "Hearing a morning sermon about excessive drinking"
+    sign: 1
+    evidence: "He ranked it among his favourites."
+    kind: appraisal
+    source: https://www.gutenberg.org/cache/epub/4126/pg4126-images.html
+  - date: '1661-02-26'
+    cue: "Eating fritters at a dinner gathering"
+    sign: 1
+    evidence: "He preferred them to all previous fritters."
+    kind: appraisal
+    source: https://www.gutenberg.org/cache/epub/4126/pg4126-images.html
+  - date: '1661-03-01'
+    cue: "Watching an actor portray a bondsman on stage"
+    sign: 1
+    evidence: "He especially admired the lead performance."
+    kind: appraisal
+    source: https://www.gutenberg.org/cache/epub/4126/pg4126-images.html
+  - date: '1661-03-10'
+    cue: "Hearing an afternoon sermon by a university contemporary"
+    sign: -1
+    evidence: "He found the preaching dull."
+    kind: appraisal
+    source: https://www.gutenberg.org/cache/epub/4126/pg4126-images.html
+  - date: '1661-03-13'
+    cue: "Reading a newly acquired maritime reference book"
+    sign: 1
+    evidence: "He took considerable pleasure in it."
+    kind: appraisal
+    source: https://www.gutenberg.org/cache/epub/4126/pg4126-images.html
+  - date: '1661-03-16'
+    cue: "Watching a play titled after a clergyman"
+    sign: -1
+    evidence: "The play gave him little enjoyment."
+    kind: appraisal
+    source: https://www.gutenberg.org/cache/epub/4126/pg4126-images.html
+  - date: '1661-03-19'
+    cue: "Seeing the same actor portray the bondsman again"
+    sign: 1
+    evidence: "His admiration grew with each performance."
+    kind: appraisal
+    source: https://www.gutenberg.org/cache/epub/4126/pg4126-images.html
+  - date: '1661-03-25'
+    cue: "Having builders start a staircase from the parlour"
+    sign: 1
+    evidence: "He approved of their work."
+    kind: appraisal
+    source: https://www.gutenberg.org/cache/epub/4126/pg4126-images.html
+  - date: '1661-03-28'
+    cue: "Going to the theatre with a companion"
+    sign: -1
+    evidence: "He criticised the acting."
+    kind: appraisal
+    source: https://www.gutenberg.org/cache/epub/4126/pg4126-images.html

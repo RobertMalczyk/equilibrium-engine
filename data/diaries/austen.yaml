@@ -1,0 +1,99 @@
+name: Jane Austen
+source: https://www.gutenberg.org/files/42078/42078-h/42078-h.htm
+scope: Selected personal and shared decisions and appraisals in letters XXX to LIII. Dates follow the letters or dated continuations, including reports of earlier events. October 12 is the Tuesday continuation of October 11.
+entries:
+  - date: '1808-12-27'
+    cue: Keeping a second jar of preserves
+    sign: -1
+    evidence: She chose immediate consumption.
+    kind: choice
+  - date: '1809-01-17'
+    cue: Following a route with overnight lodging
+    sign: 1
+    evidence: They chose Dartford overnight.
+    kind: choice
+  - date: '1809-01-24'
+    cue: Attending a ball in the town
+    sign: 1
+    evidence: They enjoyed the ball.
+    kind: appraisal
+  - date: '1811-04-18'
+    cue: Attending a play with her brother
+    sign: -1
+    evidence: She chose to stay home.
+    kind: choice
+  - date: '1811-04-25'
+    cue: Listening to music from the passage
+    sign: 1
+    evidence: They deliberately moved there.
+    kind: choice
+  - date: '1811-05-29'
+    cue: Reserving household poultry for a celebration
+    sign: 1
+    evidence: They kept chickens back.
+    kind: choice
+  - date: '1811-06-06'
+    cue: Hosting a visitor during the summer
+    sign: 1
+    evidence: She sent an invitation.
+    kind: choice
+  - date: '1813-01-29'
+    cue: Considering the heroine of her novel
+    sign: 1
+    evidence: She adored Elizabeth.
+    kind: appraisal
+  - date: '1813-02-04'
+    cue: Hearing her mother read dialogue aloud
+    sign: -1
+    evidence: She criticized the pace.
+    kind: appraisal
+  - date: '1813-05-20'
+    cue: Shopping for gloves at a nearby store
+    sign: 1
+    evidence: Proximity determined her choice.
+    kind: choice
+  - date: '1813-05-24'
+    cue: Dining with another household by invitation
+    sign: -1
+    evidence: They declined the invitation.
+    kind: choice
+  - date: '1813-09-15'
+    cue: Visiting a fabric shop before breakfast
+    sign: 1
+    evidence: They followed their plan.
+    kind: choice
+  - date: '1813-09-16'
+    cue: Receiving a cap with a peak
+    sign: 1
+    evidence: She liked it greatly.
+    kind: appraisal
+  - date: '1813-09-23'
+    cue: Reading a family letter at breakfast
+    sign: 1
+    evidence: The news delighted her.
+    kind: appraisal
+  - date: '1813-10-12'
+    cue: Setting out early for social calls
+    sign: -1
+    evidence: She regretted losing writing time.
+    kind: appraisal
+  - date: '1813-10-14'
+    cue: Dressing up to attend a ball
+    sign: -1
+    evidence: She welcomed skipping it.
+    kind: appraisal
+  - date: '1813-11-03'
+    cue: Driving with her brother one morning
+    sign: 1
+    evidence: She enjoyed the ride.
+    kind: appraisal
+  - date: '1813-11-06'
+    cue: Chaperoning guests during an evening gathering
+    sign: 1
+    evidence: She enjoyed the privileges.
+    kind: appraisal
+  - date: '1814-03-02'
+    cue: Finishing a novel before going to bed
+    sign: 1
+    evidence: It greatly amused her.
+    kind: appraisal

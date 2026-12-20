@@ -1,0 +1,104 @@
+name: John Evelyn
+source: https://www.gutenberg.org/files/41218/41218-h/41218-h.htm
+scope: Selected observations from the travel diary, one per dated entry. Choices include deliberate travel and study plans. Dates follow the printed entries, including the day an offer was reported.
+entries:
+  - date: '1644-03-01'
+    cue: "Examining the skies in four paintings"
+    sign: -1
+    evidence: "He criticised excessive blue."
+    kind: appraisal
+  - date: '1644-03-07'
+    cue: "Crossing woodland surrounded by rock formations"
+    sign: -1
+    evidence: "It appalled him."
+    kind: appraisal
+  - date: '1644-04-19'
+    cue: "A summer in a riverside town"
+    sign: 1
+    evidence: "He chose this destination."
+    kind: choice
+  - date: '1644-04-28'
+    cue: "Travelling by boat along a river"
+    sign: 1
+    evidence: "The trip pleased him."
+    kind: appraisal
+  - date: '1644-06-30'
+    cue: "Surveying the valley from castle ruins"
+    sign: 1
+    evidence: "The panorama impressed him."
+    kind: appraisal
+  - date: '1644-07-27'
+    cue: "Hearing music at a religious school"
+    sign: 1
+    evidence: "He praised it."
+    kind: appraisal
+  - date: '1644-08-01'
+    cue: "A departing servant requests travel expenses"
+    sign: -1
+    evidence: "He refused the surcharge."
+    kind: choice
+  - date: '1644-10-07'
+    cue: "Travelling through vineyards toward the coast"
+    sign: 1
+    evidence: "The journey delighted him."
+    kind: appraisal
+  - date: '1644-10-21'
+    cue: "Breathing the air in marshy parkland"
+    sign: -1
+    evidence: "He rated it poorly."
+    kind: appraisal
+  - date: '1644-11-02'
+    cue: "A journey for a papal procession"
+    sign: 1
+    evidence: "They departed to attend."
+    kind: choice
+  - date: '1644-11-08'
+    cue: "Hearing a child deliver an oration"
+    sign: 1
+    evidence: "Eloquence delighted him."
+    kind: appraisal
+  - date: '1644-11-19'
+    cue: "Visiting a basilica overlooking a square"
+    sign: 1
+    evidence: "He considered it unsurpassed."
+    kind: appraisal
+  - date: '1644-11-28'
+    cue: "Viewing a garden gate with ivy"
+    sign: 1
+    evidence: "He admired it."
+    kind: appraisal
+  - date: '1644-12-24'
+    cue: "Midnight services at several local churches"
+    sign: 1
+    evidence: "He sacrificed sleep to attend."
+    kind: choice
+  - date: '1645-01-18'
+    cue: "Viewing a sculpture depicting a serpent"
+    sign: 1
+    evidence: "He found it unrivalled."
+    kind: appraisal
+  - date: '1645-01-28'
+    cue: "Descending a mountain among olive trees"
+    sign: -1
+    evidence: "He disliked the descent."
+    kind: appraisal
+  - date: '1645-01-29'
+    cue: "Viewing a tomb among olive trees"
+    sign: -1
+    evidence: "He found it shapeless."
+    kind: appraisal
+  - date: '1645-05-21'
+    cue: "Touring a church with marble flooring"
+    sign: 1
+    evidence: "He admired the workmanship."
+    kind: appraisal
+  - date: '1645-07-30'
+    cue: "Several months studying medicine and anatomy"
+    sign: 1
+    evidence: "He enrolled by choice."
+    kind: choice
+  - date: '1645-08-08'
+    cue: "Election to an office at university"
+    sign: -1
+    evidence: "He declined, citing expense."
+    kind: choice

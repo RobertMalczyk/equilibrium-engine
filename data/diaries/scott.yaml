@@ -1,0 +1,28 @@
+name: Walter Scott
+source: https://www.gutenberg.org/files/14860/14860-h/14860-h.htm
+scope: "Selected everyday evaluations and voluntary decisions, November 1825 to March 1826. Dates refer to journal entries, including retrospective remarks."
+entries:
+  - {date: '1825-11-21', kind: appraisal, cue: "Keeping a daily journal of thoughts and activities", sign: 1, evidence: "He is enthusiastic about his new journal."}
+  - {date: '1825-11-22', kind: appraisal, cue: "A theatre audience greeting a visiting friend", sign: 1, evidence: "The welcome moved him to gratitude."}
+  - {date: '1825-11-23', kind: appraisal, cue: "Visitors discussing the author's work in his home", sign: -1, evidence: "He finds their compliments intrusive."}
+  - {date: '1825-11-25', kind: appraisal, cue: "Taking a bath on returning from a muddy street", sign: 1, evidence: "He enjoyed bathing in peace."}
+  - {date: '1825-11-28', kind: appraisal, cue: "Returning for dinner to a familiar country residence", sign: 1, evidence: "Returning revived happy memories."}
+  - {date: '1825-11-29', kind: choice, cue: "A contributor offers to continue supporting a review after an editorial change", sign: 1, evidence: "He accepted the offer."}
+  - {date: '1825-11-30', kind: choice, cue: "Personally asking a correspondent about the terms of a disputed payment", sign: -1, evidence: "He delegated the inquiry to avoid it."}
+  - {date: '1825-12-01', kind: appraisal, cue: "Writing according to a prescribed daily assignment", sign: -1, evidence: "He resents compulsory assignments."}
+  - {date: '1825-12-03', kind: appraisal, cue: "Listening to partisan speeches at a farewell dinner", sign: -1, evidence: "He objects to the speakers' vehemence."}
+  - {date: '1825-12-05', kind: appraisal, cue: "Dining with fellow members of a learned society", sign: 1, evidence: "He enjoyed the club dinner."}
+  - {date: '1825-12-07', kind: appraisal, cue: "Listening to a relative practise regional songs at home", sign: 1, evidence: "The songs especially pleased him."}
+  - {date: '1825-12-10', kind: appraisal, cue: "Walking back from work through the rain", sign: 1, evidence: "He explicitly enjoys rainy walks."}
+  - {date: '1825-12-12', kind: choice, cue: "Joining the family for an evening of theatrical comedy", sign: -1, evidence: "He stayed home to write instead."}
+  - {date: '1825-12-21', kind: appraisal, cue: "A comedian performing set recitations in company", sign: -1, evidence: "He dislikes the pressure to laugh."}
+  - {date: '1825-12-27', kind: appraisal, cue: "Working alone on a literary review in the evening", sign: 1, evidence: "He enjoyed uninterrupted solitude."}
+  - {date: '1825-12-28', kind: choice, cue: "A postal correspondent asks to borrow money for two years", sign: -1, evidence: "He declined the loan."}
+  - {date: '1825-12-31', kind: appraisal, cue: "Taking a brisk walk after a period indoors", sign: 1, evidence: "The walk improved his spirits."}
+  - {date: '1826-01-07', kind: choice, cue: "Letting an artist sketch a portrait while the writer works", sign: 1, evidence: "He agreed without a formal sitting."}
+  - {date: '1826-02-09', kind: choice, cue: "Returning to writing after coming home from work", sign: -1, evidence: "He opted to read instead."}
+  - {date: '1826-02-11', kind: choice, cue: "A correspondent proposes publishing her novel under the writer's name", sign: -1, evidence: "He recalls rejecting the partnership."}
+  - {date: '1826-02-25', kind: appraisal, cue: "Entertaining a small group of guests at home", sign: 1, evidence: "He enjoyed the previous day's party."}
+  - {date: '1826-03-11', kind: appraisal, cue: "Reading a sailor's account written during events at sea", sign: 1, evidence: "He preferred the original narrative."}
+  - {date: '1826-03-14', kind: appraisal, cue: "Reading a novel again after an earlier reading", sign: 1, evidence: "Rereading gave him more pleasure."}
+  - {date: '1826-03-17', kind: choice, cue: "Writing a public response to newspaper criticism", sign: -1, evidence: "He decided against a reply."}
