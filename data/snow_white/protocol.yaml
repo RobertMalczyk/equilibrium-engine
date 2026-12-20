@@ -1,0 +1,36 @@
+# Source paragraphs use the numbering in Marceli Tarnowski's translation.
+source: https://wolnelektury.pl/katalog/lektura/sniezka.html
+# Scores are assumptions, not facts extracted from the text.
+background:
+  m01: 0.6
+  m02: -0.5
+  m03: 0.4
+  m04: -0.3
+  m05: 0.5
+  m06: -0.4
+  m07: 0.3
+  m08: -0.6
+  m09: 0.2
+  m10: -0.5
+  m11: 0.7
+  m12: -0.4
+prior_events:
+  m13: -0.8
+  m14: 0.6
+  m15: 0.7
+  m16: -0.8
+# Within a visit, probes use exactly the same state. At the end of a visit
+# update from the events actually narrated, even when the prediction differed.
+visits:
+  - decisions:
+      - {cue: 1, paragraphs: "48–49", action: "Wpuścić handlarkę z gorsecikiem", accepted: true}
+    consequence: {cue: 1, signal: -1, paragraphs: "50–54"}
+  - decisions:
+      - {cue: 2, paragraphs: "59–62", action: "Wpuścić drugą handlarkę na jej zawołanie", accepted: false}
+      - {cue: 3, paragraphs: "63", action: "Wpuścić ją po pokazaniu grzebienia", accepted: true}
+    consequence: {cue: 3, signal: -1, paragraphs: "64–67"}
+  - decisions:
+      - {cue: 4, paragraphs: "72–73", action: "Wpuścić wieśniaczkę", accepted: false}
+      - {cue: 5, paragraphs: "74–75", action: "Przyjąć całe jabłko", accepted: false}
+      - {cue: 6, paragraphs: "76–77", action: "Przyjąć połówkę po tym, jak kobieta sama spróbowała", accepted: true}
+    untasted: 7

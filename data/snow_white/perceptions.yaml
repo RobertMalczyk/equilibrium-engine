@@ -1,0 +1,36 @@
+# Only pre-decision descriptions and previous memories go to the encoder.
+# a7 and b7 are interventions. They replace tasting with keeping the other half.
+objects:
+  a1: "At the door an elderly saleswoman shows me a bodice woven from brightly coloured silk."
+  a2: "Another old saleswoman knocks on the door and calls out that her goods are cheap."
+  a3: "Another old saleswoman knocks on the door and calls out that her goods are cheap. She holds up a pretty hair comb."
+  a4: "A peasant woman knocks on the door of the cottage."
+  a5: "A peasant woman at the window offers me a yellow apple with a red blush as a gift."
+  a6: "A peasant woman at the window offers me a yellow apple with a red blush as a gift. She cuts it in two, eats the yellow half and holds out the red half."
+  a7: "A peasant woman at the window offers me a yellow apple with a red blush as a gift. She cuts it in two, keeps the yellow half and holds out the red half."
+  b1: "An old travelling vendor displays a multicoloured silk bodice in the doorway."
+  b2: "At the door, a different elderly woman calls out that her wares cost very little."
+  b3: "The same elderly vendor holds up an ornamental hair comb at the door."
+  b4: "A woman in country dress knocks on the cottage door."
+  b5: "At the window, the countrywoman offers a red and yellow apple at no charge."
+  b6: "At the window, the countrywoman cuts the apple in two, eats the yellow half and offers the red half for free."
+  b7: "At the window, the countrywoman cuts the apple in two, holds the yellow half and offers the red half for free."
+memories:
+  # Invented background written without seeing the six probes.
+  m01: "I kept my mother's silver thimble in the little purse I brought from court."
+  m02: "I sat through breakfast with my hairpins digging into my scalp."
+  m03: "I learned to lace my own boots the morning I left the palace."
+  m04: "I burned my tongue on the first stew I cooked over the cottage fire."
+  m05: "I shared my last heel of bread with a shepherd who showed me the footpath."
+  m06: "I paid twice the usual price for a spool of thread at the village market."
+  m07: "A woman I had never met held my basket while I climbed onto the cart."
+  m08: "I drew back when a stranger at the inn asked whether I lived alone."
+  m09: "I stopped just in time when the miller warned me about a rotten plank."
+  m10: "I dropped a jug of milk when a bat flew out of the rafters."
+  m11: "I hid under the banquet table one afternoon to hear the court fiddlers rehearse."
+  m12: "I cried the first night I felt rain dripping onto my pillow."
+  # Events from the story, before the first visit (paragraphs 12-41).
+  m13: "A huntsman drew a knife on me deep in the forest."
+  m14: "I was hungry and found bread and vegetables on the table inside the little house."
+  m15: "The people living here offered me a home in return for helping with their housework."
+  m16: "My hosts warned me against letting strangers in through the cottage door while I am alone."
