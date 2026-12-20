@@ -77,6 +77,11 @@ new scenarios, or `python -m eval.preference_live` to see what the NPC learns
 after a choice. These are opt-in experiments with synthetic labels. No default
 persona, simulation step or action selector is changed.
 
+The [dual-view follow-up](docs/dwa_opisy_pl.md) compares perception with
+action on 96 new scenes and probes what one experience changes. Run
+`python -m eval.dual_pilot` for the main test, `python -m eval.dual_live` for
+the game replay and `python -m eval.dual_trace 74` to inspect a mistaken analogy.
+
 ## What this engine is (and is not)
 
 - **Behaviour from dynamics, not scripts.** No event-to-action table anywhere in the tick path.
