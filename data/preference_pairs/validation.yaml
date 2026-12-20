@@ -1,0 +1,51 @@
+- a: I let the healer show three apprentices how to wrap my wrist during the morning lesson.
+  b: I return after the lesson to have my wrist wrapped with only the healer present.
+  votes: 'ABABBAA'
+- a: I sit with the other visitors until the healer calls my number.
+  b: I pay an extra copper to take the open appointment behind the screen now.
+  votes: 'AABBAAB'
+- a: I drink from the cup the healer hands back after another visitor takes a sip.
+  b: I ask for a separate cup and watch the healer fill it from the pitcher.
+  votes: 'BBABBBB'
+- a: I leave the tent when a guard pulls up a stool beside the healer.
+  b: I go ahead with my visit while the guard sits next to the healer.
+  votes: 'BBBAABB'
+
+- a: I follow the gardener down the plum rows to learn how to graft branches.
+  b: I sort the morning harvest by size and mark each basket for market.
+  votes: 'ABABAAB'
+- a: I take a wicker basket and gather windfalls beside the orchard wall.
+  b: I climb the ladder with a split rung for a double share of pears.
+  votes: 'AABAAAA'
+- a: I keep tally at the gate and assign the next row to each picking crew.
+  b: I join two pickers who trade verses as they move from tree to tree.
+  votes: 'BABABAA'
+- a: I take the orchard keeper's fixed wage in coins when the last cart leaves.
+  b: I take two crates of apples as my wage to sell at the fair.
+  votes: 'AABBAAB'
+
+- a: I put down another silver piece after my opponent questions my nerve in front of the room.
+  b: I end the match and collect my remaining coins while the onlookers wait.
+  votes: 'BBAABBB'
+- a: I keep the gaming ledger for a small fee while the players exchange counters.
+  b: I buy a seat and learn the rules of the new game from the other players.
+  votes: 'BABBAAA'
+- a: I watch the next round from the bench and leave my purse tied.
+  b: I stake a silver piece at the table where the dealer keeps changing dice.
+  votes: 'AAAAAAA'
+- a: I play a copper round with the stable lads who teach newcomers during play.
+  b: I enter the silver tournament with posted rules and seats assigned by rank.
+  votes: 'ABABABA'
+
+- a: I borrow a velvet coat for the reception and leave my ring with the tailor.
+  b: I wear my own wool coat with the stitching visible on one sleeve.
+  votes: 'BBAABBB'
+- a: I put on the linen cape with embroidered sleeves for the walk under gathering clouds.
+  b: I fasten my oiled wool cloak and pull its hood over my hair for the walk.
+  votes: 'BBBABBB'
+- a: I tie on the ribbon in the guard captain's colours for the gate ceremony.
+  b: I keep my collar plain while the guards hand ribbons to the other guests.
+  votes: 'AAABBAA'
+- a: For the winter feast I wear a dark doublet with a single pewter pin.
+  b: For the winter feast I try a striped doublet cut in the latest port style.
+  votes: 'BABBAAB'
