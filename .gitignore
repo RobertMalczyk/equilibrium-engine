@@ -38,3 +38,7 @@ eval/phaseA_run/wave_workflow.js
 
 # regression_judge build artifacts (regenerable via --build)
 eval/regression_judge/batches/
+
+# local secrets / experiment cache
+.env
+experiment/.cache/

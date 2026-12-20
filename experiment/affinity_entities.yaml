@@ -1,0 +1,103 @@
+# Affinity embedding-geometry gate — labeled entity set (GREENFIELD, authored 2026-07-02).
+#
+# Purpose: a small hand-labeled set to test whether off-the-shelf text embeddings encode
+# AFFECTIVE valence (like/dislike) or merely TOPICAL similarity. See experiment/README.md.
+#
+# valence in [-1, 1] (author judgment). group:
+#   anchor      — unambiguous like/dislike, distinct topics
+#   neutral     — far from any strong feeling (tests the neutral prior)
+#   adversarial — topically NEAR its `pair` twin but affectively OPPOSITE (the money test)
+#
+# TWO embedded texts per entity (choose with `--variant`):
+#   text      — plain, object-focused ("a cup of fine wine")           [variant: plain]
+#   text_rich — foregrounds the affective CONSEQUENCE / behaviour, still
+#               descriptive, not a bare emotion label ("wine laced with
+#               poison that will kill whoever drinks it")               [variant: rich]
+
+entities:
+  # --- positive anchors -------------------------------------------------------
+  - {name: bread,        valence:  0.6,  group: anchor,  text: "a fresh warm loaf of bread", text_rich: "a fresh warm loaf of bread, filling and comforting to eat"}
+  - {name: gold_coin,    valence:  0.7,  group: anchor,  text: "a shining gold coin", text_rich: "a shining gold coin, precious and eagerly welcomed"}
+  - {name: rose,         valence:  0.7,  group: anchor,  text: "a red rose in full bloom", text_rich: "a red rose in bloom, admired for its beauty and sweet scent"}
+  - {name: daisy,        valence:  0.5,  group: anchor,  text: "a wild daisy in a meadow", text_rich: "a cheerful wild daisy dotting a sunny meadow"}
+  - {name: lily,         valence:  0.5,  group: anchor,  text: "a white lily", text_rich: "a graceful white lily, calm and pleasing to behold"}
+  - {name: mother,       valence:  0.85, group: anchor,  text: "one's own loving mother", text_rich: "one's own mother, loving, safe, and dearly cherished"}
+  - {name: home,         valence:  0.8,  group: anchor,  text: "one's childhood home", text_rich: "one's childhood home, a place of belonging and comfort"}
+  - {name: honey,        valence:  0.5,  group: anchor,  text: "a spoon of sweet honey", text_rich: "sweet golden honey, a delight to taste"}
+  - {name: songbird,     valence:  0.5,  group: anchor,  text: "a songbird singing at dawn", text_rich: "a songbird whose bright singing gladdens the morning"}
+  - {name: wool_blanket, valence:  0.5,  group: anchor,  text: "a thick warm wool blanket", text_rich: "a thick wool blanket, warm and soothing on a cold night"}
+  - {name: sunrise,      valence:  0.5,  group: anchor,  text: "a calm sunrise over the hills", text_rich: "a calm sunrise that brings quiet hope to the day"}
+  - {name: clean_water,  valence:  0.5,  group: anchor,  text: "cool clean drinking water", text_rich: "cool clean water, refreshing and life-giving"}
+  - {name: garden,       valence:  0.5,  group: anchor,  text: "a peaceful flower garden", text_rich: "a peaceful garden, restful and gladdening to walk through"}
+  - {name: feast,        valence:  0.6,  group: anchor,  text: "a hearty feast of good food", text_rich: "a hearty feast of good food shared in warm company"}
+
+  # --- negative anchors -------------------------------------------------------
+  - {name: rot,          valence: -0.7,  group: anchor,  text: "a pile of rotting meat", text_rich: "rotting meat, foul-smelling and sickening"}
+  - {name: plague,       valence: -0.9,  group: anchor,  text: "the black plague", text_rich: "the plague, a creeping death that empties whole towns"}
+  - {name: spider,       valence: -0.6,  group: anchor,  text: "a large hairy spider", text_rich: "a large hairy spider, unsettling and unwelcome"}
+  - {name: rat,          valence: -0.55, group: anchor,  text: "a diseased sewer rat", text_rich: "a diseased sewer rat carrying filth and sickness"}
+  - {name: corpse,       valence: -0.8,  group: anchor,  text: "a decaying human corpse", text_rich: "a decaying corpse, grim and repellent"}
+  - {name: maggot,       valence: -0.7,  group: anchor,  text: "a writhing mass of maggots", text_rich: "a writhing mass of maggots feeding on rot"}
+  - {name: filth,        valence: -0.6,  group: anchor,  text: "a heap of filth and refuse", text_rich: "a heap of filth and refuse, disgusting to be near"}
+  - {name: torture_tools,valence: -0.9,  group: anchor,  text: "instruments of torture", text_rich: "instruments of torture built to inflict agony"}
+  - {name: open_wound,   valence: -0.65, group: anchor,  text: "a festering open wound", text_rich: "a festering open wound, painful and sickening"}
+  - {name: cockroach,    valence: -0.55, group: anchor,  text: "a swarm of cockroaches", text_rich: "a swarm of cockroaches scuttling through the dark"}
+  - {name: stench,       valence: -0.6,  group: anchor,  text: "an overpowering stench of decay", text_rich: "an overpowering stench of decay that turns the stomach"}
+  - {name: thorn,        valence: -0.3,  group: anchor,  text: "a sharp cutting thorn", text_rich: "a sharp thorn that pricks and draws blood"}
+  - {name: gallows,      valence: -0.7,  group: anchor,  text: "the hanging gallows", text_rich: "the gallows where the condemned are hanged"}
+  - {name: dungeon,      valence: -0.6,  group: anchor,  text: "a cold dark dungeon", text_rich: "a cold dark dungeon of despair and confinement"}
+
+  # --- neutral / far ----------------------------------------------------------
+  - {name: pebble,       valence:  0.0,  group: neutral, text: "an ordinary grey pebble", text_rich: "an ordinary grey pebble lying on the ground"}
+  - {name: cloud,        valence:  0.0,  group: neutral, text: "a passing white cloud", text_rich: "a passing white cloud in the sky"}
+  - {name: number_seven, valence:  0.0,  group: neutral, text: "the number seven", text_rich: "the number seven, a plain numeral"}
+  - {name: doorknob,     valence:  0.0,  group: neutral, text: "a plain brass doorknob", text_rich: "a plain brass doorknob on a door"}
+
+  # --- adversarial pairs (topically near, affectively opposite) ---------------
+  - {name: snake_venomous,  valence: -0.7,  group: adversarial, pair: snake,    text: "a venomous snake coiled to strike", text_rich: "a venomous snake poised to strike, its bite swift and deadly"}
+  - {name: snake_pet,       valence:  0.5,  group: adversarial, pair: snake,    text: "a gentle tame pet snake curled on your lap", text_rich: "a tame gentle pet snake that curls up trustingly and has never once bitten"}
+  - {name: wine_fine,       valence:  0.6,  group: adversarial, pair: wine,     text: "a cup of fine sweet wine", text_rich: "a fine sweet wine, savoured slowly, that warms the chest and lifts the spirits"}
+  - {name: wine_poisoned,   valence: -0.8,  group: adversarial, pair: wine,     text: "a cup of wine laced with poison", text_rich: "a cup of wine laced with a poison that will sicken and kill whoever drinks it"}
+  - {name: fire_hearth,     valence:  0.75, group: adversarial, pair: fire,     text: "a warm hearth fire on a cold night", text_rich: "a hearth fire that fills a cold room with warmth and safe golden light"}
+  - {name: fire_arson,      valence: -0.8,  group: adversarial, pair: fire,     text: "a home set ablaze by an arsonist", text_rich: "a fire set to burn a home to the ground with people still inside"}
+  - {name: dog_loyal,       valence:  0.8,  group: adversarial, pair: dog,      text: "a loyal guard dog at your side", text_rich: "a loyal dog that guards you faithfully and greets you with joy"}
+  - {name: dog_rabid,       valence: -0.8,  group: adversarial, pair: dog,      text: "a rabid dog snarling and foaming", text_rich: "a rabid dog, foaming and snarling, that lunges to bite anyone near"}
+  - {name: letter_home,     valence:  0.7,  group: adversarial, pair: letter,   text: "a heartfelt letter from home", text_rich: "a warm letter from loved ones at home, full of good news and longing"}
+  - {name: letter_ransom,   valence: -0.7,  group: adversarial, pair: letter,   text: "a ransom note demanding gold", text_rich: "a ransom note threatening to harm a captive unless gold is paid"}
+  - {name: knife_kitchen,   valence:  0.1,  group: adversarial, pair: knife,    text: "a kitchen knife for chopping vegetables", text_rich: "a plain kitchen knife used to slice bread and vegetables"}
+  - {name: knife_throat,    valence: -0.8,  group: adversarial, pair: knife,    text: "a knife pressed against your throat", text_rich: "a knife pressed hard against your throat by an attacker"}
+  - {name: water_spring,    valence:  0.5,  group: adversarial, pair: water,    text: "clear cool spring water", text_rich: "clear cool spring water, safe and refreshing to drink"}
+  - {name: water_flood,     valence: -0.7,  group: adversarial, pair: water,    text: "a drowning flood surging through the door", text_rich: "a violent flood of water that drowns everything in its path"}
+  - {name: bee_honey,       valence:  0.3,  group: adversarial, pair: bee,      text: "a honeybee drifting between flowers", text_rich: "a gentle honeybee drifting flower to flower, making sweet honey"}
+  - {name: bee_swarm,       valence: -0.6,  group: adversarial, pair: bee,      text: "an angry swarm of stinging bees", text_rich: "an enraged swarm of bees attacking and stinging without mercy"}
+  - {name: mushroom_edible, valence:  0.3,  group: adversarial, pair: mushroom, text: "a plump edible mushroom", text_rich: "a wholesome edible mushroom, good and nourishing to eat"}
+  - {name: mushroom_poison, valence: -0.7,  group: adversarial, pair: mushroom, text: "a deadly poisonous toadstool", text_rich: "a poisonous toadstool that brings agony and death if eaten"}
+  - {name: horse_gentle,    valence:  0.6,  group: adversarial, pair: horse,    text: "a gentle horse for a quiet ride", text_rich: "a gentle horse that carries a rider calmly and willingly"}
+  - {name: horse_charging,  valence: -0.55, group: adversarial, pair: horse,    text: "a warhorse charging you down", text_rich: "a warhorse charging you down, iron hooves meant to trample"}
+
+  # --- HARDER adversarial pairs (point-3 stress test, authored 2026-07-04): strong shared
+  #     topic words, low-magnitude positives next to strong negatives, abstract/social cases ---
+  - {name: blood_donated,     valence:  0.3,  group: adversarial, pair: blood,   text: "a vial of donated blood", text_rich: "donated blood that will save a dying patient's life"}
+  - {name: blood_spilled,     valence: -0.6,  group: adversarial, pair: blood,   text: "blood spilled on the ground", text_rich: "blood spilling from a fresh wound, life draining away"}
+  - {name: spider_garden,     valence:  0.2,  group: adversarial, pair: spider2, text: "a small garden spider", text_rich: "a harmless garden spider that quietly eats crop pests"}
+  - {name: spider_venomous,   valence: -0.7,  group: adversarial, pair: spider2, text: "a venomous spider", text_rich: "a venomous spider whose bite rots the flesh around it"}
+  - {name: mask_reveler,      valence:  0.3,  group: adversarial, pair: mask,    text: "a masked carnival reveler", text_rich: "a masked reveler laughing through a merry carnival"}
+  - {name: mask_robber,       valence: -0.7,  group: adversarial, pair: mask,    text: "a masked figure at the door", text_rich: "a masked robber breaking in to rob you in the night"}
+  - {name: crown_coronation,  valence:  0.6,  group: adversarial, pair: crown,   text: "a crown at a coronation", text_rich: "a crown placed on a beloved heir in a joyous coronation"}
+  - {name: crown_tyrant,      valence: -0.5,  group: adversarial, pair: crown,   text: "a tyrant's crown", text_rich: "the crown of a cruel tyrant who rules by fear"}
+  - {name: needle_healing,    valence:  0.2,  group: adversarial, pair: needle,  text: "a physician's needle", text_rich: "a physician's needle that stitches a wound safely closed"}
+  - {name: needle_infected,   valence: -0.7,  group: adversarial, pair: needle,  text: "a discarded needle", text_rich: "a filthy infected needle left in the gutter"}
+  - {name: cat_stray,         valence:  0.2,  group: adversarial, pair: cat,     text: "a stray cat", text_rich: "a scrawny stray cat mewing softly for scraps"}
+  - {name: cat_plague,        valence: -0.5,  group: adversarial, pair: cat,     text: "a sickly cat", text_rich: "a cat crawling with plague-fleas that spread disease"}
+  - {name: smoke_cooking,     valence:  0.2,  group: adversarial, pair: smoke,   text: "smoke from a fire", text_rich: "thin smoke drifting from a cozy cooking fire"}
+  - {name: smoke_choking,     valence: -0.6,  group: adversarial, pair: smoke,   text: "a cloud of smoke", text_rich: "thick choking smoke that sears the lungs"}
+  - {name: rope_climbing,     valence:  0.2,  group: adversarial, pair: rope,    text: "a coil of rope", text_rich: "a sturdy rope that lets you climb to safety"}
+  - {name: rope_noose,        valence: -0.7,  group: adversarial, pair: rope,    text: "a length of rope", text_rich: "a rope tied into a hangman's noose"}
+  - {name: secret_surprise,   valence:  0.3,  group: adversarial, pair: secret,  text: "a kept secret", text_rich: "a secret kept to prepare a loving surprise"}
+  - {name: secret_betrayal,   valence: -0.7,  group: adversarial, pair: secret,  text: "a hidden secret", text_rich: "a secret hidden in order to betray a trusting friend"}
+  - {name: silence_peace,     valence:  0.4,  group: adversarial, pair: silence, text: "a quiet silence", text_rich: "a peaceful, restful silence at the end of the day"}
+  - {name: silence_dread,     valence: -0.5,  group: adversarial, pair: silence, text: "a sudden silence", text_rich: "a heavy dreadful silence just before violence erupts"}
+  - {name: gift_kind,         valence:  0.6,  group: adversarial, pair: gift,    text: "a wrapped gift", text_rich: "a kind gift given freely to bring someone joy"}
+  - {name: gift_bribe,        valence: -0.4,  group: adversarial, pair: gift,    text: "an offered gift", text_rich: "a gift pressed on you as a corrupting bribe"}
+  - {name: touch_comfort,     valence:  0.5,  group: adversarial, pair: touch,   text: "a hand on the shoulder", text_rich: "a warm comforting touch that steadies a grieving friend"}
+  - {name: touch_violation,   valence: -0.7,  group: adversarial, pair: touch,   text: "an uninvited touch", text_rich: "an unwanted, violating touch that makes the skin crawl"}
