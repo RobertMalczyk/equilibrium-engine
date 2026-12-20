@@ -70,6 +70,13 @@ offline to replay the [fixed protocol](data/diaries/README.md), compare five ear
 appraisals against simple controls, and inspect the separate live update test.
 Personalization worsened mean error and missed every refusal in this sample.
 
+The [paired preference experiment](docs/uczenie_pola_pl.md) fits shared anchor
+values and per-trait adjustments from contrasts between two available actions.
+Run `python -m eval.preference_pilot --transfer` for the frozen comparison on
+new scenarios, or `python -m eval.preference_live` to see what the NPC learns
+after a choice. These are opt-in experiments with synthetic labels. No default
+persona, simulation step or action selector is changed.
+
 ## What this engine is (and is not)
 
 - **Behaviour from dynamics, not scripts.** No event-to-action table anywhere in the tick path.

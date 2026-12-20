@@ -81,18 +81,54 @@ def export(bank, tau, penalty, slope_penalty, base, slopes, mean, loss, learning
 
 
 def fit(views=False):
-    bank, pairs, votes = read_split("train", KNOWN, views)
-    valid, checks, check_votes = read_split("validation", KNOWN, views)
-    if set(bank.vectors) & set(valid.vectors):
-        raise ValueError("overlapping partitions")
     learning = json.loads(
         (ROOT / "experiment/trajectory_fit.json").read_text(encoding="utf-8")
     )["model"]["learning"]["field"]
+    return fit_fields(
+        read_split("train", KNOWN, views),
+        read_split("validation", KNOWN, views),
+        {name: traits(name) for name in KNOWN},
+        learning,
+    )
+
+
+def fit_fields(training, validation, profiles, learning):
+    """Train on custom, fully observed panels in the same format as read_split.
+
+    Both inputs are (SemanticIndex, ordered pairs of keys, matrix of signed
+    votes). Columns follow the insertion order of profiles. No test argument.
+    """
+    bank, pairs, votes = training
+    valid, checks, check_votes = validation
+    if set(bank.vectors) & set(valid.vectors):
+        raise ValueError("overlapping partitions")
+    if (bank.model, bank.revision, bank.dimensions) != (
+        valid.model,
+        valid.revision,
+        valid.dimensions,
+    ):
+        raise ValueError("incompatible encoders")
+    if set(bank.catalog["memories"]) != set(bank.vectors) or not bank.vectors:
+        raise ValueError("expected a memory-only training index")
+    if len(profiles) < 2:
+        raise ValueError("need at least two profiles for individual differences")
+    for partition, comparisons, labels in (training, validation):
+        if not comparisons or any(
+            a == b or a not in partition.vectors or b not in partition.vectors
+            for a, b in comparisons
+        ):
+            raise ValueError("invalid or empty comparison set")
+        if (
+            np.shape(labels) != (len(comparisons), len(profiles))
+            or not np.isin(labels, (-1, 1)).all()
+        ):
+            raise ValueError("expected a full matrix of signed votes in profile order")
     basis = np.array([bank.vectors[k] for k in bank.catalog["memories"]])
     y = np.asarray(votes)
     target = np.asarray(check_votes)
-    people = [traits(name) for name in KNOWN]
-    profile = np.array([[p[k] for k in TRAITS] for p in people])
+    profile = np.array([[p[k] for k in TRAITS] for p in profiles.values()], dtype=float)
+    if not ((profile >= 0) & (profile <= 1)).all():
+        raise ValueError("traits must be in [0,1]")
     mean = profile.mean(axis=0)
     z = profile - mean
     winners = {}
@@ -122,7 +158,7 @@ def fit(views=False):
                         ),
                     )
     return {
-        "training_profiles": list(KNOWN),
+        "training_profiles": list(profiles),
         "grid_tau_common_traits_brier": grid,
         **{name: model for name, (_, model) in winners.items()},
     }
