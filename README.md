@@ -59,6 +59,11 @@ Try the fitted object field via `python -m eval.affinity_demo --calibrated --ope
 or [Affinity-Calibrated.cmd](Affinity-Calibrated.cmd). The default demo is unchanged.
 These results measure agreement with synthetic judgments. Human validation remains open.
 
+The [Snow White case study](docs/sniezka_pl.md) replays six decisions from the
+Grimm tale with two descriptions of each scene. Run `python -m eval.snow_white`
+to check when the field changes its mind and compare the effects of tasting
+an apple, past warnings and earlier harmful experiences.
+
 ## What this engine is (and is not)
 
 - **Behaviour from dynamics, not scripts.** No event-to-action table anywhere in the tick path.
