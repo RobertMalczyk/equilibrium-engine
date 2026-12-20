@@ -35,3 +35,7 @@ Pierwszy wariant łączony przeszedł tolerancje, a zarazem stracił sześć tra
 Na nowych scenach kolejowych, morskich i polarnych (po 20) zamrażamy samą kontrolę kontekstu z progiem 0,15 bez zawężenia. Zachowujemy wszystkie pierwotne warunki osobno dla obu harmonogramów. Dodatkowo sprawdzimy surowszy warunek braku utraty choćby jednej reakcji ≥0,02 na realną albo mylącą przesłankę i utraty choćby jednego wyboru spośród wcześniej oczekiwanych. Raportujemy osobno przypadki, w których kontrola kontekstu w ogóle mogła się włączyć dla właściwego aspektu. Wariant łączony pozostaje porównaniem. Nie będziemy stroić ich na tej próbie.
 
 Pierwsze 60 scen sprawdzili także inni agenci AI bez dostępu do modelu i oznaczeń. Opcje A–D tasowano przez Python random.Random(nazwa_zbioru + '-blind-42').shuffle na świeżej liście [near, ambiguous, echo, far] dla każdego wiersza, zachowując jeden generator na zbiór. W pliku blind.json zapisano 0 dla braku przesłanek, 1 dla możliwej pomyłki lub słabszej przesłanki i 2 dla wyraźnego podobieństwa ryzyka. Oceny nie wchodzą do modelu.
+
+## Próba obciążeniowa ze wspólnym słowem
+
+W pierwszej próbie warunek jednego wspólnego słowa dotyczył 58/60 przypadkowych podobieństw, lecz zaledwie 2/60 realnych ryzyk. Na 20 dodatkowych autorskich scenach dopasujemy dokładnie ten sam wyraz dla wszystkich trzech rodzajów skojarzeń we właściwym aspekcie. Porównamy zamrożony kontekst 0,15 z punktem wyjścia według warunków z drugiej próby. Bez strojenia po pomiarze. To osobny test mechanizmu, bez łączenia go ze zbiorami przygotowanymi niezależnie.
