@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlas pola · Equilibrium</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:32px 22px;max-width:1180px;background:#f4f1e9;color:#203d39;font:16px/1.48 system-ui}
+h1,h2,p{margin:0 0 12px}h1,h2{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(34px,6vw,58px);line-height:1.13}h2{font-size:28px;line-height:1.16}
+small,.small,footer{font-size:14px;color:#51665e}header{margin-bottom:24px}.kicker{color:#8f4a32;letter-spacing:2px;font:bold 12px system-ui;margin-bottom:10px}
+main{display:grid;grid-template-columns:31% 1fr;gap:18px}article,aside{min-width:0;background:#fffef9;padding:22px;border:1px solid #d5dacd;border-radius:16px}
+aside{background:#e5ebe1}button,select,input{font:inherit;color:inherit;max-width:100%;border-radius:8px;padding:8px 10px;border:1px solid #aebfb4;background:#fffef9}
+button,select{cursor:pointer}button:hover,button:focus-visible{background:#d9ece2}button.active{background:#194e46;color:white}
+input,select{display:block;width:100%;margin:5px 0 12px}#items{max-height:495px;overflow:auto;margin-top:8px}
+#items button{width:100%;text-align:left;border:none;margin-bottom:4px;overflow-wrap:anywhere}
+.row,.title{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap} .chips button{font-size:14px}
+.scores{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}.scores div{background:#f4f1e9;padding:12px;border-radius:10px}.scores b{display:block;font:normal 30px Georgia,serif}
+.neg{color:#a44123}.pos{color:#116752}h3{margin:20px 0 9px;font-size:16px}.tr{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,62px);gap:6px;align-items:center;text-align:right;font-variant-numeric:tabular-nums;font-size:14px;padding:5px 0;border-bottom:1px solid #e6e9df}.tr :first-child{text-align:left}.tr button{padding:3px 4px;background:none;border:none;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}.tr button:hover{background:#e5ebe1}
+footer{padding-top:18px}a{color:inherit}code{overflow-wrap:anywhere}#meaning{min-height:44px}
+@media(max-width:740px){body{padding:18px 10px}main{display:block}aside,article{padding:14px;margin-bottom:12px}#items{max-height:115px}.scores b{font-size:22px}.scores div{padding:5px}.scores small{font-size:12px}.tr{grid-template-columns:minmax(0,1fr) repeat(3,47px);gap:2px;font-size:12px}.tr button{padding:2px 0}#meaning{min-height:0}}
+</style>
+<header><div class=kicker>EQUILIBRIUM &nbsp; / &nbsp; AFFINITY FIELD</div><h1>Atlas skojarzeń</h1>
+<p id=summary></p>
+<div id=shortcuts class=chips></div></header>
+<main><aside>
+<label>Grupa<select id=group><option value="">Wszystkie</option></select></label>
+<label>Szukaj w angielskich nazwach<input type=search id=search placeholder="np. bread, smile, forest"></label>
+<small id=count></small><div id=items></div></aside>
+<article>
+<div class=title><div id=type class=kicker></div><code id=key></code></div>
+<h2 id=label></h2><p id=meaning class=small></p>
+<label>Postać<select id=person></select></label>
+<h3>Co się wydarzyło?</h3><div id=actions class=chips></div>
+<div class=scores id=results></div><p id=effect class=small></p>
+<h3>Jak zmieni się odbiór innych bodźców?</h3>
+<div id=near></div>
+<p class=small style="margin-top:12px">Kliknij sąsiada, aby wypróbować go jako źródło doświadczenia. Każda próba zaczyna się z czystą historią.</p>
+</article></main>
+<footer><p>Skala od −1 do +1 opisuje niechęć i przyciąganie. Ocena wyglądu nie ustala zaufania. Model przewiduje odbiór słów, więc może powielać skojarzenia językowe i stereotypy. Postacie różnią się na starcie w części czynności i szerokością przenoszenia złych doświadczeń.</p>
+<p>Źródłami są <a href="https://link.springer.com/article/10.3758/s13428-018-1099-3">Glasgow Norms</a>, badanie zainteresowań Young People Survey i wcześniejsze próby sensoryczne. Definicje pochodzą z <a href="https://wordnet.princeton.edu/">Princeton WordNet 3.0</a>.</p><details><summary>Licencja WordNet</summary><pre style="white-space:pre-wrap">__LICENSE__</pre></details></footer>
+<script>
+const data=__DATA__, $=id=>document.getElementById(id), rows=data.rows, graph=rows.map(()=>[]);
+for(const [i,j,c] of data.edges){graph[i].push([j,c]);graph[j].push([i,c])}
+const groups={food:"Jedzenie i napoje",act:"Czynności",place:"Miejsca",role:"Ludzie i role",look:"Wygląd i gesty",scene:"Warianty sensoryczne",portrait:"Opisy postaci"};
+const num=x=>x.toFixed(3).replace(".",",").replace("-","−"), color=x=>x<0?"neg":"pos";
+const fmt=n=>n.toLocaleString("pl-PL");
+let chosen=rows.findIndex(r=>r.label==="tavern"),mode=1;
+function element(parent,kind,text,cls=""){let el=document.createElement(kind);el.textContent=text;el.className=cls;parent.append(el);return el}
+function button(parent,text,click,on=false){let el=element(parent,"button",text,on?"active":"");el.onclick=click;return el}
+$("summary").textContent=fmt(rows.filter(r=>r.sense).length)+" pojęć i "+rows.filter(r=>!r.sense).length+" dodatkowe opisy. Sprawdź, co postać poczuje przy pierwszym spotkaniu i co przeniesie na inne sytuacje.";
+for(const [k,v] of Object.entries(groups))$("group").add(new Option(v+" · "+fmt(rows.filter(r=>r.group===k).length),k));
+for(const p of Object.keys(data.people))$("person").add(new Option(p[0].toUpperCase()+p.slice(1),p));
+$("person").value="edda";
+function choose(i){chosen=i;list();render()}
+for(const [pl,en] of Object.entries({"Tawerna":"tavern","Taniec":"dance","Wino":"wine","Maska":"mask","Blizna":"scar","Kupiec":"merchant","Uśmiechnięty karczmarz":"portrait/36","Grymas karczmarza":"portrait/37","Czarne wino o zapachu siarki":"inn/0/9"})){
+button($("shortcuts"),pl,()=>{$("search").value="";$("group").value="";choose(rows.findIndex(r=>r.label===en||r.key===en))})}
+function list(){
+const q=$("search").value.trim().toLowerCase(),g=$("group").value;
+const ids=rows.map((r,i)=>i).filter(i=>(!g||rows[i].group===g)&&(!q||rows[i].label.includes(q)||rows[i].key.includes(q)));
+ids.sort((a,b)=>Number(rows[b].label===q)-Number(rows[a].label===q)||rows[a].label.localeCompare(rows[b].label,"en"));
+$("count").textContent=fmt(ids.length)+" wyników";$("items").replaceChildren();
+let pos=0;function more(){const end=Math.min(ids.length,pos+75);while(pos<end){let i=ids[pos++];button($("items"),rows[i].label,()=>choose(i),i===chosen)}if(pos<ids.length){let b=button($("items"),"Pokaż więcej",()=>{b.remove();more()})}}more()}
+function render(){
+let p=data.people[$("person").value],r=rows[chosen];
+$("label").textContent=r.label;$("meaning").textContent=r.sense?r.description:"Opis obserwacji w grze";$("type").textContent=groups[r.group].toUpperCase();$("key").textContent=r.key;
+$("actions").replaceChildren();
+["Bez zdarzenia","Silny uraz","Nagroda","Słabe ×1","Słabe ×4 z rzędu","Słabe ×4 rzadko"].forEach((x,i)=>button($("actions"),x,()=>{mode=i;render()},i===mode));
+let residual=0,share=1/(1+p.w0),trace=0;
+if(mode===1||mode===2)residual=(mode===1?-1:1)*data.rate*share;
+if(mode>=3){for(let i=0;i<(mode===3?1:4);i++){trace=trace*data.decay**(mode===5?10:1)-.2*share;if(Math.abs(trace)>=data.gate){residual=data.rate*trace;trace=0}}}
+function after(i,c){let w=Math.exp((c-1)/data.tau);return Math.max(-1,Math.min(1,p.scores[i]+residual*w/(w+(residual<0?p.neg:p.w0))))}
+$("results").replaceChildren();
+for(const [k,x] of [["Wspólna baza",r.score],["Przed",p.scores[chosen]],["Po",after(chosen,1)]]){let box=element($("results"),"div","");element(box,"small",k);element(box,"b",num(x),color(x))}
+$("effect").textContent=mode>=3?(residual?"Seria przekroczyła próg utrwalenia.":"Ślad pozostał poniżej progu. Ocena się nie zmieniła."):"Próba zakłada kontakt. Postać może w grze odmówić.";
+let root=$("near");root.replaceChildren();
+function line(){return element(root,"div","","tr")}
+let h=line();for(let x of ["Bodziec","Przed","Po","Zmiana"])element(h,"span",x);
+for(let [i,c] of graph[chosen].sort((a,b)=>b[1]-a[1]).slice(0,8)){let tr=line(),y=after(i,c),b=p.scores[i];button(tr,rows[i].label,()=>choose(i));for(let x of [b,y,y-b])element(tr,"span",num(x),color(x))}
+if(!graph[chosen].length)element(root,"p","Brak sąsiadów powyżej progu podobieństwa.","small")
+}
+$("search").oninput=list;$("group").onchange=list;$("person").onchange=render;choose(chosen);
+</script></html>

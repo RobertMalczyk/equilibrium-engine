@@ -247,6 +247,16 @@ def explain(
     x = field.coordinates.get(entity)
     if x is None:
         return []
+    if field.credit and field.credit.neighborhood is not None:
+        row = field.credit.neighborhood[entity]
+        return [
+            (
+                a.name,
+                row.get(a.name, 0.0),
+                a.value if values is None else values[a.name],
+            )
+            for a in field.anchors
+        ]
     weights = (
         field.kernel_weights[entity]
         if field.kernel_weights is not None
@@ -271,6 +281,19 @@ def resolve(
     """
     if values is None and field.baseline is not None and entity in field.baseline:
         return field.baseline[entity]
+    if field.credit and field.credit.neighborhood is not None and values is not None:
+        # All landmarks are on the same view. Iterate over local neighbors
+        # instead of scanning the entire contact history on every read.
+        credit = field.credit
+        row = credit.neighborhood.get(entity)
+        if row is None:
+            return neutral
+        delta = math.fsum(
+            credit.coefficient(0, w, field.w0, entity, k, v) * v
+            for k, w in row.items()
+            if (v := values.get(k, 0.0))
+        )
+        return clamp_signed(credit.prior[entity] + delta)
     contributions = explain(entity, field, values)
     if not contributions:
         return neutral
@@ -396,6 +419,12 @@ def experiences(
         if entity in pins or entity not in field.coordinates:
             continue
         observation = event.context.get("affinity_observation")
+        if (
+            field.credit
+            and field.credit.neighborhood is not None
+            and entity not in field.credit.landmarks
+        ):
+            raise ValueError("atlas outcome requires on_contact before tick")
         if field.credit is not None and observation is not None:
             weights = field.credit.project(field, entity, observation)
         else:

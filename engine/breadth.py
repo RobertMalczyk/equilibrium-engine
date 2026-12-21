@@ -52,7 +52,9 @@ def with_breadth(
         raise ValueError("breadth requires independent credit")
     offsets = shifts(config.traits, scale=scale, separate=separate)
     credit = field.credit
-    temperature = math.sqrt(2) * field.tau
+    temperature = (
+        field.tau if credit.neighborhood is not None else math.sqrt(2) * field.tau
+    )
 
     def adjusted(w0, offset):
         if not offset:

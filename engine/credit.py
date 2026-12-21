@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING
 
 from engine.affinity_field import (
     AffinityField,
+    Anchor,
     build,
     explain,
     finite_number,
@@ -26,8 +27,8 @@ if TYPE_CHECKING:
 class Credit:
     prior: dict[str, float]
     perception: SemanticIndex
-    action: SemanticIndex
-    observations: SemanticIndex
+    action: SemanticIndex | None
+    observations: SemanticIndex | None
     landmarks: tuple[str, ...]
     split: int
     threshold: float
@@ -35,6 +36,9 @@ class Credit:
     action_w0: float
     read_filter: ReadFilter | None = None
     negative_w0: tuple[float, float] | None = None
+    # One perceived concept per contact in the large atlas. Pruned symmetric
+    # kernel rows are shared between NPCs, including those with no contacts.
+    neighborhood: dict[str, dict[str, float]] | None = None
 
     def coefficient(
         self, i: int, weight: float, w0: float, query: str, anchor: str, value: float
@@ -51,6 +55,10 @@ class Credit:
 
     def contrast(self, item: str, observation: str) -> float:
         """Positive when the observation is closer to the thing than the act."""
+        if self.observations is None or self.action is None:
+            raise ValueError(
+                "a single-view atlas takes outcomes without affinity_observation"
+            )
         if (
             not isinstance(observation, str)
             or observation not in self.observations.vectors
@@ -233,10 +241,24 @@ def on_contact(runtime: PersonaRuntime, *items: str) -> PersonaRuntime:
     )
     if not candidates:
         return runtime
+    if credit.neighborhood is not None:
+        # Compiled atlas directions are distinct. No pass over the vocabulary.
+        anchors = tuple(Anchor(k, field.coordinates[k], 0.0) for k in candidates)
+        extended = replace(
+            field,
+            anchors=field.anchors + anchors,
+            credit=replace(
+                credit,
+                landmarks=credit.landmarks + tuple(candidates),
+                split=credit.split + len(candidates),
+            ),
+        )
+        return _extend(runtime, extended, anchors)
     new = tuple(_distinct(candidates, field.coordinates, credit.landmarks))
     if not new:
         return runtime
 
+    assert credit.action is not None
     rows, split = _anchors(credit.perception, credit.action, new, credit.landmarks)
     if not rows:
         return runtime
@@ -257,11 +279,15 @@ def on_contact(runtime: PersonaRuntime, *items: str) -> PersonaRuntime:
             for key, vec in field.coordinates.items()
         },
     )
+    return _extend(runtime, extended, extra.anchors)
+
+
+def _extend(runtime, extended, anchors):
     # Copy the mutable episode, sharing the immutable geometry. Other NPCs keep
     # their original configuration and histories, including uncommitted evidence.
     state = deepcopy(runtime, {id(runtime.config): runtime.config})
     state.config = replace(runtime.config, affinity_field=extended)
-    zeros = {anchor.name: 0.0 for anchor in extra.anchors}
+    zeros = {anchor.name: 0.0 for anchor in anchors}
     state.affinity_values.update(zeros)
     if state.affinity_pending is not None:
         state.affinity_pending.update(zeros)

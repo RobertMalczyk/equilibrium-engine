@@ -520,6 +520,19 @@ class PersonaRuntime:
         if entity in self.config.affinities:
             return {"source": "exact", "value": value}
         if (
+            field
+            and field.credit
+            and field.credit.neighborhood is not None
+            and not field.anchors
+            and entity in field.coordinates
+        ):
+            return {
+                "source": "learned",
+                "value": value,
+                "prior": field.credit.prior[entity],
+                "anchors": {},
+            }
+        if (
             entity is None
             or field is None
             or not (weights := read_weights(entity, field, self.affinity_values))

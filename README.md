@@ -1,5 +1,9 @@
 # RPG Persona Dynamics
 
+The optional [Affinity Field atlas](docs/atlas_pola_pl.md) includes 4,628 concepts
+and 193 contextual descriptions. Run `python -m eval.atlas` to open the experiment
+results in the console and generate a searchable local HTML explorer.
+
 **A deterministic, debuggable engine for NPC character tension, modeled as a control system.**
 Visible behaviour *emerges from the dynamics of internal states* — it is not driven by scripts or by a
 language model in the decision loop.
