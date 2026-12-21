@@ -34,6 +34,11 @@ identical scenario yields a **byte-identical** result.
 
 ## Try the live affinity field
 
+The [three-stage experiment](docs/warstwy_pola_pl.md) applies learned trait
+effects to a population prior, then updates it from outcomes in play. Run
+`python -m eval.layers_view` and open `build/Warstwy-pola.html` to follow seven
+NPCs through the same encounters, with or without the option to decline.
+
 The [initial field study](docs/pole_poczatkowe_pl.md) learns preferences from
 two human surveys and sensory interactions from a separate synthetic panel.
 Run `python -m eval.population_view` and open `build/Pole-poczatkowe.html`.

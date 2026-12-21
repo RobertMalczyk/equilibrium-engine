@@ -1,5 +1,7 @@
 # Jak wyuczyć pole przed pierwszym doświadczeniem NPC
 
+Kolejny eksperyment sprawdza [jak cechy NPC i doświadczenia zmieniają wyuczone pole](warstwy_pola_pl.md).
+
 W tej próbie karczmarz podaje kielich czerwonego wina. Postać widzi barwę i czuje zapach. Nie dostaje informacji o tym, czy wino jej zaszkodzi. Ocena mówi, jak bardzo ją do niego ciągnie. Dopiero po wypiciu może pojawić się skutek.
 
 | Obserwacja przed pierwszym doświadczeniem | Ocena postaci bez podanych upodobań |

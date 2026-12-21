@@ -7,6 +7,7 @@ dependencies = ["PyYAML>=6.0"]
 
 [project.optional-dependencies]
 population = ["numpy>=1.24", "openpyxl>=3.1"]  # offline survey training only
+layers = ["numpy>=1.24", "openpyxl>=3.1", "pandas>=2.0"]  # offline survey training only
 embeddings = ["sentence-transformers>=5.0"]  # offline rebuild only
 # NumPy is for tests and offline analysis/training, never the engine tick loop.
 dev = ["pytest>=7.0", "numpy>=1.24", "ruff>=0.15"]

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jak doświadczenie zmienia postać · Equilibrium</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ea;color:#16393a;font:16px/1.53 system-ui,sans-serif}
+main{width:min(1020px,94%);margin:32px auto}h1,h2{font:500 clamp(31px,5vw,51px)/1.12 Georgia,serif;letter-spacing:-.03em;margin:10px 0}
+h2{font-size:clamp(23px,3vw,30px)}p{margin:5px 0 12px}.over,label,.cap{font:650 12px/1.4 system-ui;text-transform:uppercase;letter-spacing:.065em;color:#3b6961}
+section{margin-top:16px;background:#fffefa;border:1px solid #d5dcd2;border-radius:14px;overflow:hidden}
+nav,.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}nav{gap:7px;margin:17px 0}
+select,input,label{display:block;width:100%;min-width:0}select,input{margin-top:4px}label{flex:1}
+button,select{cursor:pointer;background:#fffefa;font:500 15px system-ui;color:#153839;border:1px solid #b5c7be;border-radius:7px;padding:10px 12px}
+button{border-radius:24px;padding:7px 12px}button:hover,select:hover{border-color:#196655}button[aria-pressed=true]{background:#196655;color:white}
+.stages{background:#163e40;color:#eff8f2;padding:18px 22px}.stages p{font-size:14px;margin-bottom:0;color:#d0e7e1}.stages .cap{color:#f4d284}
+input{accent-color:#e6b351;cursor:pointer;margin:12px 0 0}.stages label{color:#f4d284}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin:14px 20px}.legend i{border-radius:50%;display:inline-block;width:11px;height:11px;margin-right:5px}
+.pop{background:#919389}.person{background:#c28418}.played{background:#087567}
+.line{display:grid;grid-template-columns:16% 1fr repeat(3,10%) 13%;align-items:center;font-size:15px;gap:6px;min-height:54px;padding:8px 18px;font-variant-numeric:tabular-nums;border-bottom:1px solid #dde4db}
+.line span{text-align:right}.line small{color:#576e68;display:block;font-size:12px}.axis{height:20px;position:relative;background:#edf0e9;border-radius:5px;margin:0 10px}
+.axis:before{content:'';position:absolute;left:var(--threshold);height:24px;top:-2px;border-left:1px dashed #445c55}.axis i{position:absolute;width:10px;height:10px;transform:translate(-50%,-50%);border-radius:50%}
+.axis .person{top:50%}.axis .pop{top:17%}.axis .played{top:83%}.axis em{position:absolute;height:2px;top:61%;background:#609d94}
+.head{font-size:12px;color:#446961;min-height:28px}.head div:nth-child(2){display:flex;justify-content:space-between;margin:0 8px}
+.yes{color:#076858}.no{color:#a34828}aside,footer{font-size:14px;color:#4f6661;padding:13px 18px}
+footer{padding:14px 0}summary{cursor:pointer;color:#115e54;font-weight:650}details{margin-top:10px}
+#counts{background:#e8efe7;padding:12px 18px;font-size:14px}
+@media(max-width:790px){label{flex:1 0 100%}.line{grid-template-columns:16% 1fr repeat(3,11%) 15%;padding:8px 10px;gap:3px}}
+@media(max-width:620px){main{margin:18px auto}.line{grid-template-columns:1fr repeat(3,14%) 23%;padding:8px;font-size:13px}.axis{grid-row:2;grid-column:1/6;margin:4px 8px}.head div:nth-child(2){display:none}.head{font-size:10px}.line small{font-size:10px}.stages{padding:14px}.legend{margin:12px;gap:6px}body{font-size:15px}}
+</style>
+<main>
+<div class="over">Equilibrium &nbsp; / &nbsp; Pole skojarzeń</div>
+<h1>Od wspólnej oceny do własnej historii</h1>
+<p>Porównaj siedem postaci. Wybierz ofertę, której ocenę chcesz śledzić, i przesuwaj czas. Doświadczenie z jedną potrawą może zmienić stosunek do innej.</p>
+<nav aria-label="Przykłady">
+<button data-preset="0">Po szkodzie</button><button data-preset="1">Po nagrodzie</button><button data-preset="2">Kto spróbuje zupy?</button><button data-preset="3">Gdy odmowa kosztuje</button><button data-preset="4">Wino</button>
+</nav>
+<div class="row">
+<label>Obserwowana oferta<select id="item"></select></label>
+<label>Przebieg gry<select id="scenario">
+<option value="strong">Jedna silna szkoda</option><option value="weak">Jedna słaba szkoda</option><option value="frequent">Cztery słabe co krok</option>
+<option value="rare">Cztery słabe co 10 kroków</option><option value="reward">Jedna korzyść</option><option value="rest">Szkoda i 24 kroki przerwy</option>
+<option value="story">7 wspólnych doświadczeń</option><option value="free">7 ofert · odmowa 0</option><option value="poor">7 ofert · odmowa −0,10</option>
+<option value="worse">7 ofert · odmowa −0,25</option><option value="good">7 ofert · odmowa +0,10</option>
+</select></label>
+<label>Wpływ cech<select id="mode">
+<option value="traits">Ocena początkowa</option><option value="population">Wyłączony</option><option value="width">Ocena i zasięg</option><option value="centered">Środek skali 0,5</option>
+</select></label>
+</div>
+<section>
+<div class="stages">
+<div id="caption" class="cap"></div>
+<h2 id="event"></h2>
+<p id="info"></p>
+<label><input id="time" type="range" min="0" max="1" value="1" step="1" aria-label="Liczba zakończonych zdarzeń"></label>
+</div>
+<div class="legend"><span><i class="pop"></i>Średnia grupy</span><span><i class="person"></i>Po uwzględnieniu cech</span><span><i class="played"></i>W grze</span><span>┆ Próg odmowy</span></div>
+<div class="line head"><div>Postać</div><div>−1 <span>0</span> +1</div><span>Grupa</span><span>Cechy</span><span>Gra</span><span>Decyzja</span></div>
+<div id="people" aria-live="polite"></div>
+<div id="counts"></div>
+<aside id="explain"></aside>
+</section>
+<footer>
+<p id="source"></p>
+<p>Wiersze pokazują stosunek do wybranej oferty, także gdy ostatnie zdarzenie dotyczyło czegoś innego. Licznik pod imieniem wskazuje, ile zdarzeń postać przeżyła. Decyzje wynikają z niezaokrąglonych ocen.</p>
+<details><summary>Jak odczytać cechy?</summary><p>Ciekawość i wrażliwość na zagrożenie wpływają na ocenę nowych potraw z owadami. W zainteresowaniach model uwzględnia też reaktywność, cierpliwość i dumę. Wino i zwykłe potrawy zachowują wspólną ocenę bazową. Opcja „Ocena i zasięg” dodatkowo stosuje wcześniejszą regułę odczytu przykrych doświadczeń.</p>
+<p>Wartości w kolejności od lewej to ciekawość, wrażliwość na zagrożenie, reaktywność, cierpliwość i duma.</p><ul id="profiles"></ul></details>
+<p>To zapis symulacji. Model wykorzystuje odpowiedzi z ankiet i przybliżone odpowiedniki cech gry. Reakcje postaci w tych scenach nie są obserwacjami zachowania ludzi.</p>
+</footer></main>
+<script>
+'use strict';
+const d=/*DATA*/;
+const $=id=>document.getElementById(id);
+const keys=Object.keys(d.rows),items=Object.values(d.rows);
+const names=n=>n==='wojslaw'?'Wojsław':n[0].toUpperCase()+n.slice(1);
+const fmt=x=>(x<0?'−':x>0?'+':'')+Math.abs(x).toFixed(3).replace('.',',');
+const pct=x=>50+50*x;
+const menu=['Z polecenia dietetyka','Wysoka wartość odżywcza','Mniejszy wpływ na środowisko','W znanym daniu','Owady w całości','Łatwo dostępne','Higieniczne przygotowanie','Tania porcja owadów','Posiłek z przyjaciółmi','Miejscowy specjał','Zamiast mięsa'];
+let count=0;
+for(const r of items)r.title=r.group==='menu'&&r.index===null?menu[count++]:r.label;
+for(const [title,match] of [['Sceny w gospodzie',r=>r.index!==null],['Potrawy z owadami',r=>r.index===null&&r.group==='menu'],['Zainteresowania',r=>r.index===null&&r.group==='interests']]){
+ const g=document.createElement('optgroup');g.label=title;
+ items.forEach((r,i)=>{if(match(r))g.append(new Option(r.title,String(i)))});
+ $('item').append(g);
+}
+for (const n of d.profiles){
+ const t=d.traits[n],li=document.createElement('li');
+ li.textContent=names(n)+' · '+[t.novelty_seeking,t.threat_sensitivity,t.reactivity,t.patience,t.pride].map(x=>x.toFixed(2).replace('.',',')).join(' / ');
+ $('profiles').append(li)
+}
+const presets=[['Tania porcja owadów','strong',1],['Prażone świerszcze','reward',1],['Zupa podawana przez przyjaciół','free',4],['Pierożki ze świerszczami','poor',7],['Wino o zapachu octu','story',3]];
+function draw(){
+ const i=+$('item').value, item=items[i], mode=$('mode').value,s=$('scenario').value,r=d.results[s],k=+$('time').value;
+ const free=['free','poor','worse','good'].includes(s);
+ const option=r.alternative, out=r.modes[mode],pop=d.before.population.lutek[i];
+ $('caption').textContent=(free?'Swobodne wybory':'Wspólne doświadczenia')+'  /  '+k+' z '+out.length+'  /  próg '+fmt(option);
+ const source=k?d.rows[r.sources[k-1]].title:'Przed pierwszym zdarzeniem';
+ $('event').textContent=source+(k?(r.signs[k-1]<0?' · szkoda':' · korzyść'):'');
+ const applied=k?d.profiles.filter(n=>out[k-1][n].experienced):[];
+ $('info').textContent=k?(free?(applied.length?'Przyjęcie oferty · '+applied.map(names).join(', ')+'.':'Wszyscy odmówili. Nikt nie doświadczył skutku.'):'Każda postać otrzymała ten sam skutek niezależnie od gotowości do przyjęcia oferty.'):'Ocena początkowa uwzględnia ustawienie wpływu cech.';
+ let accepted=0,changed=0,total=0;
+ $('people').innerHTML=d.profiles.map(n=>{
+  const prior=d.before[mode][n][i],end=k?out[k-1][n].scores[i]:prior;
+  const took=out.slice(0,k).filter(f=>f[n].experienced).length;
+  const yes=end>option;
+  accepted+=+yes;changed+=+(yes!==(prior>option));total+=took;
+  return '<div class="line"><div><strong>'+names(n)+'</strong><small>Skutki '+took+' / '+k+'</small></div><div class="axis" style="--threshold:'+pct(option)+'%"><em style="left:'+Math.min(pct(prior),pct(end))+'%;width:'+Math.abs(pct(prior)-pct(end))+'%"></em>'+[pop,prior,end].map((v,j)=>'<i class="'+['pop','person','played'][j]+'" style="left:'+pct(v)+'%"></i>').join('')+'</div><span>'+fmt(pop)+'</span><span>'+fmt(prior)+'</span><span>'+fmt(end)+'</span><span class="'+(yes?'yes':'no')+'"><b>'+(yes?'Przyjmie':'Odmówi')+'</b></span></div>'
+ }).join('');
+ $('counts').textContent='Przyjmą ofertę · '+accepted+' z 7     |     Zmiany decyzji względem startu · '+changed+'     |     Doświadczone skutki · '+total+' z '+7*k;
+ $('explain').textContent='Obserwowana oferta — '+item.title+'. '+(item.index===null?'Jest to pozycja z ankiety.':item.group==='control'?'Próba kontrolna z wcześniejszego pola sensorycznego.':'Nowa scena. Jej położenie wynika z opisu, a jej oceny nie było w ankiecie.');
+ $('source').textContent='Opis w modelu — '+item.text+'.';
+ for(const b of document.querySelectorAll('button')){
+  const p=presets[+b.dataset.preset];
+  b.setAttribute('aria-pressed',String(p[0]===item.title&&p[1]===s&&p[2]===k&&mode==='traits'));
+ }
+}
+function select(step){
+ const max=d.results[$('scenario').value].sources.length;
+ $('time').max=max;$('time').value=step??max;draw()
+}
+function preset(j){
+ const [title,s,k]=presets[j];$('mode').value='traits';$('item').value=String(items.findIndex(r=>r.title===title));$('scenario').value=s;select(k)
+}
+for(const b of document.querySelectorAll('button'))b.onclick=()=>preset(+b.dataset.preset);
+$('scenario').onchange=()=>select();$('item').onchange=$('mode').onchange=$('time').oninput=draw;preset(0);
+</script></html>
