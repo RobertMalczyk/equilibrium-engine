@@ -159,5 +159,15 @@ as the rest of the project. See [AI_USAGE.md](AI_USAGE.md) for the full policy.
 
 ## License
 
-[Apache License 2.0](LICENSE) — © 2026 Robert Malczyk. A permissive license: use, modify, and
-redistribute freely, including commercially, provided the license and copyright notice are retained.
+**Community.** Equilibrium Engine is open source under the [Apache License 2.0](LICENSE).
+You can use and modify the engine, sell games and ship closed-source products without fees
+or royalties. You can keep your game code and engine modifications private.
+
+When redistributing the engine or a derivative work, follow Section 4 of the license.
+Include a copy of the license, mark modified files and preserve applicable notices.
+For distributed derivative works, you can keep the relevant [NOTICE](NOTICE) attribution
+in a bundled NOTICE file, in accompanying source or documentation, or wherever the product
+normally displays third-party notices. No logo, splash screen or in-game credit is required.
+
+**Commercial.** Optional add-ons and support may be offered separately under their own terms.
+You do not need a separate agreement to use the Community engine commercially.
