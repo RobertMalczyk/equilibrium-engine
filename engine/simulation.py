@@ -448,6 +448,20 @@ def _apply_transition(runtime: PersonaRuntime, prev_mode: Mode, sel, t: int) -> 
     # IDLE+reactive / COOLDOWN+anything / IDLE+idle: no mode change here.
 
 
+def _end_activity(runtime: PersonaRuntime, events: list[RawEvent]) -> None:
+    """The world takes back an activity it confirmed (the thing is gone, the place closed). The reply to
+    `activity`: BUSY -> IDLE before this tick's update, so the lost activity relieves nothing any more.
+    Not an END and not an INTERRUPT: no satiation, no provocation, no cooldown. The kind must match the
+    activity in progress, so a late report about an earlier one does nothing."""
+    for ev in events:
+        if "kind" not in ev.context:
+            raise ValueError("activity_ended requires context.kind")
+        if runtime.mode == Mode.BUSY and runtime.active_action == ev.context["kind"]:
+            runtime.mode = Mode.IDLE
+            runtime.active_action = None
+            runtime.engaged_novelty = 1.0
+
+
 def tick(
     runtime: PersonaRuntime,
     t: int,
@@ -458,7 +472,10 @@ def tick(
     # normalized (backward-compatible with single-event callers); run_scenario passes the per-tick list.
     if isinstance(events, RawEvent):
         events = [events]
-    events = events or []
+    received = events or []
+    # A mode-control signal, not something to react to: it must not become the primary event.
+    _end_activity(runtime, [e for e in received if e.type == "activity_ended"])
+    events = [e for e in received if e.type != "activity_ended"]
     # The PRIMARY event drives the per-source reactive signals (provocation / kindness / reaction_target /
     # bookkeeping). It is the STRONGEST provoker on the tick (M-MEM.1); with no provoker it falls back to the
     # first event (a benign gesture / sourceless stressor / activity). EVERY event's deposits are merged into
@@ -691,7 +708,7 @@ def tick(
     state_after_post = runtime.freeze()
 
     # 10. bookkeeping
-    for ev in events:  # M-MEM: every event this tick enters history (order preserved)
+    for ev in received:  # M-MEM: every event this tick enters history (order preserved)
         runtime.history_log.append(ev)
     if is_provocation:
         runtime.last_provocation_t = (

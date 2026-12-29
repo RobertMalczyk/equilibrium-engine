@@ -469,6 +469,11 @@ slowly RAISES it** while relieving boredom (the "overwork" arc). The engine stay
 loop closes in the game (or a mock-world runner); stress's two new INPUTS are anchored so the frozen Layer-2
 `anger↔stress` poles are untouched. Params (`seeking` frustration/timeout, the two activities' per-tick,
 novelty scaling) are calibration placeholders. Design: `Ideas/future_milestone_activity_model.md`.
+The world may take a confirmed activity back (the thing is gone, the place closed) with an
+**`activity_ended`** event carrying the same `kind`: BUSY → IDLE before that tick's update, so the lost
+activity relieves nothing more. It is neither an END nor an INTERRUPT: no satiation, no provocation, no
+cooldown. A `kind` other than the activity in progress does nothing, a missing one is an error. The event
+enters history but is never the primary event, so it cannot hide an insult or a new `activity`.
 Only a **seeking** drive (flagged in config) needs confirmation; a **self-supplied** drive (`rest`) goes
 IDLE→BUSY directly. An activity ENDs on satiation / `fatigue_end` / a per-action **`end_when_below`** (the
 need it serves is met — e.g. `rest` ends once `fatigue` is low, "rested", not "tired").
