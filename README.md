@@ -81,13 +81,16 @@ from engine.yaml_io import load_persona, load_scenario
 from engine.simulation import run_scenario
 
 root = Path(".")
-cfg = load_persona(root / "data" / "personas" / "wojslaw.yaml",
-                   root / "calibration" / "defaults.yaml")
+cfg = load_persona(
+    root / "data" / "personas" / "wojslaw.yaml", root / "calibration" / "defaults.yaml"
+)
 scenario = load_scenario(root / "data" / "scenarios" / "insult_public.yaml")
 
-result = run_scenario(cfg, scenario)   # pure function: same inputs -> byte-identical trace
+result = run_scenario(
+    cfg, scenario
+)  # pure function: same inputs -> byte-identical trace
 for tick in result.trace:
-    print(tick)                        # full per-tick debug record
+    print(tick)  # full per-tick debug record
 ```
 
 ### The believability harness

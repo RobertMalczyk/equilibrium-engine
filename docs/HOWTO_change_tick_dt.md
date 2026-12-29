@@ -34,8 +34,12 @@ Change the tick **only** through the two `tick:` config knobs below. Do **not** 
 ```python
 # per run (no file edit) — the calibration override seam:
 from engine.yaml_io import load_persona
-cfg = load_persona("data/personas/halgrim.yaml", "calibration/defaults.yaml",
-                   param_overrides={"tick": {"resolution_factor": 8}})   # 8× finer dt
+
+cfg = load_persona(
+    "data/personas/halgrim.yaml",
+    "calibration/defaults.yaml",
+    param_overrides={"tick": {"resolution_factor": 8}},
+)  # 8× finer dt
 # or {"time_scale": 40}, or both.
 ```
 
